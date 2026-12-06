@@ -156,3 +156,9 @@ nav .menu-panel .social { display: inline-flex; }
 .flags strong { display: block; font-family: var(--display); font-size: 19px; color: #4A2E1C; margin-top: 4px; }
 .flags li > span:last-child { display: block; font-size: 14px; color: #7A6250; }
 @media (max-width: 600px) { .flags li { width: calc(50% - 10px); } }
+
+/* The 30-second preview film: the film already shows the device, so no extra bezel */
+.watch h2, .watch > p { text-align: center; margin-left: auto; margin-right: auto; }
+.film { max-width: 900px; margin: 26px auto 0; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 40px rgba(74, 46, 28, .22); background: #F1E3C6; }
+.film video { display: block; width: 100%; height: auto; }
+.watch .small { margin-top: 12px; }

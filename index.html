@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/app-favicon.png">
 <link rel="apple-touch-icon" href="assets/app-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261105">
+<link rel="stylesheet" href="assets/site.css?v=20261206">
 </head>
 <body class="home">
 <header>
@@ -47,6 +47,19 @@
 </header>
 
 <main class="wide">
+  <!-- The 30-second App Store preview, hosted here (no YouTube or other third-party player). Dec 2026. -->
+  <section class="watch" id="watch" aria-labelledby="watch-title">
+    <h2 id="watch-title">See it in 30 seconds</h2>
+    <p class="muted">Open a book and the story pops up off the page. Tap play to hear the cast.</p>
+    <div class="film">
+      <video controls playsinline preload="none" poster="assets/video/once-upon-a-fold-duo-poster.jpg" width="1280" height="590" aria-describedby="watch-desc">
+        <source src="assets/video/once-upon-a-fold-duo.mp4" type="video/mp4">
+        <a href="assets/video/once-upon-a-fold-duo.mp4">Watch the 30-second preview</a>
+      </video>
+    </div>
+    <p class="small" id="watch-desc">Shown on iPhone Duo: The Three Little Pigs, Jack and the Beanstalk, Little Red Riding Hood, Goldilocks and The Gingerbread Man, then bedtime mode.</p>
+  </section>
+
   <!-- The app on every device it's made for. -->
   <section class="devices" aria-labelledby="devices">
     <h2 id="devices">Made for iPhone Duo, iPhone and iPad</h2>
