@@ -163,11 +163,12 @@ nav .menu-panel .social { display: inline-flex; }
 .film video { display: block; width: 100%; height: auto; }
 .watch .small { margin-top: 12px; }
 
-/* Hero buttons: App Store badge plus "Watch 30 seconds", which opens the pop-up player */
+/* Hero buttons: App Store badge plus "Watch it unfold", which opens the pop-up player */
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin: 14px 0 6px; }
 .hero-actions .badge { margin: 0; }
 .watch-btn { display: inline-flex; align-items: center; gap: 8px; height: 54px; padding: 0 20px; font: 700 18px var(--body); color: var(--ink); background: var(--bg); border: 2px solid rgba(74, 46, 28, .75); border-radius: 12px; box-shadow: 0 4px 0 rgba(74, 46, 28, .55); text-decoration: none; transition: transform .15s, box-shadow .15s; }
 .watch-btn svg { width: 15px; height: 15px; }
+.watch-time { font-weight: 600; font-size: 15px; opacity: .75; margin-left: 2px; font-variant-numeric: tabular-nums; }
 .watch-btn:hover { color: var(--red); transform: translateY(-1px); }
 .watch-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(74, 46, 28, .55); }
 .player { width: min(960px, calc(100vw - 32px)); max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
