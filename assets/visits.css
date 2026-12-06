@@ -1,0 +1,7 @@
+/* Visit counter (Dec 2026): six little paper number tiles in the footer, home page only. Kept in its own file
+   so it stays apart from the rest of the site's look. */
+footer .visits { display: inline-flex; align-items: center; gap: 6px; }
+footer .visits[hidden] { display: none; }
+.odo { display: inline-flex; gap: 2px; }
+.odo span { min-width: 1.15em; padding: 0 3px; text-align: center; font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.5;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 1px 0 rgba(74, 46, 28, .12); }
