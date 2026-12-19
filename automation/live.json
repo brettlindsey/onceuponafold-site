@@ -14,7 +14,17 @@
     "note": "Build number was set when archiving, so the nearest commit is the Dec 1 TestFlight commit (5 books, $1.99 each or all four for $4.99)."
   },
   "prepared": {
-    "1.0.5": {"siteCommit": "18a030c026e8eb406fb793d3191241a040caa822", "branch": "claude/site-match-live-1.0.5", "why": "The site as it should be while 1.0.5 is live."},
-    "1.0.7": {"siteCommit": "037585b", "why": "Site PR 4: 10 books and Every Book $4.99. Restore these pages when 1.0.7 goes live."}
+    "1.0.5": {
+      "siteCommit": "18a030c026e8eb406fb793d3191241a040caa822",
+      "branch": "claude/site-match-live-1.0.5",
+      "why": "The site as it should be while 1.0.5 is live."
+    },
+    "1.0.7": {
+      "siteCommit": "037585b",
+      "why": "Site PR 4: 10 books and Every Book $4.99. Restore these pages when 1.0.7 goes live."
+    }
+  },
+  "hold": {
+    "1.0.5": "Brett hasn't chosen yet whether the site goes back to 1.0.5 (Dec 19 2026). Don't change pages for 1.0.5; when a newer version goes live, update as normal and delete this hold."
   }
 }
