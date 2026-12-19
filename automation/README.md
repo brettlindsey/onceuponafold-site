@@ -42,8 +42,8 @@ A scheduled Claude run does this once a day. This file is its playbook.
    at children or pressuring parents, a new outside host, or a broken link or picture. Then
    `node automation/shoot.js /tmp/site-shots` and look at every photo at phone and computer width.
 8. **Publish.** Commit to `main` with a plain message ("Site matches app 1.0.8: adds The Sea Says
-   Shh"), update `live.json` (`liveInAppStore`, `siteMatches`), push, then check GitHub Pages built
-   (`gh api repos/brettlindsey/onceuponafold-site/pages/builds/latest`).
+   Shh"), update `live.json` (`liveInAppStore`, `siteMatches`), push, then check the live site shows it within 10
+   minutes (`curl -s https://onceuponafold.com/ | grep <new title>`).
 9. **Tell Brett** in a short plain note: what changed on the site and why (the version that went
    live), with the phone photo. If the run stopped, say exactly what it needs from him.
 
