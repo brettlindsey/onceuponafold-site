@@ -10,7 +10,7 @@ A scheduled Claude run does this once a day. This file is its playbook.
 
 1. **What is live.** `python3 automation/live_store.py` prints the App Store version, date and
    What's New. Compare its version with `liveInAppStore.version` in `automation/live.json`.
-2. **Holds.** If `hold` in `live.json` names the live version, only run the checks and report; change nothing.
+2. **Holds.** If `hold` in `live.json` names the live version, change nothing and send no message.
    **Nothing new?** Run the checks below against the facts for the live version. If they pass, stop:
    no commit, no message. If they fail, someone edited the site wrongly: fix it the same way as a
    new version (steps 4 to 8).
