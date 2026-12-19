@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) settings. Keep the update tools and notes off the public site.
+exclude:
+  - CLAUDE.md
+  - automation

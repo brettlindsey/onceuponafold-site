@@ -19,7 +19,7 @@ PAGES = ["index.html", "support.html", "privacy.html"]
 APP_STORE_ID = "6826041039"
 # Only these outside hosts may be loaded by a page (fonts; the cookie-free visit counter in assets/visits.js).
 # Anything new needs Brett's OK (kids-app rule: no tracking, no third-party code without approval).
-ALLOWED_LOAD_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}
+ALLOWED_LOAD_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com", "abacus.jasoncameron.dev"}
 NUMBERS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
     "sixteen seventeen eighteen nineteen twenty".split())}
@@ -38,12 +38,21 @@ class Page(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.text, self.shelf, self.loads, self.links, self._in_book, self._h3 = [], [], [], [], 0, False
+        self.free_tags, self.flags, self.scripts, self._tag, self._script, self._flags = [], 0, [], False, False, 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         cls = (a.get("class") or "").split()
         if tag == "article" and "book" in cls and "soon" not in cls:
             self._in_book += 1
+        if tag == "span" and "tag" in cls and self._in_book:
+            self._tag = True
+        if tag == "script" and not a.get("src"):
+            self._script = True
+        if tag == "ul" and "flags" in cls:
+            self._flags += 1
+        if tag == "li" and self._flags:
+            self.flags += 1
         if tag == "h3" and self._in_book:
             self._h3 = True
             self.shelf.append("")
@@ -57,13 +66,24 @@ class Page(html.parser.HTMLParser):
             self.links.append(a["href"])
 
     def handle_endtag(self, tag):
+        if tag == "span":
+            self._tag = False
+        if tag == "script":
+            self._script = False
+        if tag == "ul" and self._flags:
+            self._flags -= 1
         if tag == "h3":
             self._h3 = False
         if tag == "article" and self._in_book:
             self._in_book -= 1
 
     def handle_data(self, data):
+        if self._script:
+            self.scripts.append(data)
+            return
         self.text.append(data)
+        if self._tag and data.strip().lower() == "free":
+            self.free_tags.append(len(self.shelf))  # the title that follows the tag
         if self._h3:
             self.shelf[-1] += data
 
@@ -74,7 +94,9 @@ def norm(s):
 
 def check(facts):
     problems = []
-    on_sale = [b["title"] for b in facts["books"]]
+    on_sale = [norm(b["title"]) for b in facts["books"]]
+    free = [norm(t) for t in facts["free"]]
+    not_on_sale = [norm(t) for t in facts.get("notOnSale", [])]
     buying = facts["buying"]
     for name in PAGES:
         path = os.path.join(ROOT, name)
@@ -94,22 +116,31 @@ def check(facts):
             for t in shelf:
                 if t not in on_sale:
                     problems.append(f"{name}: the bookshelf shows '{t}', which isn't on sale in the live app")
-            if not any(t in text for t in facts["free"]):
-                problems.append(f"{name}: doesn't name the free book ({', '.join(facts['free'])})")
-            langs = [LANG_NAMES.get(c, c) for c in facts["languages"]]
-            for word, n in NUMBERS.items():
-                if re.search(rf"\b{word} languages\b", low) and n != len(langs):
-                    problems.append(f"{name}: says '{word} languages'; the app reads in {len(langs)}")
+            tagged = sorted(shelf[i] for i in page.free_tags if i < len(shelf))
+            if tagged != sorted(free):
+                problems.append(f"{name}: the Free tag is on {tagged or 'no book'}; the app's free book is {free}")
+            for m in re.finditer(r"([A-Z][\w' ]+?) (?:is|are) free\b", text):
+                if not any(t.lower().endswith(m.group(1).lower()) or m.group(1).lower().endswith(t.lower())
+                           for t in free) and m.group(1).lower() not in ("it", "the app", "the first book"):
+                    problems.append(f"{name}: says '{m.group(0)}'; the app's free book is {free}")
+            if page.flags and page.flags != len(facts["languages"]):
+                problems.append(f"{name}: lists {page.flags} languages; the app reads in {len(facts['languages'])}")
+
+        langs = len(facts["languages"])
+        for m in re.finditer(r"\b(\w+) languages\b", low):
+            n = NUMBERS.get(m.group(1), int(m.group(1)) if m.group(1).isdigit() else None)
+            if n is not None and n != langs:
+                problems.append(f"{name}: says '{m.group(0)}'; the app reads in {langs}")
 
         # Titles of books that aren't on sale must not appear anywhere.
-        for t in facts.get("notOnSale", []):
+        for t in not_on_sale:
             if t.lower() in low:
                 problems.append(f"{name}: mentions '{t}', which isn't on sale in the live app")
 
         # Book counts: "ten books", "eight classic tales ... two bedtime stories of our own".
         total = len(on_sale)
         for m in re.finditer(r"\b(\w+) (?:pop-up )?(?:story ?)?books\b", low):
-            n = NUMBERS.get(m.group(1))
+            n = NUMBERS.get(m.group(1), int(m.group(1)) if m.group(1).isdigit() else None)
             if n is not None and n != total:
                 problems.append(f"{name}: says '{m.group(0)}'; the app has {total} books")
         parts = [NUMBERS.get(m.group(1)) for m in
@@ -143,6 +174,16 @@ def check(facts):
                 local = os.path.join(ROOT, urllib.parse.unquote(u.path))
                 if not os.path.exists(local):
                     problems.append(f"{name}: {u.path} doesn't exist")
+        # Outside hosts called from code: inline scripts and the site's own .js files.
+        code = " ".join(page.scripts)
+        for js in page.loads:
+            if js.split("?")[0].endswith(".js") and not urllib.parse.urlparse(js).scheme:
+                local = os.path.join(ROOT, urllib.parse.unquote(js.split("?")[0]))
+                if os.path.exists(local):
+                    code += open(local, encoding="utf-8").read()
+        for host in set(re.findall(r"https?://([a-z0-9.-]+)", code)):
+            if host not in ALLOWED_LOAD_HOSTS:
+                problems.append(f"{name}: its code calls {host}, a new outside host (needs Brett's OK)")
         for href in page.links:
             u = urllib.parse.urlparse(href)
             if u.hostname == "apps.apple.com" and APP_STORE_ID not in href:

@@ -14,10 +14,12 @@ Prices come from the app's StoreKit file, which mirrors App Store Connect; the r
 to stop if they disagree with docs/DECISIONS.md.
 """
 import json
+import os
 import re
 import subprocess
 import sys
 
+LIVE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "live.json")
 PBX = "OnceUponAFold.xcodeproj/project.pbxproj"
 STORY = "OnceUponAFold/Models/Story.swift"
 
@@ -66,11 +68,13 @@ def book_jsons(repo, commit):
 
 
 def book_for(repo, commit, type_name, by_id):
-    """The book a story type draws: the first `id: "..."` in Stories/<Type>.swift that names a book."""
+    """The book a story type draws (the first `id: "..."` in Stories/<Type>.swift that names a book),
+    and whether it is free (its story sets no `productID:`)."""
     src = show(repo, commit, f"OnceUponAFold/Stories/{type_name}.swift")
+    free = not re.search(r'\bproductID: *"', src)
     for found in re.findall(r'\bid: *"([a-z0-9-]+)"', src):
         if found in by_id:
-            return by_id[found]
+            return by_id[found], free
     sys.exit(f"{type_name} is on sale but names no Books/*.json id")
 
 
@@ -86,14 +90,18 @@ def facts(repo, commit):
     pbx = show(repo, commit, PBX)
     story = show(repo, commit, STORY)
     by_id = book_jsons(repo, commit)
-    books = []
+    books, free = [], []
     for t in released_types(story):
-        book = book_for(repo, commit, t, by_id)
+        book, is_free = book_for(repo, commit, t, by_id)
         books.append({"id": book["id"], "title": book["text"]["en"]["title"]})
-    sources = git(repo, "grep", "-l", "everyBookProductID", commit, "--", "OnceUponAFold/*.swift", check=False)
+        if is_free:
+            free.append(book["text"]["en"]["title"])
+    every_id = re.search(r'static let everyBookProductID *= *"([^"]+)"', story)
     prices = storekit_prices(repo, commit)
-    if sources.strip():
-        every = next((v for k, v in prices.items() if k.endswith(".everybook")), None)
+    if every_id:
+        every = prices.get(every_id.group(1))
+        if not every:
+            sys.exit(f"The app sells {every_id.group(1)} but the StoreKit file has no price for it")
         buying = {"model": "every-book", "everyBook": f"${every}", "prices": [f"${every}"]}
     else:
         per_book = sorted({v for k, v in prices.items() if k != "book.test" and not k.split(".")[-2:-1] == ["bundle"]
@@ -108,7 +116,7 @@ def facts(repo, commit):
         "build": setting(pbx, "CURRENT_PROJECT_VERSION"),
         "commit": git(repo, "rev-parse", commit).strip(),
         "books": books,
-        "free": [books[0]["title"]] if books else [],
+        "free": free,
         "notOnSale": sorted(b["text"]["en"]["title"] for i, b in by_id.items()
                             if i not in {x["id"] for x in books}),
         "languages": config["offered"],
@@ -133,6 +141,9 @@ def find_release(repo, version):
         for commit in reversed(hits):  # oldest first: the commit that introduced the build number
             if setting(show(repo, commit, PBX), "CURRENT_PROJECT_VERSION") == build:
                 return commit
+    known = json.load(open(LIVE, encoding="utf-8")).get("liveInAppStore", {})
+    if known.get("version") == version and known.get("appCommit"):
+        return known["appCommit"]  # an old release with no record (1.0.5): its commit, found by hand
     sys.exit(f"No App Store build record for {version} (looked for {path} on every branch). "
              "Fetch more history or add the release record, then run again.")
 
@@ -141,5 +152,9 @@ if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     repo = sys.argv[1]
-    commit = find_release(repo, sys.argv[3]) if sys.argv[2] == "--version" else sys.argv[2]
-    print(json.dumps(facts(repo, commit), indent=2, ensure_ascii=False))
+    if sys.argv[2] == "--version":
+        result = facts(repo, find_release(repo, sys.argv[3]))
+        result["version"] = sys.argv[3]  # the App Store's number (1.0.5 was set while archiving)
+    else:
+        result = facts(repo, sys.argv[2])
+    print(json.dumps(result, indent=2, ensure_ascii=False))
