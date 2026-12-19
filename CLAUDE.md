@@ -1,0 +1,9 @@
+# onceuponafold.com
+
+The website for the Once Upon a Fold app (GitHub Pages: pushing to `main` publishes it).
+The app lives in `brettlindsey/onceuponafold-app`.
+
+- The site shows only what parents get from the App Store today. It updates itself: read
+  `automation/README.md` before any change, and run `python3 automation/check_site.py <facts>`
+  before every push to `main`.
+- Speak to parents, never to children. No ads, tracking or new outside scripts without Brett's OK.

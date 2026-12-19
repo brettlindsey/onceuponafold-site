@@ -1,0 +1,20 @@
+{
+  "note": "What the published site was last checked against. The daily run compares this with the App Store.",
+  "siteMatches": {
+    "version": "1.0.7",
+    "build": "261217.0839",
+    "appCommit": "a0cbaff2db60829d5b66563b2909d0b264163b5a",
+    "since": "2026-12-15",
+    "why": "Site PR 4 went live ahead of the app. App Store still shows 1.0.5 (1.0.7 rejected Dec 18, waiting on Apple)."
+  },
+  "liveInAppStore": {
+    "version": "1.0.5",
+    "build": "261201.1610",
+    "appCommit": "23e7e0daae56e648442c907cfb89d8108059d6ed",
+    "note": "Build number was set when archiving, so the nearest commit is the Dec 1 TestFlight commit (5 books, $1.99 each or all four for $4.99)."
+  },
+  "prepared": {
+    "1.0.5": {"siteCommit": "branch claude/site-match-live-1.0.5", "why": "The site as it should be while 1.0.5 is live."},
+    "1.0.7": {"siteCommit": "037585b", "why": "Site PR 4: 10 books and Every Book $4.99. Restore these pages when 1.0.7 goes live."}
+  }
+}
