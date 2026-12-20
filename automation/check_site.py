@@ -39,13 +39,20 @@ class Page(html.parser.HTMLParser):
         super().__init__(convert_charrefs=True)
         self.text, self.shelf, self.loads, self.links, self._in_book, self._h3 = [], [], [], [], 0, False
         self.free_tags, self.flags, self.scripts, self._tag, self._script, self._flags = [], 0, [], False, False, 0
+        # The Coming soon shelf (coming_soon.py): books being made, kept apart from the books on sale.
+        self.coming, self.coming_text, self.coming_links, self._coming, self._upcoming = [], [], [], 0, False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         cls = (a.get("class") or "").split()
-        if tag == "article" and "book" in cls and "soon" not in cls:
+        if tag == "div" and (self._coming or "coming-soon" in cls):
+            self._coming += 1
+        if tag == "article" and "upcoming" in cls:
+            self._upcoming = True
+            self.coming.append({"title": "", "tags": []})
+        elif tag == "article" and "book" in cls and "soon" not in cls:
             self._in_book += 1
-        if tag == "span" and "tag" in cls and self._in_book:
+        if tag == "span" and "tag" in cls and (self._in_book or self._upcoming):
             self._tag = True
         if tag == "script" and not a.get("src"):
             self._script = True
@@ -53,9 +60,10 @@ class Page(html.parser.HTMLParser):
             self._flags += 1
         if tag == "li" and self._flags:
             self.flags += 1
-        if tag == "h3" and self._in_book:
+        if tag == "h3" and (self._in_book or self._upcoming):
             self._h3 = True
-            self.shelf.append("")
+            if self._in_book:
+                self.shelf.append("")
         if tag in ("script", "img", "source", "video", "iframe") and a.get("src"):
             self.loads.append(a["src"])
         if tag == "video" and a.get("poster"):
@@ -64,6 +72,8 @@ class Page(html.parser.HTMLParser):
             self.loads.append(a["href"])
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
+            if self._coming:
+                self.coming_links.append(a["href"])
 
     def handle_endtag(self, tag):
         if tag == "span":
@@ -74,12 +84,23 @@ class Page(html.parser.HTMLParser):
             self._flags -= 1
         if tag == "h3":
             self._h3 = False
-        if tag == "article" and self._in_book:
+        if tag == "article" and self._upcoming:
+            self._upcoming = False
+        elif tag == "article" and self._in_book:
             self._in_book -= 1
+        if tag == "div" and self._coming:
+            self._coming -= 1
 
     def handle_data(self, data):
         if self._script:
             self.scripts.append(data)
+            return
+        if self._coming:
+            self.coming_text.append(data)
+            if self._upcoming and self._tag and data.strip():
+                self.coming[-1]["tags"].append(data.strip())
+            elif self._upcoming and self._h3:
+                self.coming[-1]["title"] += data
             return
         self.text.append(data)
         if self._tag and data.strip().lower() == "free":
@@ -90,6 +111,31 @@ class Page(html.parser.HTMLParser):
 
 def norm(s):
     return re.sub(r"\s+", " ", s.replace("’", "'")).strip()
+
+
+def check_coming(name, page, on_sale):
+    """Books on the Coming soon shelf are clearly not for sale yet: each carries the Coming soon tag
+    and nothing else, none is on sale already, and the shelf has no prices, links or dates."""
+    problems = []
+    titles = [norm(b["title"]) for b in page.coming]
+    for b, t in zip(page.coming, titles):
+        if not t:
+            problems.append(f"{name}: a Coming soon book has no title")
+        if t in on_sale:
+            problems.append(f"{name}: '{t}' is on sale in the live app; it belongs on the bookshelf, not under Coming soon")
+        if [x.lower() for x in b["tags"]] != ["coming soon"]:
+            problems.append(f"{name}: '{t}' under Coming soon has the tags {b['tags']}; it needs exactly 'Coming soon'")
+    for t in sorted({t for t in titles if titles.count(t) > 1}):
+        problems.append(f"{name}: '{t}' is on the Coming soon shelf twice")
+    text = norm(" ".join(page.coming_text)).lower()
+    if re.search(r"\$\d|\bfree\b|\bnew\b", text):
+        problems.append(f"{name}: the Coming soon shelf mentions a price, Free or New; it must only say Coming soon")
+    if re.search(r"\b(january|february|march|april|may|june|july|august|september|october|november|december|"
+                 r"tomorrow|next week|next month|this week|this month|20\d\d)\b", text):
+        problems.append(f"{name}: the Coming soon shelf promises a date; it must not")
+    if page.coming_links:
+        problems.append(f"{name}: the Coming soon shelf links to {page.coming_links}; its books can't be opened or bought yet")
+    return problems
 
 
 def check(facts):
@@ -125,6 +171,7 @@ def check(facts):
                     problems.append(f"{name}: says '{m.group(0)}'; the app's free book is {free}")
             if page.flags and page.flags != len(facts["languages"]):
                 problems.append(f"{name}: lists {page.flags} languages; the app reads in {len(facts['languages'])}")
+            problems += check_coming(name, page, on_sale)
 
         langs = len(facts["languages"])
         for m in re.finditer(r"\b(\w+) languages\b", low):
@@ -158,10 +205,11 @@ def check(facts):
         if buying["model"] == "every-book" and re.search(r"\bper book\b|\beach book (costs|is)\b", low):
             problems.append(f"{name}: talks about a price per book, but the live app has one Every Book purchase")
 
+        everything = (low + " " + norm(" ".join(page.coming_text)).lower()).strip()
         for label, patterns in (("speaks to children", KID_DIRECTED), ("pressures parents", PRESSURE),
                                 ("uses filler words", FILLER)):
             for pat in patterns:
-                m = re.search(pat, low)
+                m = re.search(pat, everything)
                 if m:
                     problems.append(f"{name}: {label}: '{m.group(0)}'")
 
