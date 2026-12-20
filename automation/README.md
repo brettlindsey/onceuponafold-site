@@ -68,7 +68,7 @@ A scheduled Claude run does this once a day. This file is its playbook.
       hand: coming_soon.py owns it. Never give a coming-soon book a price, a date, a link, a Free or
       New tag or "pre-order"; check_site.py fails on each of these.
     - When a coming-soon book goes on sale, step 6 puts it on the main shelf with `New` (its picture
-      is already in `assets/chars/<hero>.webp`), and coming_soon.py drops it from Coming soon in the
+      is already in `assets/chars/<book-id>.webp`), and coming_soon.py drops it from Coming soon in the
       same run.
 
 ## Never, without Brett's OK

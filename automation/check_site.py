@@ -127,7 +127,10 @@ def check_coming(name, page, on_sale):
             problems.append(f"{name}: '{t}' under Coming soon has the tags {b['tags']}; it needs exactly 'Coming soon'")
     for t in sorted({t for t in titles if titles.count(t) > 1}):
         problems.append(f"{name}: '{t}' is on the Coming soon shelf twice")
+    # Words around the books (heading, tags); titles are left out so "A New Friend" or "May I..." pass.
     text = norm(" ".join(page.coming_text)).lower()
+    for t in titles:
+        text = text.replace(t.lower(), " ")
     if re.search(r"\$\d|\bfree\b|\bnew\b", text):
         problems.append(f"{name}: the Coming soon shelf mentions a price, Free or New; it must only say Coming soon")
     if re.search(r"\b(january|february|march|april|may|june|july|august|september|october|november|december|"

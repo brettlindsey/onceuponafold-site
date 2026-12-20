@@ -82,23 +82,28 @@ def book_on(repo, ref, type_name):
     sid = re.search(r'\bid: *"([a-z0-9-]+)"', src)
     hero = re.search(r"\bcoverHero: *\.(\w+)", src)
     cloth = re.search(r"\bcloth: *0x([0-9A-Fa-f]{6})", src)
+    prefix = re.search(r'\bstudioPrefix: *"(\w+)"', src)
     if not (sid and hero):
         return None
-    raw = show(repo, ref, f"Books/{sid.group(1)}.json")
-    if not raw:
+    try:  # a book still being set up (half-written JSON, no English title yet) is skipped, not fatal
+        title = json.loads(show(repo, ref, f"Books/{sid.group(1)}.json"))["text"]["en"]["title"].strip()
+    except (ValueError, KeyError, TypeError, AttributeError):
         return None
-    title = json.loads(raw)["text"]["en"]["title"]
-    return {"id": sid.group(1), "title": title, "hero": hero.group(1),
+    if not title:
+        return None
+    return {"id": sid.group(1), "title": title, "hero": hero.group(1), "prefix": prefix.group(1) if prefix else None,
             "cloth": "#" + cloth.group(1).upper() if cloth else "#B9A88C", "ref": ref}
 
 
-def hero_png(repo, ref, hero):
-    """The hero's painting (first version) from the app's asset catalogs on that branch."""
+def hero_png(repo, ref, hero, prefix):
+    """The hero's painting (first version) from the app's asset catalogs on that branch: the book's own
+    piece (<prefix>/<hero>), or, if the book borrows it, the only piece of that name in the catalog."""
     catalog = show(repo, ref, CATALOG)
-    key = re.search(r'"(\w+)/' + re.escape(hero) + r'":', catalog)
-    if not key:
+    owners = re.findall(r'"(\w+)/' + re.escape(hero) + r'":', catalog)
+    owner = prefix if prefix in owners else (owners[0] if len(owners) == 1 else None)
+    if not owner:
         return None
-    name = f"p_{key.group(1)}_{hero}_1.imageset"
+    name = f"p_{owner}_{hero}_1.imageset"
     for folder in ("OnceUponAFold/Upcoming.xcassets", "OnceUponAFold/Assets.xcassets"):
         for path in git(repo, "ls-tree", "--name-only", ref, f"{folder}/{name}/").split():
             if path.endswith(".png"):
@@ -127,7 +132,7 @@ def coming_books(repo, facts, days):
             book = book_on(repo, ref, t)
             if not book or book["id"] in on_sale or book["id"] in seen:
                 continue
-            png = hero_png(repo, ref, book["hero"])
+            png = hero_png(repo, ref, book["hero"], book["prefix"])
             if not png:
                 skipped.append(book["title"])
                 continue
@@ -137,11 +142,17 @@ def coming_books(repo, facts, days):
     return books, sorted(set(skipped) - {b["title"] for b in books})
 
 
+def picture(book):
+    """File name of a coming-soon book's picture: named by book id (the-sea-says-shh.webp), so it can
+    never replace a picture on the main shelf, which are named by hero (kabir.webp)."""
+    return book["id"] + ".webp"
+
+
 def shelf_html(books):
     if not books:
         return ""
     items = [(f'<article class="book upcoming" style="--cloth:{b["cloth"]}"><span class="tag" aria-hidden="true">Coming soon</span>'
-              f'<h3>{html.escape(b["title"], quote=False)}</h3><img src="assets/chars/{b["hero"]}.webp" alt=""></article>') for b in books]
+              f'<h3>{html.escape(b["title"], quote=False)}</h3><img src="assets/chars/{picture(b)}" alt=""></article>') for b in books]
     rows = [items[i:i + PER_PLANK] for i in range(0, len(items), PER_PLANK)]
     out = ['<div class="coming-soon">',
            '      <div class="soon-head"><h3 id="soon">Coming soon</h3><p>Books we are making now.</p></div>']
@@ -169,7 +180,7 @@ def update(repo, facts, days, dry_run=False):
                  else '<article class="book soon">', new)
     pictures = []
     for b in books:
-        path = os.path.join(CHARS, b["hero"] + ".webp")
+        path = os.path.join(CHARS, picture(b))
         data = cut_hero(b["png"])
         if not os.path.exists(path) or open(path, "rb").read() != data:
             pictures.append(os.path.relpath(path, ROOT))
