@@ -86,6 +86,25 @@ footer a { color: var(--muted); }
 .plank { height: 24px; background: url(plank.webp) center / 100% 100%; margin-top: -4px; filter: drop-shadow(0 6px 6px rgba(74, 46, 28, .2)); }
 @media (max-width: 760px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; } .books + .plank + .books { margin-top: 22px; } .plank { display: none; } .book { min-height: 250px; padding: 10px 8px 10px 14px; } .book h3 { font-size: 13.5px; padding: 5px 6px; } .book img { max-height: 44%; } }
 
+/* Coming soon shelf (Dec 2026, Brett's pick C): books we are making now, on a shelf of their own under
+   the bookshelf. Pencil-grey pictures, dashed edges, the same gold tag as Free and New. Filled by
+   automation/coming_soon.py. */
+.coming-soon { margin-top: 44px; }
+.coming-soon .books, .coming-soon .plank { max-width: 86%; }
+.book.soon[hidden] { display: none; }
+.soon-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.soon-head h3 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 0; }
+.soon-head p { margin: 0; color: var(--muted); font-size: 15px; }
+.books.later { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.book.upcoming { min-height: 178px; padding: 12px 8px 10px 13px; background: color-mix(in srgb, var(--cloth) 22%, var(--bg)); border: 2px dashed rgba(74, 46, 28, .38); box-shadow: none; }
+.book.upcoming:hover { transform: none; }
+.book.upcoming h3 { font-size: 13.5px; padding: 5px 6px; background: color-mix(in srgb, #F5ECD8 80%, transparent); box-shadow: none; }
+.book.upcoming img { filter: grayscale(1) contrast(.85) brightness(1.08) opacity(.6); max-height: 48%; }
+.book.upcoming .tag { font-size: 11px; padding: 1px 8px; top: -10px; right: -6px; }
+.books.later + .plank + .books.later { margin-top: 18px; }
+@media (max-width: 760px) { .coming-soon .books { max-width: none; } .books.later { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; } .book.upcoming { min-height: 210px; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .book.upcoming { border-color: rgba(243, 233, 214, .3); } }
+
 .features .trio { border-top: 0; margin-top: 8px; padding-top: 20px; }
 .features .mini { height: 74px; width: auto; display: block; margin-bottom: 10px; filter: drop-shadow(0 4px 4px rgba(74, 46, 28, .15)); }
 .safe { display: flex; align-items: center; gap: 26px; padding-bottom: 12px; }

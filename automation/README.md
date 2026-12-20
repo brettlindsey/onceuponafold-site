@@ -11,8 +11,8 @@ A scheduled Claude run does this once a day. This file is its playbook.
 1. **What is live.** `python3 automation/live_store.py` prints the App Store version, date and
    What's New. Compare its version with `liveInAppStore.version` in `automation/live.json`.
 2. **Holds.** If `hold` in `live.json` names the live version, change nothing and send no message.
-   **Nothing new?** Run the checks below against the facts for the live version. If they pass, stop:
-   no commit, no message. If they fail, someone edited the site wrongly: fix it the same way as a
+   **Nothing new?** Run the checks below against the facts for the live version. If they pass, go
+   to step 10 (the Coming soon shelf) and change nothing else. If they fail, someone edited the site wrongly: fix it the same way as a
    new version (steps 4 to 8).
 3. **New version is live.** Clone `brettlindsey/onceuponafold-app` and fetch its branches with
    history (`git fetch --depth=600 origin '+refs/heads/*:refs/remotes/origin/*'`). Then
@@ -26,7 +26,8 @@ A scheduled Claude run does this once a day. This file is its playbook.
    (`git checkout <siteCommit> -- index.html support.html privacy.html`) and go to step 7.
 6. **Edit the pages, inside today's design only:**
    - Bookshelf (`index.html#books`): one `<article class="book">` per book on sale, in the app's
-     order, six to a plank, then the "More books on the way" card. A new book gets a `New` tag;
+     order, six to a plank, then the "More books on the way" card (coming_soon.py hides it while
+     the Coming soon shelf has books). A new book gets a `New` tag;
      remove `New` from books that have been out for over 30 days. Its picture is the book's hero,
      cut from the app's own painting (`OnceUponAFold/Assets.xcassets/p_<prefix>_*.imageset`),
      trimmed, about 300 px tall, saved as `assets/chars/<name>.webp`. Pick a `--cloth` colour from
@@ -45,8 +46,30 @@ A scheduled Claude run does this once a day. This file is its playbook.
 8. **Publish.** Commit to `main` with a plain message ("Site matches app 1.0.8: adds The Sea Says
    Shh"), update `live.json` (`liveInAppStore`, `siteMatches`), push, then check the live site shows it within 10
    minutes (`curl -s https://onceuponafold.com/ | grep <new title>`).
-9. **Tell Brett** in a short plain note: what changed on the site and why (the version that went
+9. **Tell Brett** (after step 10) in a short plain note: what changed on the site and why (the version that went
    live), with the phone photo. If the run stopped, say exactly what it needs from him.
+
+10. **Coming soon shelf (every run, also when nothing else changed).** Brett's rule (Dec 20 2026):
+    every book we are making shows on the homepage under "Coming soon", without asking him each
+    time, and leaves that shelf the day it goes on sale. He picked the look (pencil-grey pictures,
+    dashed edges, the gold "Coming soon" tag, a shelf of its own under the bookshelf).
+    - If the app repo isn't cloned yet, clone it and fetch every branch as in step 3, and make the
+      facts for the live version (`app_facts.py <app> --version <live version> > /tmp/facts.json`).
+    - `python3 automation/coming_soon.py <app> /tmp/facts.json` (needs Pillow: `pip install pillow`).
+      A book counts as being made when it is in `StoryLibrary.released` or `comingNext` on an app
+      branch with a commit in the last 21 days, and isn't on sale in the live app. Books with no
+      painted hero yet are listed under `waitingForArt` and appear once they have one.
+    - `"changed": false` and nothing else changed: stop. No commit, no message.
+    - Otherwise run the checks (step 7) and look at the Coming soon shelf in the photos at phone and
+      computer width. Then commit ("Site: Coming soon adds The Sleepover Tent"), push to `main` and
+      check the live site, as in step 8. No approval needed. Tell Brett in one line what was added or
+      removed, as a note, not a question.
+    - Never edit the block between `<!-- coming-soon:start -->` and `<!-- coming-soon:end -->` by
+      hand: coming_soon.py owns it. Never give a coming-soon book a price, a date, a link, a Free or
+      New tag or "pre-order"; check_site.py fails on each of these.
+    - When a coming-soon book goes on sale, step 6 puts it on the main shelf with `New` (its picture
+      is already in `assets/chars/<book-id>.webp`), and coming_soon.py drops it from Coming soon in the
+      same run.
 
 ## Never, without Brett's OK
 
@@ -55,6 +78,6 @@ A scheduled Claude run does this once a day. This file is its playbook.
   counter from a new outside host.
 - Prices, sales or offers that aren't live in the App Store. No "price going up" pressure.
 - Words aimed at children. The site speaks to parents.
-- Books that are not on sale yet, even as "coming soon" titles.
+- Books that are not on sale yet anywhere except the Coming soon shelf (step 10).
 
 If a change needs one of these, make a pull request instead of pushing to `main`, and tell Brett.
