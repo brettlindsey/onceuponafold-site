@@ -47,14 +47,18 @@ def live(countries=COUNTRIES):
     for country in countries:
         try:
             answer = lookup(country)
-        except OSError as e:
+        except (OSError, ValueError, KeyError) as e:
             errors.append(f"{country}: {e}")
             continue
         if answer:
             found.append(answer)
     if not found:
         sys.exit(f"The App Store lookup found no app {APP_ID} ({'; '.join(errors) or 'no results'})")
-    best = max(found, key=lambda a: key(a["version"]))
+    best = dict(max(found, key=lambda a: key(a["version"])))
+    # The price and link are the US store's, whichever storefront showed the newest version.
+    us = next((a for a in found if a["country"] == "us"), None)
+    best["price"] = us["price"] if us else None
+    best["url"] = us["url"] if us else best["url"].replace(f"/{best['country']}/", "/us/", 1)
     best["seen"] = {a["country"]: a["version"] for a in found}
     return best
 
