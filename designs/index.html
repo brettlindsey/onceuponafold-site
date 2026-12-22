@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Once Upon a Fold · Website · 8 options</title>
+<meta name="claude:search" content="Eight working website designs for the Once Upon a Fold pop-up storybook app, side by side. Open any one to scroll and play with its animated homepage, privacy page and support page at computer or phone width, and step between designs. A design gallery, option board or prototype chooser.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/app-favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17161B);--ink:light-dark(#201D26,#F4F1EA);--mid:light-dark(#625D6B,#B5AFBC);--line:light-dark(#E2DEE6,#37343F);--red:#C2402D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0}p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
+#all{width:min(1240px,100% - 40px);margin:0 auto;padding:44px 0 90px}#all>header{display:flex;flex-wrap:wrap;gap:14px 60px;justify-content:space-between;align-items:end;margin-bottom:36px}h1{font-size:clamp(34px,4.6vw,52px);max-width:14em}#all>header p{max-width:44ch;color:var(--mid)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 40px}article{position:relative;display:flex;flex-direction:column}
+.shot{position:relative;display:block;border:0;padding:0 0 34px;background:none;width:100%;text-align:left}.shot .c{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(30,20,40,.16)}.shot .m{position:absolute;right:22px;bottom:0;width:21%;height:auto;border-radius:12px;box-shadow:0 0 0 4px var(--bg),0 12px 24px rgba(30,20,40,.3)}.shot img{transition:translate .35s cubic-bezier(.2,.8,.2,1)}.shot:hover .m{translate:0 -10px}
+h2{font-size:29px}article p{margin-top:8px;max-width:52ch}article .t{color:var(--mid)}article .t b{color:var(--ink);font-weight:700}
+.go{align-self:flex-start;margin-top:16px;min-height:46px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 24px}.go:hover{background:var(--red);color:#fff}.pick{color:light-dark(#B03524,#FF9A86);font-weight:700}
+#view{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;background:#201D26;color:#fff}#view[hidden],#all[hidden]{display:none}
+#bar{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:16px}#bar button{min-height:44px;border:0;background:none;border-radius:10px;padding:0 12px;white-space:nowrap}#bar button:not([aria-pressed=true]):hover{background:#3A3543}#bar .n{flex:1;display:flex;justify-content:center;align-items:center}#name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bar [aria-pressed=true]{background:#fff;color:#201D26}.seg{display:flex;gap:2px}
+#stage{position:relative;overflow:hidden;background:#fff}#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}#stage.phone{background:#201D26}#stage.phone iframe{inset:auto;left:50%;top:8px;width:390px;height:844px;transform-origin:50% 0;border-radius:26px}
+@media(max-width:820px){#grid{grid-template-columns:1fr}.width{display:none!important}}@media(max-width:620px){#bar{flex-wrap:wrap;gap:0 4px;padding:4px 6px}#bar .n{order:-1;flex-basis:100%}#bar .seg{flex:1;justify-content:flex-end}#bar button{padding:0 11px}h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="all"><header><h1>Eight websites for Once Upon a Fold</h1><p>Each one is a working site, not a picture. Open it, scroll it, tap things, and turn your sound on.</p></header><div id="grid"></div></main>
+<div id="view" hidden>
+  <div id="bar"><button id="back">All 8</button><div class="n"><button id="prev" aria-label="Previous design">‹</button><span id="name" aria-live="polite"></span><button id="next" aria-label="Next design">›</button></div>
+  <div class="seg" id="pages" role="group" aria-label="Page"><button data-p="index" aria-pressed="true">Home</button><button data-p="privacy" aria-pressed="false">Privacy</button><button data-p="support" aria-pressed="false">Support</button></div>
+  <div class="seg width" role="group" aria-label="Screen"><button id="wide" aria-pressed="true">Computer</button><button id="slim" aria-pressed="false">Phone</button></div></div>
+  <div id="stage"></div>
+</div>
+<script>
+{
+const D=[
+ ['The pop-up book','A storybook lies open on the table. Scroll, and the pages turn and stand up, one tale after another.','says “pop-up book” within a second.','the book sits smaller on a phone.'],
+ ['Up the beanstalk','You climb with Jack from the garden, past the clouds and the giant’s castle, to a sky full of books.','fills a phone screen, top to bottom.','Jack leads; the other tales wait at the top.'],
+ ['Run, run','The Gingerbread Man bolts through every story, collecting a crowd, until somebody hands him his smile.','the funniest, and it tells a whole story.','sideways motion takes a little more scrolling.'],
+ ['Ten stars','A night-time site that gets darker and quieter as you go. One star lights for each book.','speaks to the tired parent at bedtime.','the calmest, so the least “wow”.'],
+ ['Huff and puff','Loud colors and five little toys: blow down the letters, knock on the door, pile up the mattresses.','lets a parent try the app’s own gestures.','the furthest from the app’s soft look.'],
+ ['Unfold','White space, big type, and one page that opens like a card. The way Apple would show it.','the clearest and quickest to read.','the least storybook of the eight.'],
+ ['The little bookshop','Walk up to the window, through the door, and lift the covers on the shelves.','puts all ten books at the center.','a busier picture than the others.'],
+ ['It draws itself','A pencil sketches the scene, colors it in, then the paper pops up.','a surprise nobody else’s app site has.','the first few seconds are grey.']],REC=0;
+const $=i=>document.getElementById(i),grid=$('grid'),stage=$('stage');let n=0,p='index',slim=false;
+grid.innerHTML=D.map((d,i)=>`<article><button class="shot" data-o="${i+1}" tabindex="-1" aria-hidden="true"><img class="c" src="gallery/${i+1}.webp" alt="" width="960" height="600"><img class="m" src="gallery/${i+1}-phone.webp" alt="" width="300" height="649"></button><h2>${i+1}. ${d[0]}</h2>${i+1===REC?'<p class="pick">My recommendation</p>':''}<p>${d[1]}</p><p class="t"><b>Best at:</b> ${d[2]} <b>Trade-off:</b> ${d[3]}</p><button class="go" data-o="${i+1}">Open ${i+1}</button></article>`).join('');
+const fit=()=>{const f=stage.firstElementChild;if(f)f.style.transform=slim?`translateX(-50%) scale(${Math.min(1,(stage.clientHeight-16)/844)})`:''};
+const load=()=>{const f=document.createElement('iframe');f.title=D[n-1][0];f.src=`${n}/${p}.html`;f.allow='autoplay; clipboard-write';stage.className=slim?'phone':'';stage.replaceChildren(f);fit();
+ f.addEventListener('load',()=>{try{const m=f.contentWindow.location.pathname.match(/(index|privacy|support)\.html$/);mark(m?m[1]:'index')}catch(e){}})};
+const mark=q=>document.querySelectorAll('#pages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===q));
+const route=()=>{const m=location.hash.match(/^#option-([1-8])(?:-(privacy|support))?$/);$('all').hidden=!!m;$('view').hidden=!m;if(!m){stage.replaceChildren();if(n){const b=grid.querySelector(`.go[data-o="${n}"]`);b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}n=0;return}
+ const N=+m[1],P=m[2]||'index';if(N===n&&P===p&&stage.firstChild){load();mark(p);return}n=N;p=P;$('name').textContent=`${n}. ${D[n-1][0]}`;mark(p);load()};
+const go=(N,P)=>{const h='#option-'+N+(P==='index'?'':'-'+P);if(location.hash===h)route();else location.hash=h};
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)go(b.dataset.o,'index')});
+$('back').onclick=()=>{location.hash='all'};$('prev').onclick=()=>go((n+6)%8+1,p);$('next').onclick=()=>go(n%8+1,p);
+$('pages').addEventListener('click',e=>{if(e.target.dataset.p)go(n,e.target.dataset.p)});
+const width=s=>{slim=s;$('wide').setAttribute('aria-pressed',!s);$('slim').setAttribute('aria-pressed',s);load()};$('wide').onclick=()=>width(false);$('slim').onclick=()=>width(true);
+addEventListener('resize',fit);addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
