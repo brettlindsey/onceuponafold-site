@@ -66,7 +66,7 @@
     /* The address is put together only when someone taps the button, so programs that collect addresses from web pages
        don't find it here. It then shows on the page too, for anyone without a mail app set up. */
     K.$$('button[data-mail]').forEach(function (b) { b.nextElementSibling.remove(); b.hidden = false; b.addEventListener('click', function () {
-      var a = ['onceuponfold', ['gmail', 'com'].join('.')].join(String.fromCharCode(64)), link = document.createElement('a');
+      var a = ['hello', ['onceuponafold', 'com'].join('.')].join(String.fromCharCode(64)), link = document.createElement('a');
       link.href = 'mailto:' + a; link.textContent = a; b.replaceWith(link); link.focus(); link.click();
     }); });
     var d = K.$('#player');
