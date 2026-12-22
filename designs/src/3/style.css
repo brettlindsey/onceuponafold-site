@@ -12,7 +12,7 @@ h2{font-size:clamp(33px,4.4vw,60px)}h3{font-size:21px;line-height:1.18}.lead{fon
 .far{height:47svh}.mid::after,.near::after,.turf::after{content:"";position:absolute;inset:40% 0 0;z-index:-1}
 .mill .sails{position:absolute;left:50%;top:22%;height:92%!important;translate:-50% -50%;transform:none}
 .ribbon .snapped{position:absolute;inset:0;opacity:0}.ribbon.done img:first-child{opacity:0}.ribbon.done .snapped{opacity:1}
-.bit{height:9svh}.bit img{height:100%;width:auto}
+.bit{height:9svh;opacity:0}.bit img{height:100%;width:auto}
 .hero{height:33svh}.hero .smile{position:absolute;inset:0;opacity:0}.hero.happy .smile{opacity:1}.hero.happy img:first-child{opacity:0}.hero.happy{animation:joy .9s}@keyframes joy{40%{translate:0 -4svh}}
 .chaser:nth-child(n){}.icing{height:33svh}
 .hero::after,.chaser::after,.icing::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:8%;border-radius:50%;background:rgba(60,35,10,.22);z-index:-1}

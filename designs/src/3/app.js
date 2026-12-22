@@ -39,7 +39,7 @@
     var dist = Math.abs(x - last) / u; last = x; legs += Math.min(6, dist) * .13 + (K.calm ? 0 : .055); // always jogging, faster when you scroll
     var put = function (d, X, Y, extra) { d.style.transform = 'translate3d(calc(-50% + ' + X.toFixed(1) + 'px),' + (-(ground + Y) * u).toFixed(1) + 'px,0)' + (extra || ''); };
     P.forEach(function (q) {
-      var sky = q[5] === 'sky', X = sky ? W * .5 + (q.x - x) * .8 : W * .5 + q.x - x, on = X > -60 * u && X < W + 60 * u && !(tight && q[1] === 'sunCookie'); q.el.style.visibility = on ? '' : 'hidden'; if (!on) return;
+      var sky = q[5] === 'sky', X = sky ? W * .5 + (q.x - x) * .8 : W * .5 + q.x - x, on = X > -60 * u && X < W + 60 * u && !(tight && q[1] === 'sunCookie'); q.el.style.visibility = on ? '' : 'hidden'; if (!on) { if (q[5] === 'straw') straws.forEach(function (s) { s.style.opacity = 0; }); return; }
       var pass = (hx - X) / u; // how far the runner is past it
       if (q[5] === 'straw') { var g = K.smooth(K.map(pass, -16, 26)); put(q.el, X + g * 40 * u, q[3] + g * 60, ' rotate(' + (g * 70).toFixed(1) + 'deg) scale(' + (1 - g * .3).toFixed(2) + ')'); q.el.style.opacity = 1 - K.map(g, .75, 1);
         straws.forEach(function (s, k) { var e = K.map(g, .02 + k * .03, .7 + k * .03); s.style.opacity = e > 0 && e < 1 ? 1 : 0; put(s, X + (e * (30 + k * 14) - 8) * u, 6 + Math.sin(e * 3) * (14 + k * 5), ' rotate(' + (e * 400 + k * 50).toFixed(0) + 'deg)'); }); return; }

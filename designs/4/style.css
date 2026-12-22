@@ -54,3 +54,4 @@ body .books.later{display:grid;grid-template-columns:repeat(6,1fr);gap:34px 14px
 @media(max-height:480px){.dusk{min-height:0;height:100svh}.words,.words h1{top:56px}.words h1{font-size:34px}.words{width:46vw}.words p{font-size:16px;line-height:1.35;margin-top:6px}.words .badge{padding-top:8px}.words .badge img{height:44px}.words .fine{font-size:15px}.moon{right:26vw;width:34svh}}
 @media(max-height:480px){.words{top:72px}.moon{right:34vw;top:18svh}}
 @media(max-height:480px){.words{width:47vw}.words .fine,.words p{max-width:none}.words h1{font-size:30px}.moon{right:29vw;top:16svh;width:30svh}}
+@media(max-height:480px){.staged .dark{min-height:0}.staged #tales h3{font-size:28px}.staged .twist{font-size:17px;margin-top:6px}.staged #tales .hear{margin-top:10px}.staged #tales .tag{margin-bottom:6px}.staged .head{top:34svh}}

@@ -23,13 +23,14 @@
   var cv = K.$('#sky'), g = cv.getContext('2d'), st = [], W, H, r = 11, rnd = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
   for (var i = 0; i < 230; i++) st.push([rnd(), rnd(), .4 + rnd() * rnd() * 1.7, rnd() * 6.3, .05 + rnd() * .16]);
   var fit = function () { var d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener('resize', fit);
-  var shoot = 0; (function draw(ms) {
+  var draw = function (ms) {
     var t = K.calm ? 0 : ms / 1000, y = scrollY, end = K.clamp(y / Math.max(1, document.documentElement.scrollHeight - H)); g.clearRect(0, 0, W, H); g.fillStyle = '#FFF3D0';
     st.forEach(function (s) { g.globalAlpha = (1 - end * .55) * (.35 + .4 * Math.sin(t * (.5 + s[4] * 4) + s[3])) + .1; g.beginPath(); g.arc(s[0] * W, (((s[1] - y / H * s[4]) % 1) + 1) % 1 * H, s[2], 0, 7); g.fill(); });
     var c = t % 11; if (!K.calm && c < 1) { g.globalAlpha = Math.sin(c * Math.PI) * .8; g.strokeStyle = '#FFF3D0'; g.lineWidth = 1.6; g.beginPath(); var sx = W * (.2 + .6 * ((Math.floor(t / 11) * .37) % 1)), sy = H * .1; g.moveTo(sx + c * 260, sy + c * 110); g.lineTo(sx + c * 260 - 70, sy + c * 110 - 30); g.stroke(); }
     if (y < H) moon.style.transform = 'translate3d(0,' + (y * .35 + Math.sin(t * .5) * 5 + (K.calm ? 0 : (1 - K.smooth(K.map(t, .2, 2.8))) * H * .5)).toFixed(1) + 'px,0)';
     if (!K.calm) requestAnimationFrame(draw);
-  })(performance.now());
+  };
+  draw(performance.now()); if (K.calm) addEventListener('resize', function () { draw(0); }); // resizing wipes the sky
   // the last row of stars nods off one by one
   var row = K.$('.row'); for (i = 0; i < 10; i++) row.insertAdjacentHTML('beforeend', '<span style="--i:' + i + '"><img src="' + A + 'starYawn.webp" alt="" loading="lazy"><img src="' + A + 'starSleep.webp" alt="" loading="lazy"></span>');
   new IntersectionObserver(function (e) { if (e[0].isIntersecting) K.$('#goodnight').classList.add('asleep'); }, { threshold: .45 }).observe(K.$('#goodnight'));

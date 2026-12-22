@@ -64,3 +64,5 @@ main,.foot{transition:filter 1.2s}.lampoff main{filter:brightness(.62) saturate(
 @media(max-width:760px){.kerb{min-height:560px}.over{top:62px}.over h1{font-size:min(8.6vw,36px)}.over p{font-size:16px;line-height:1.35;margin-top:6px}.shop{height:44svh;bottom:18svh}.board{bottom:10px;padding:9px 14px 6px;border-width:7px}.board p{font-size:16px}.board strong{font-size:18px;margin-bottom:2px}.board .badge{padding:5px 0}.board .fine{font-size:15px}.books.later .upcoming{flex:0 0 46%!important}}
 @media(max-height:720px) and (min-width:761px){.kerb{min-height:0}.over{top:56px}.over h1{font-size:38px}.over p{font-size:18px;margin-top:4px;max-width:none}.shop{height:min(58svh,calc(var(--w)*.62))}}
 @media(max-height:480px){.over h1{font-size:28px}.over p{display:none}.board{bottom:6px;width:210px;padding:6px 10px 4px;border-width:6px}.board .badge{padding:4px 0}.board .badge img{height:42px}.board p{font-size:15px}.board strong{font-size:16px}}
+@media(max-height:480px){.kerb{min-height:0}}
+@media(max-height:480px){.shop .sign span{display:none}}

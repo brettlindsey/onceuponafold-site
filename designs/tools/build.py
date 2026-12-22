@@ -58,7 +58,7 @@ NOJS = {
  3: '.course,.view{height:auto;position:static}.view{padding:90px 0 40px}.sign{position:static;padding:0 20px 40px}.miles{display:none}',
  6: '.unfold,.stage{height:auto;min-height:0;position:static}.stage{padding:100px 20px 40px}.first,.second{position:static;visibility:visible;translate:none;width:auto;margin-bottom:40px}.page{display:none}.say span{color:inherit}',
  7: '.street{height:100svh}.room{margin-top:0}.book .cover>img{transform:none;opacity:1}.book h3{position:static;width:auto;height:auto;clip-path:none;color:#FFF3D8}',
- 8: '.sketch,.sheet{height:auto;min-height:0;position:static}.sheet{padding:90px 20px 40px}.cap{position:static;opacity:1;transform:none;width:auto;margin-bottom:40px}.pencil,.scene{display:none}'}
+ 8: '.sketch,.sheet{height:auto;min-height:0;position:static}.sheet{padding:90px 20px 40px}.cap{position:relative;inset:auto;opacity:1;pointer-events:auto;transform:none;width:auto;margin-bottom:40px}.pencil,.scene{display:none}'}
 def page(n, title, desc, body, cls=''):
     return f'''<!doctype html>
 <html lang="en">
@@ -72,7 +72,7 @@ def page(n, title, desc, body, cls=''):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONTS[n]}&display=swap">
 <link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="style.css">
-<noscript><style>button[data-say]{{display:none}}{NOJS.get(n, '')}</style></noscript>
+<noscript><style>.hear,.lull,[data-say] i{{display:none!important}}button[data-say]{{cursor:default}}{NOJS.get(n, '')}</style></noscript>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to the page</a>
@@ -81,6 +81,7 @@ def page(n, title, desc, body, cls=''):
 </html>
 '''
 def fill(s):
+    s = s.replace('<a class="logo" href="index.html">', '<a class="logo" href="index.html" aria-label="Once Upon a Fold">')
     for k, v in {'BOOKS': shelf(), 'SOON': soon, 'FOOT': FOOT, 'BADGE': BADGE, 'VIDEO': VIDEO, 'LANGS': LANGS, 'SOCIAL': SOCIAL}.items(): s = s.replace('{{'+k+'}}', v)
     return s
 for n in [int(x) for x in sys.argv[1:]] or range(1, 9):

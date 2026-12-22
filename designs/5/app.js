@@ -10,17 +10,18 @@
   var bits = K.$$('i', h1).concat(straw).map(function (el) { return { el: el, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }; }), st = [];
   pics(['wolfInhale', 'wolfPuff', 'wolfTired', 'wolfSheepish', 'strawBits']);
   for (var i = 0; i < 14; i++) { var im = new Image(); im.src = A + 'strawBits.webp'; im.alt = ''; im.className = 'fleck'; $('.ground').appendChild(im); st.push({ el: im, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, life: 0 }); }
-  var face = function (n) { wolf.src = A + n + '.webp'; }, hold = 0, solo = 0, t0 = 0, state = 0, back = 0;
-  function start(alone) { var cut = state && solo && alone !== 1; if (state && !cut) return; state = 1; solo = alone === 1; hold = 0; huff.classList.remove('puff'); t0 = performance.now(); face('wolfInhale'); huff.classList.add('inhale'); K.fx('wolf-huff', .6); if (!cut) loop(); }
+  var face = function (n) { wolf.src = A + n + '.webp'; }, hold = 0, solo = 0, t0 = 0, state = 0, back = 0, after = [];
+  function start(alone) { var cut = state && solo && alone !== 1; if (state && !cut) return; state = 1; solo = alone === 1; hold = 0; after.forEach(clearTimeout); huff.classList.remove('puff'); t0 = performance.now(); face('wolfInhale'); huff.classList.add('inhale'); K.fx('wolf-huff', .6); if (!cut) loop(); }
   function letgo() { if (state !== 1) return; state = 2; var pow = K.clamp(.35 + hold * .75, 0, 1.1); face('wolfPuff'); huff.classList.remove('inhale'); huff.classList.add('puff'); blow.style.setProperty('--p', 0); K.fx('wolf-puff', .7); K.fx('sticks-crack', .3);
-    if (K.calm) { state = 0; huff.classList.remove('puff'); return; }
+    if (K.calm) { state = 0; pt = 0; wolf.style.scale = ''; huff.classList.remove('puff'); after = [setTimeout(function () { face('wolfSheepish'); }, 1200)]; return; }
     var wx = wolf.getBoundingClientRect(), cx = wx.right, cy = wx.top + wx.height * .3;
     bits.forEach(function (b) { if (solo && b.el !== straw) return; var r = b.el.getBoundingClientRect(), dx = r.left - cx, d = Math.hypot(dx, r.top - cy) / W(), f = pow * (1.25 - Math.min(.8, d)); b.vx = (900 + Math.random() * 1300) * f; b.vy = -(300 + Math.random() * 900) * f; b.vr = (Math.random() - .3) * 900 * f; });
     st.forEach(function (s) { s.x = s.y = 0; s.life = 1; s.vx = 500 + Math.random() * 1400; s.vy = -200 - Math.random() * 800; s.vr = Math.random() * 700; });
-    back = performance.now() + 1500; setTimeout(function () { huff.classList.remove('puff'); face('wolfTired'); }, 900); setTimeout(function () { face('wolfSheepish'); }, 2900); }
+    back = performance.now() + 1500; after = [setTimeout(function () { huff.classList.remove('puff'); face('wolfTired'); }, 900), setTimeout(function () { face('wolfSheepish'); }, 2900)]; }
   var pt = 0; function loop(t) {
+    if (!state) return;
     t = t || performance.now(); var dt = Math.min(.033, (t - (pt || t)) / 1000); pt = t;
-    if (state === 1) { hold = K.clamp((t - t0) / 1300); blow.style.setProperty('--p', hold); wolf.style.scale = (1 + hold * .1) + ' ' + (1 + hold * .06); bits.forEach(function (b, k) { if (solo && b.el !== straw) return; b.el.style.transform = 'translate(' + (-hold * 9 * Math.random()).toFixed(1) + 'px,' + (hold * 5 * (Math.random() - .5)).toFixed(1) + 'px)'; }); }
+    if (state === 1) { hold = K.clamp((t - t0) / 1300); blow.style.setProperty('--p', hold); if (!K.calm) wolf.style.scale = (1 + hold * .1) + ' ' + (1 + hold * .06); bits.forEach(function (b, k) { if (K.calm || solo && b.el !== straw) return; b.el.style.transform = 'translate(' + (-hold * 9 * Math.random()).toFixed(1) + 'px,' + (hold * 5 * (Math.random() - .5)).toFixed(1) + 'px)'; }); }
     if (state === 2) { wolf.style.scale = ''; var home = t > back, still = true;
       bits.forEach(function (b, k) { if (solo && b.el !== straw) return; if (home) { var k1 = 46, c = 9; b.vx += (-k1 * b.x - c * b.vx) * dt; b.vy += (-k1 * b.y - c * b.vy) * dt; b.vr += (-k1 * b.r - c * b.vr) * dt; } else { b.vy += 900 * dt; b.vx *= .985; }
         b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; if (Math.abs(b.x) + Math.abs(b.y) + Math.abs(b.vx) * .2 > 1.2) still = false; b.el.style.transform = 'translate(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px) rotate(' + b.r.toFixed(1) + 'deg)'; });
