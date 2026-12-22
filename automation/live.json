@@ -13,11 +13,5 @@
     "appCommit": "a0cbaff2db60829d5b66563b2909d0b264163b5a",
     "note": "Ready for Sale since 9:54 PM ET Dec 19 2026 (App Store Connect + uncached iTunes lookup)."
   },
-  "prepared": {
-    "1.0.5": {
-      "siteCommit": "18a030c026e8eb406fb793d3191241a040caa822",
-      "branch": "claude/site-match-live-1.0.5",
-      "why": "The site as it should be while 1.0.5 is live."
-    }
-  }
+  "prepared": {}
 }
