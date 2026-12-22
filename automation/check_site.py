@@ -40,6 +40,7 @@ class Page(html.parser.HTMLParser):
         self.text, self.shelf, self.loads, self.links, self._in_book, self._h3 = [], [], [], [], 0, False
         self.free_tags, self.flags, self.scripts, self._tag, self._script, self._flags = [], 0, [], False, False, 0
         # The Coming soon shelf (coming_soon.py): books being made, kept apart from the books on sale.
+        self.says, self.blurbs, self._twist = [], [], False
         self.coming, self.coming_text, self.coming_links, self._coming, self._upcoming = [], [], [], 0, False
 
     def handle_starttag(self, tag, attrs):
@@ -54,6 +55,12 @@ class Page(html.parser.HTMLParser):
             self._in_book += 1
         if tag == "span" and "tag" in cls and (self._in_book or self._upcoming):
             self._tag = True
+        if a.get("data-say"):
+            self.says.append(a["data-say"])
+        if tag == "article" and "book" in cls and "soon" not in cls and "upcoming" not in cls:
+            self.blurbs.append("")
+        if tag == "p":
+            self._twist = "twist" in cls
         if tag == "script" and not a.get("src"):
             self._script = True
         if tag == "ul" and "flags" in cls:
@@ -82,6 +89,8 @@ class Page(html.parser.HTMLParser):
             self._script = False
         if tag == "ul" and self._flags:
             self._flags -= 1
+        if tag == "p":
+            self._twist = False
         if tag == "h3":
             self._h3 = False
         if tag == "article" and self._upcoming:
@@ -105,6 +114,8 @@ class Page(html.parser.HTMLParser):
         self.text.append(data)
         if self._tag and data.strip().lower() == "free":
             self.free_tags.append(len(self.shelf))  # the title that follows the tag
+        if self._twist and self.blurbs:
+            self.blurbs[-1] += data
         if self._h3:
             self.shelf[-1] += data
 
@@ -165,6 +176,9 @@ def check(facts):
             for t in shelf:
                 if t not in on_sale:
                     problems.append(f"{name}: the bookshelf shows '{t}', which isn't on sale in the live app")
+            for t, blurb in zip(shelf, page.blurbs):
+                if not blurb.strip():
+                    problems.append(f"{name}: '{t}' has no line under its title (the <p class=\"twist\">)")
             tagged = sorted(shelf[i] for i in page.free_tags if i < len(shelf))
             if tagged != sorted(free):
                 problems.append(f"{name}: the Free tag is on {tagged or 'no book'}; the app's free book is {free}")
@@ -216,6 +230,9 @@ def check(facts):
                 if m:
                     problems.append(f"{name}: {label}: '{m.group(0)}'")
 
+        for say in sorted(set(page.says)):
+            if not os.path.exists(os.path.join(ROOT, "assets", "snd", say + ".mp3")):
+                problems.append(f"{name}: the sound assets/snd/{say}.mp3 doesn't exist")
         for src in page.loads:
             u = urllib.parse.urlparse(src)
             if u.scheme in ("http", "https"):

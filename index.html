@@ -2,205 +2,115 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Once Upon a Fold</title>
-<meta name="description" content="Pop-up fairy tales that come alive, read aloud by a full voice cast. Made for iPhone Duo, lovely on every iPhone and iPad.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F2E3C4">
+<title>Once Upon a Fold: pop-up storybooks for iPhone Duo, iPhone and iPad</title>
+<meta name="description" content="Pop-up storybooks for iPhone Duo, iPhone and iPad, read aloud by a full voice cast. Free with The Three Little Pigs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onceuponafold.com/">
 <meta property="og:title" content="Once Upon a Fold">
-<meta property="og:description" content="Pop-up fairy tales that come alive, read aloud by a full voice cast.">
-<meta property="og:image" content="https://onceuponafold.com/assets/preview-poster.jpg">
+<meta property="og:description" content="Fairy tales that fold up off the page, read aloud by a full voice cast.">
+<meta property="og:image" content="https://onceuponafold.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open pop-up book on a gingham cloth: the three little pigs, their mother, the wolf and two houses standing up as paper cut-outs">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/app-favicon.png">
 <link rel="apple-touch-icon" href="assets/app-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261220b">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261222">
+<noscript><style>.hear,.lull,[data-say] i{display:none!important}button[data-say]{cursor:default}.track,.stage{height:auto;position:static}.stage{padding:90px 0 50px}.says{position:relative;inset:auto;pointer-events:auto}.say{grid-area:auto;pointer-events:auto;opacity:1;transform:none;margin-bottom:40px}.scene,.turn{display:none}</style></noscript>
 </head>
 <body class="home">
-<header>
-  <nav aria-label="Site" class="wide">
-    <a class="home-link" href="./"><img src="assets/app-icon.png" alt="Once Upon a Fold home"><span>Once Upon a Fold</span></a>
-    <details class="menu">
-      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
-      <div class="menu-panel">
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Support</a>
-        <span class="social"><a href="https://www.instagram.com/onceuponafold" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@onceuponafold.com" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z"/></svg></a><a href="https://x.com/OnceUponaFold" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a></span>
-      </div>
-    </details>
-  </nav>
-  <div class="hero">
-    <h1>Fairy tales that pop up<br>and come alive.</h1>
-    <p class="lead">A pop-up storybook app for little ones, read aloud by a full voice cast. Made for iPhone Duo, lovely on every iPhone and iPad.</p>
-    <div class="hero-actions">
-      <a class="badge" href="https://apps.apple.com/app/id6826041039" aria-label="Download on the App Store"><img src="assets/app-store-badge.png" alt="Download on the App Store" width="185" height="55"></a>
-      <a class="watch-btn" href="#watch" data-player aria-label="Watch it unfold: 30-second video"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.2 L9 5 L2.5 8.8Z" fill="currentColor"/></svg>Watch it unfold <span class="watch-time" aria-hidden="true">0:30</span></a>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="logo" href="./" aria-label="Once Upon a Fold"><img src="assets/app-icon.png" alt="" width="36" height="36">Once Upon a Fold</a><nav aria-label="Site"><a href="#books">Books</a><a href="support.html">Support</a><a class="get" href="https://apps.apple.com/app/id6826041039">Get the app</a></nav></header>
+<main id="main">
+<!-- The pop-up book: five scenes. Their pictures are listed in assets/site.js; the words are here. -->
+<div class="track" id="track">
+  <div class="stage" id="stage">
+    <div class="night" aria-hidden="true"></div>
+    <div class="says">
+      <section class="say on"><h1>Fairy tales that fold up off the page.</h1><p>Pop-up storybooks for iPhone Duo, iPhone and iPad, read aloud by a full voice cast.</p><a class="badge" href="https://apps.apple.com/app/id6826041039"><img src="assets/app-store-badge.png" alt="Download on the App Store" width="181" height="54"></a><p class="fine">Free with The Three Little Pigs. For ages 5 and under.</p></section>
+      <section class="say"><h2>Little hands make the big moments.</h2><p>Swipe up and the beanstalk climbs into the clouds. Blow, and the wolf huffs the straw house away.</p></section>
+      <section class="say"><h2>Every character has a voice.</h2><p>And a sense of humor. “All the better to eat… your cookies with!”</p><button class="hear big" type="button" data-say="wolf-cookies" aria-pressed="false"><i aria-hidden="true"></i>Hear the wolf</button></section>
+      <section class="say"><h2>Old stories, kinder endings.</h2><p>Nobody gets eaten. The troll under the bridge was only trying to nap.</p><button class="hear big" type="button" data-say="troll-nap" aria-pressed="false"><i aria-hidden="true"></i>Hear the troll</button></section>
+      <section class="say"><h2>Then the lights go down.</h2><p>In bedtime mode each page is a little darker and calmer, with a softer, slower voice.</p><button class="hear big" type="button" data-say="papa-star" aria-pressed="false"><i aria-hidden="true"></i>Hear Papa say goodnight</button></section>
     </div>
-    <p class="small">Free to download, with The Three Little Pigs included. For ages 5 and under.</p>
+    <div class="scene" aria-hidden="true"><div class="table" id="table"></div></div>
+    <button class="turn" id="turn" type="button"><span>Turn the page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <!-- The whole cast, standing along one ground line. -->
-  <div class="cast" aria-hidden="true">
-    <img src="assets/chars/pigStraw.webp?v=2" alt="" style="--h:118px">
-    <img src="assets/chars/wolf.webp?v=2" alt="" style="--h:150px">
-    <img src="assets/chars/jack.webp?v=2" alt="" style="--h:124px">
-    <img src="assets/chars/goldilocks.webp?v=2" alt="" style="--h:128px">
-    <img src="assets/chars/babyBear.webp?v=2" alt="" style="--h:112px">
-    <img src="assets/chars/redHood.webp?v=2" alt="" style="--h:118px">
-    <img src="assets/chars/wolfRed.webp?v=2" alt="" style="--h:142px">
-    <img src="assets/chars/gingerSmile.webp?v=2" alt="" style="--h:112px">
-  </div>
-  <div class="ground" aria-hidden="true"></div>
-</header>
+</div>
 
-<main class="wide">
-  <!-- The 30-second App Store preview, hosted here (no YouTube or other third-party player). Dec 2026. -->
-  <section class="watch" id="watch" aria-labelledby="watch-title">
-    <h2 id="watch-title">See it in 30 seconds</h2>
-    <p class="muted">Open a book and the story pops up off the page. Tap play to hear the cast.</p>
-    <div class="film">
-      <video controls playsinline preload="none" poster="assets/video/once-upon-a-fold-duo-poster.jpg" width="1280" height="590" aria-describedby="watch-desc">
-        <source src="assets/video/once-upon-a-fold-duo.mp4" type="video/mp4">
-        <a href="assets/video/once-upon-a-fold-duo.mp4">Watch the 30-second preview</a>
-      </video>
-    </div>
-    <p class="small" id="watch-desc">Shown on iPhone Duo: The Three Little Pigs, Jack and the Beanstalk, Little Red Riding Hood, Goldilocks and The Gingerbread Man, then bedtime mode.</p>
-  </section>
-
-  <!-- The app on every device it's made for. -->
-  <section class="devices" aria-labelledby="devices">
-    <h2 id="devices">Made for iPhone Duo, iPhone and iPad</h2>
-    <p class="muted">Open iPhone Duo like a book and the story pops up across the big inside screen. On iPhone and iPad, turn it sideways and read.</p>
-    <div class="device-row">
-      <figure class="device duo">
-        <div class="screen"><img src="assets/shot-duo.webp?v=2" alt="Little Red Riding Hood on iPhone Duo: the wolf in Grandma's nightcap, tucked up in her bed" loading="lazy"></div>
-        <figcaption>iPhone Duo</figcaption>
-      </figure>
-      <figure class="device ipad">
-        <div class="screen"><img src="assets/shot-ipad.webp?v=2" alt="Jack and the Beanstalk on iPad: the magic beanstalk grows up into the sky" loading="lazy"></div>
-        <figcaption>iPad</figcaption>
-      </figure>
-      <figure class="device iphone">
-        <div class="screen"><img src="assets/shot-iphone.webp?v=2" alt="The Three Little Pigs on iPhone: the wolf huffs and puffs at the straw house" loading="lazy"></div>
-        <figcaption>iPhone</figcaption>
-      </figure>
-    </div>
-  </section>
-
-
-  <!-- The five reading languages (Nov 2026). -->
-  <section class="languages" aria-labelledby="langs">
-    <h2 id="langs">Read aloud in five languages</h2>
-    <p class="muted">Every book is read aloud in your child's language, with the words on the page in the same language. Switch any time in Grown-ups.</p>
-    <ul class="flags">
-      <li><span class="flag" aria-hidden="true">🇺🇸</span><strong>Hello!</strong><span>English</span></li>
-      <li><span class="flag" aria-hidden="true">🇲🇽</span><strong>¡Hola!</strong><span>Español</span></li>
-      <li><span class="flag" aria-hidden="true">🇫🇷</span><strong>Bonjour !</strong><span>Français</span></li>
-      <li><span class="flag" aria-hidden="true">🇩🇪</span><strong>Hallo!</strong><span>Deutsch</span></li>
-      <li><span class="flag" aria-hidden="true">🇯🇵</span><strong>こんにちは</strong><span>日本語</span></li>
-    </ul>
-  </section>
-
-  <section id="books" aria-labelledby="shelf">
-    <h2 id="shelf">The bookshelf</h2>
-    <p class="muted">Eight classic tales retold with a wink, two bedtime stories of our own, and more on the way. The Three Little Pigs is free. One $4.99 purchase unlocks every other book, and every new book we add. No subscription.</p>
-    <div class="books">
-      <article class="book" style="--cloth:#E0533F"><span class="tag">Free</span><h3>The Three Little Pigs</h3><img src="assets/chars/pigBricks.webp?v=2" alt="The third little pig in her hard hat"></article>
-      <article class="book" style="--cloth:#4E9A54"><h3>Jack and the Beanstalk</h3><img src="assets/chars/jack.webp?v=2" alt="Jack"></article>
-      <article class="book" style="--cloth:#3F7CC4"><h3>Goldilocks and the Three Bears</h3><img src="assets/chars/goldilocks.webp?v=2" alt="Goldilocks with her notebook"></article>
-      <article class="book" style="--cloth:#B8336A"><h3>Little Red Riding Hood</h3><img src="assets/chars/redHood.webp?v=2" alt="Little Red Riding Hood with her basket"></article>
-      <article class="book" style="--cloth:#4FB0A0"><h3>The Gingerbread Man</h3><img src="assets/chars/gingerSmile.webp?v=2" alt="The Gingerbread Man, smiling"></article>
-      <article class="book" style="--cloth:#5F7F9E"><h3>The Three Billy Goats Gruff</h3><img src="assets/chars/kidGoat.webp" alt="The littlest billy goat, trotting"></article>
-    </div>
-    <div class="plank" aria-hidden="true"></div>
-    <div class="books">
-      <article class="book" style="--cloth:#8E6BA8"><h3>The Princess and the Pea</h3><img src="assets/chars/princess.webp" alt="The princess, dripping wet from the rain"></article>
-      <article class="book" style="--cloth:#D98A3D"><h3>The Tortoise and the Hare</h3><img src="assets/chars/tortoise.webp" alt="The tortoise in his scarf"></article>
-      <article class="book" style="--cloth:#2E4A8C"><span class="tag">New</span><h3>Ten Stars Over the Neem Tree</h3><img src="assets/chars/kabir.webp" alt="Kabir in his pajamas, waving"></article>
-      <article class="book" style="--cloth:#C9583E"><span class="tag">New</span><h3>The Chicken Who Laid a Cupcake</h3><img src="assets/chars/henrietta.webp" alt="Henrietta the hen with her trumpet"></article>
+<section class="shelfroom" id="books"><div class="wrap">
+  <h2>Ten books on the shelf</h2>
+  <p class="lead">Eight classic tales retold with a wink, two bedtime stories of our own, and more on the way.</p>
+  <div class="books">
+      <article class="book" style="--cloth:#E0533F;--i:0" data-in><span class="tag">Free</span><div class="cover"><img src="assets/chars/pigBricks.webp" alt="The third little pig in her hard hat" loading="lazy"></div><h3>The Three Little Pigs</h3><p class="twist">The wolf ends up asking for a house of his own.</p><button class="hear" type="button" data-say="wolf-house" aria-pressed="false"><i aria-hidden="true"></i>Hear the wolf</button></article>
+      <article class="book" style="--cloth:#4E9A54;--i:1" data-in><div class="cover"><img src="assets/chars/jack.webp" alt="Jack" loading="lazy"></div><h3>Jack and the Beanstalk</h3><p class="twist">A giant who just wants some peace and quiet.</p><button class="hear" type="button" data-say="giant-peace" aria-pressed="false"><i aria-hidden="true"></i>Hear the giant</button></article>
+      <article class="book" style="--cloth:#3F7CC4;--i:2" data-in><div class="cover"><img src="assets/chars/goldilocks.webp" alt="Goldilocks with her notebook" loading="lazy"></div><h3>Goldilocks and the Three Bears</h3><p class="twist">A tiny food critic with a very serious notebook.</p><button class="hear" type="button" data-say="goldi-five" aria-pressed="false"><i aria-hidden="true"></i>Hear Goldilocks</button></article>
+      <article class="book" style="--cloth:#B8336A;--i:3" data-in><div class="cover"><img src="assets/chars/redHood.webp" alt="Little Red Riding Hood with her basket" loading="lazy"></div><h3>Little Red Riding Hood</h3><p class="twist">Grandma is far too clever for the wolf.</p><button class="hear" type="button" data-say="wolf-cookies" aria-pressed="false"><i aria-hidden="true"></i>Hear the wolf</button></article>
+      <article class="book" style="--cloth:#4FB0A0;--i:4" data-in><div class="cover"><img src="assets/chars/gingerSmile.webp" alt="The Gingerbread Man, smiling" loading="lazy"></div><h3>The Gingerbread Man</h3><p class="twist">Why is everyone chasing him? He forgot his smile.</p><button class="hear" type="button" data-say="ginger-run" aria-pressed="false"><i aria-hidden="true"></i>Hear him run</button></article>
+      <article class="book" style="--cloth:#5F7F9E;--i:5" data-in><div class="cover"><img src="assets/chars/kidGoat.webp" alt="The littlest billy goat, trotting" loading="lazy"></div><h3>The Three Billy Goats Gruff</h3><p class="twist">Trip-trap! The troll only wants a quiet nap.</p><button class="hear" type="button" data-say="troll-nap" aria-pressed="false"><i aria-hidden="true"></i>Hear the troll</button></article>
+      <article class="book" style="--cloth:#8E6BA8;--i:6" data-in><div class="cover"><img src="assets/chars/princess.webp" alt="The princess, dripping wet from the rain" loading="lazy"></div><h3>The Princess and the Pea</h3><p class="twist">Twenty mattresses, one tiny pea, no sleep at all.</p><button class="hear" type="button" data-say="princess-boulder" aria-pressed="false"><i aria-hidden="true"></i>Hear the princess</button></article>
+      <article class="book" style="--cloth:#D98A3D;--i:7" data-in><div class="cover"><img src="assets/chars/tortoise.webp" alt="The tortoise in his scarf" loading="lazy"></div><h3>The Tortoise and the Hare</h3><p class="twist">Slow and steady, and a hare who learns to slow down.</p><button class="hear" type="button" data-say="hare-nap" aria-pressed="false"><i aria-hidden="true"></i>Hear the hare</button></article>
+      <article class="book" style="--cloth:#2E4A8C;--i:8" data-in><span class="tag">New</span><div class="cover"><img src="assets/chars/kabir.webp" alt="Kabir in his pajamas, waving" loading="lazy"></div><h3>Ten Stars Over the Neem Tree</h3><p class="twist">Kabir and Papa count ten stars to sleep.</p><button class="hear" type="button" data-say="kabir-five" aria-pressed="false"><i aria-hidden="true"></i>Hear Kabir</button></article>
+      <article class="book" style="--cloth:#C9583E;--i:9" data-in><span class="tag">New</span><div class="cover"><img src="assets/chars/henrietta.webp" alt="Henrietta the hen with her trumpet" loading="lazy"></div><h3>The Chicken Who Laid a Cupcake</h3><p class="twist">Surprise after surprise, then an ordinary egg.</p><button class="hear" type="button" data-say="teta-never" aria-pressed="false"><i aria-hidden="true"></i>Hear Teta</button></article>
       <article class="book soon" hidden><p>More books<br>on the way</p></article>
-    </div>
-    <div class="plank" aria-hidden="true"></div>
-    <!-- coming-soon:start -->
+  </div>
+  <div class="deal" data-in>
+    <img src="assets/art/goldenEgg.webp" alt="" width="122" height="160" loading="lazy">
+    <div><h3>One purchase. Every book.</h3><p>The Three Little Pigs is free. One $4.99 purchase unlocks every other book, and every new book we add. No subscription. Read the first two pages of any book free.</p></div>
+  </div>
+  <!-- coming-soon:start -->
     <div class="coming-soon">
       <div class="soon-head"><h3 id="soon">Coming soon</h3><p>Books we are making now.</p></div>
       <div class="books later" role="list" aria-labelledby="soon">
-        <article role="listitem" class="book upcoming" style="--cloth:#2F8F9D"><span class="tag" aria-hidden="true">Coming soon</span><h3>Just One More, Moon!</h3><img src="assets/chars/just-one-more-moon.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#3D7A4A"><span class="tag" aria-hidden="true">Coming soon</span><h3>Abena's Whisper School</h3><img src="assets/chars/abenas-whisper-school.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#B4485A"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Star in the Strawberry Patch</h3><img src="assets/chars/the-star-in-the-strawberry-patch.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#C9763B"><span class="tag" aria-hidden="true">Coming soon</span><h3>See You in the Morning, Bakery</h3><img src="assets/chars/see-you-in-the-morning-bakery.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#E3B23C"><span class="tag" aria-hidden="true">Coming soon</span><h3>Hana and the Blooming Puddles</h3><img src="assets/chars/hana-and-the-blooming-puddles.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#2F7F8C"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Sea Says Shh</h3><img src="assets/chars/the-sea-says-shh.webp" alt=""></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#2F8F9D"><span class="tag" aria-hidden="true">Coming soon</span><h3>Just One More, Moon!</h3><img src="assets/chars/just-one-more-moon.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#3D7A4A"><span class="tag" aria-hidden="true">Coming soon</span><h3>Abena's Whisper School</h3><img src="assets/chars/abenas-whisper-school.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#B4485A"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Star in the Strawberry Patch</h3><img src="assets/chars/the-star-in-the-strawberry-patch.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#C9763B"><span class="tag" aria-hidden="true">Coming soon</span><h3>See You in the Morning, Bakery</h3><img src="assets/chars/see-you-in-the-morning-bakery.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#E3B23C"><span class="tag" aria-hidden="true">Coming soon</span><h3>Hana and the Blooming Puddles</h3><img src="assets/chars/hana-and-the-blooming-puddles.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#2F7F8C"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Sea Says Shh</h3><img src="assets/chars/the-sea-says-shh.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#6F8F5A"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Mole Who Collected Sounds</h3><img src="assets/chars/the-mole-who-collected-sounds.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#8A4F2C"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Squirrel Who Forgot</h3><img src="assets/chars/the-squirrel-who-forgot.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#2E5C82"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Lighthouse That Yawned</h3><img src="assets/chars/the-lighthouse-that-yawned.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#6E4C8E"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Sleepover Tent</h3><img src="assets/chars/the-sleepover-tent.webp" alt="" loading="lazy"></article>
+        <article role="listitem" class="book upcoming" style="--cloth:#3F6FA8"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Upside-Down Evening</h3><img src="assets/chars/the-upside-down-evening.webp" alt="" loading="lazy"></article>
       </div>
-      <div class="plank" aria-hidden="true"></div>
-      <div class="books later" role="list" aria-labelledby="soon">
-        <article role="listitem" class="book upcoming" style="--cloth:#6F8F5A"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Mole Who Collected Sounds</h3><img src="assets/chars/the-mole-who-collected-sounds.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#8A4F2C"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Squirrel Who Forgot</h3><img src="assets/chars/the-squirrel-who-forgot.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#2E5C82"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Lighthouse That Yawned</h3><img src="assets/chars/the-lighthouse-that-yawned.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#6E4C8E"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Sleepover Tent</h3><img src="assets/chars/the-sleepover-tent.webp" alt=""></article>
-        <article role="listitem" class="book upcoming" style="--cloth:#3F6FA8"><span class="tag" aria-hidden="true">Coming soon</span><h3>The Upside-Down Evening</h3><img src="assets/chars/the-upside-down-evening.webp" alt=""></article>
-      </div>
-      <div class="plank" aria-hidden="true"></div>
     </div>
     <!-- coming-soon:end -->
-  </section>
+</div></section>
 
-  <section aria-labelledby="more" class="features">
-    <h2 id="more">Made for storytime</h2>
-    <div class="trio">
-      <div><img src="assets/chars/wolf.webp?v=2" alt="" class="mini"><h3>Read aloud</h3><p>A full cast of voices, with sound effects and music for every book. In English, Spanish, French, German and Japanese.</p></div>
-      <div><img src="assets/chars/goldilocks.webp?v=2" alt="" class="mini"><h3>Be the star</h3><p>Add a photo and your child's face appears on the hero, a little bobble-headed.</p></div>
-      <div><img src="assets/chars/hen.webp?v=2" alt="" class="mini"><h3>Bedtime mode</h3><p>Each page grows a little darker and calmer, with a softer, slower voice.</p></div>
-    </div>
-  </section>
+<!-- The five reading languages: each button plays the first line of The Three Little Pigs. -->
+<section class="tongues"><div class="wrap">
+  <div><h2>Once upon a time, five ways</h2><p class="lead">Every book is read aloud in five languages, with the words on the page to match. Tap one to hear the same first line.</p></div>
+  <ul class="flags"><li><button type="button" data-say="once-en" aria-pressed="false" lang="en"><strong>Hello!</strong><span>English</span></button></li><li><button type="button" data-say="once-es" aria-pressed="false" lang="es"><strong>¡Hola!</strong><span>Español</span></button></li><li><button type="button" data-say="once-fr" aria-pressed="false" lang="fr"><strong>Bonjour !</strong><span>Français</span></button></li><li><button type="button" data-say="once-de" aria-pressed="false" lang="de"><strong>Hallo!</strong><span>Deutsch</span></button></li><li><button type="button" data-say="once-ja" aria-pressed="false" lang="ja"><strong>こんにちは</strong><span>日本語</span></button></li></ul>
+</div></section>
 
-  <section aria-labelledby="safe" class="safe">
-    <img src="assets/chars/bakerGran.webp?v=2" alt="" class="gran">
-    <div>
-      <h2 id="safe">Safe for little ones</h2>
-      <p class="muted">No ads. No tracking. No accounts. Nothing your child does ever leaves the device, and a grown-up gate guards purchases and settings.</p>
-    </div>
-  </section>
+<section class="star" id="watch"><div class="wrap">
+  <figure class="frame" data-in><img src="assets/shots/jack-day.webp" alt="A page from Jack and the Beanstalk in the app: the cottage, Mum, the cow and Jack standing up as paper cut-outs" loading="lazy" width="1100" height="982"></figure>
+  <div class="three">
+    <div data-in><h3>Your child, the hero</h3><p>Add a photo and their face appears on the hero of every story, a little bobble-headed.</p></div>
+    <div data-in><h3>Your voice, if you like</h3><p>Turn the voice off and read it yourself, or record the whole book for nights you are away.</p></div>
+    <div data-in><h3>Made for iPhone Duo</h3><p>Pick a book on the front screen, open the phone, and the story stands up across the big inside screen.</p></div>
+    <a class="watch" href="assets/video/once-upon-a-fold-duo.mp4" data-player><b aria-hidden="true"></b>Watch it unfold, 30 seconds</a>
+  </div>
+</div></section>
+
+<section class="safe"><div class="wrap">
+  <img src="assets/art/motherPig.webp" alt="" width="240" height="330" loading="lazy">
+  <div><h2>Nothing leaves the book.</h2><p>No ads. No tracking. No accounts. Photos and recordings stay on your device, and a grown-ups’ question guards purchases and settings.</p><a href="privacy.html">Read the privacy policy</a></div>
+</div></section>
 </main>
-
-<footer class="wide">
-  <span>© 2026 Once Upon a Fold</span>
-  <a href="privacy.html">Privacy</a>
-  <a href="support.html">Support</a>
-  <a data-mail href="support.html">email us</a>
-  <span class="visits" data-visits hidden><span data-count></span> visits so far</span>
-  <span class="social"><a href="https://www.instagram.com/onceuponafold" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@onceuponafold.com" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z"/></svg></a><a href="https://x.com/OnceUponaFold" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a></span>
-</footer>
-<!-- Pop-up player for the "Watch it unfold" button. Without JavaScript the button just jumps to #watch. -->
-<dialog class="player" id="player" aria-label="30-second preview">
-  <form method="dialog"><button class="player-close">Close <span aria-hidden="true">✕</span></button></form>
-  <video controls playsinline preload="none" poster="assets/video/once-upon-a-fold-duo-poster.jpg" width="1280" height="590">
-    <source src="assets/video/once-upon-a-fold-duo.mp4" type="video/mp4">
-  </video>
-</dialog>
+<footer class="foot"><div class="wrap"><nav aria-label="Footer"><a href="./">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a data-mail href="support.html">Email us</a></nav><span class="social"><a href="https://www.instagram.com/onceuponafold" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@onceuponafold.com" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z"/></svg></a><a href="https://x.com/OnceUponaFold" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a></span><p><span>© 2026 Once Upon a Fold.</span> <span data-visits hidden><span data-count></span> visits so far.</span> Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p></div></footer>
+<dialog class="player" id="player" aria-label="30-second preview"><form method="dialog"><button>Close</button></form><video controls playsinline preload="none" poster="assets/video/once-upon-a-fold-duo-poster.jpg" width="1280" height="590"><source src="assets/video/once-upon-a-fold-duo.mp4" type="video/mp4"></video></dialog>
 <script>
-(function () {
-  var d = document.getElementById('player');
-  if (!d || typeof d.showModal !== 'function') return;
-  var v = d.querySelector('video');
-  document.querySelectorAll('[data-player]').forEach(function (b) {
-    b.addEventListener('click', function (e) {
-      e.preventDefault();
-      d.showModal();
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
-  });
-  d.addEventListener('close', function () { v.pause(); });
-  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-})();
-</script>
-<script>
-var h = location.hash.slice(1);
+var h = location.hash.slice(1); // old links to #privacy and #support
 if (h === 'privacy' || h === 'support') location.replace(h + '.html');
 </script>
-<script>
-document.querySelectorAll('[data-mail]').forEach(function (el) {
-  var a = ['onceuponfold', 'gmail.com'].join('@');
-  el.textContent = a;
-  if (el.tagName === 'A') el.href = 'mailto:' + a;
-});
-</script>
+<script src="assets/site.js?v=20261222"></script>
 <script src="assets/visits.js?v=20261206" defer></script>
+
 </body>
 </html>

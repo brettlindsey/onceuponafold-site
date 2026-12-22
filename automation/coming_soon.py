@@ -36,7 +36,6 @@ CHARS = os.path.join(ROOT, "assets", "chars")
 STORY = "OnceUponAFold/Models/Story.swift"
 CATALOG = "OnceUponAFold/Art/PaintedArtCatalog.swift"
 START, END = "<!-- coming-soon:start -->", "<!-- coming-soon:end -->"
-PER_PLANK = 6   # six to a plank on a computer, three a row on a phone (like the main shelf)
 HERO_HEIGHT = 300
 
 
@@ -152,15 +151,12 @@ def shelf_html(books):
     if not books:
         return ""
     items = [(f'<article class="book upcoming" style="--cloth:{b["cloth"]}"><span class="tag" aria-hidden="true">Coming soon</span>'
-              f'<h3>{html.escape(b["title"], quote=False)}</h3><img src="assets/chars/{picture(b)}" alt=""></article>') for b in books]
-    rows = [items[i:i + PER_PLANK] for i in range(0, len(items), PER_PLANK)]
+              f'<h3>{html.escape(b["title"], quote=False)}</h3><img src="assets/chars/{picture(b)}" alt="" loading="lazy"></article>') for b in books]
     out = ['<div class="coming-soon">',
            '      <div class="soon-head"><h3 id="soon">Coming soon</h3><p>Books we are making now.</p></div>']
-    for row in rows:
-        out.append('      <div class="books later" role="list" aria-labelledby="soon">')
-        out += ["        " + item.replace("<article ", '<article role="listitem" ', 1) for item in row]
-        out.append('      </div>')
-        out.append('      <div class="plank" aria-hidden="true"></div>')
+    out.append('      <div class="books later" role="list" aria-labelledby="soon">')
+    out += ["        " + item.replace("<article ", '<article role="listitem" ', 1) for item in items]
+    out.append('      </div>')
     out.append('    </div>')
     return "\n    ".join(out[:1]) + "\n" + "\n".join(out[1:])
 

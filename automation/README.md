@@ -23,27 +23,41 @@ A scheduled Claude run does this once a day. This file is its playbook.
    No release record means stop and tell Brett (step 9); never guess from a branch head.
 4. **Prices.** Check the facts' price against `docs/DECISIONS.md` and the project's pricing notes.
    If they disagree, stop and tell Brett.
-5. **Prepared pages.** If `prepared` in `live.json` has this version, put back those pages
-   (`git checkout <siteCommit> -- index.html support.html privacy.html`) and go to step 7.
-6. **Edit the pages, inside today's design only:**
+5. **Prepared pages.** (None today. Pages from before Dec 22 2026 have the old design and don't work with
+   today's `site.css`, so never restore those.) If `prepared` in `live.json` has this version, put back those pages
+   (`git checkout <siteCommit> -- index.html support.html privacy.html assets`) and go to step 7.
+6. **Edit the pages, inside today's design only** ("The pop-up book", Brett's pick of 8, Dec 22 2026):
    - Bookshelf (`index.html#books`): one `<article class="book">` per book on sale, in the app's
-     order, six to a plank, then the "More books on the way" card (coming_soon.py hides it while
-     the Coming soon shelf has books). A new book gets a `New` tag;
-     remove `New` from books that have been out for over 30 days. Its picture is the book's hero,
-     cut from the app's own painting (`OnceUponAFold/Assets.xcassets/p_<prefix>_*.imageset`),
-     trimmed, about 300 px tall, saved as `assets/chars/<name>.webp`. Pick a `--cloth` colour from
-     the book's cover.
-   - The sentence under "The bookshelf": how many classic tales and how many stories of our own,
-     which book is free, and the price exactly as the app sells it.
+     order, numbered `--i:0`, `--i:1` and so on. Copy the shape of the ones there:
+     - `<span class="tag">`: `Free` or `New`. A new book gets `New`; remove it from books that have
+       been out for over 30 days.
+     - The cover: the book's hero, cut from the app's own painting
+       (`OnceUponAFold/Assets.xcassets/p_<prefix>_*.imageset`), trimmed, about 300 px tall, saved as
+       `assets/chars/<name>.webp`, on a `--cloth` color from the book's cover.
+     - `<p class="twist">`: one short, warm line on what is funny or different in our telling, under 55
+       characters, speaking to parents. Only what really happens in the book (its words are in
+       `Books/*.json`). No filler, never a promise.
+     - The Hear button: one short funny line (2 to 5 seconds) by a main character, in the
+       app's own English recording: `automation/voice_clip.sh <app> <voice file> <name>`, then
+       `data-say="<name>"` and "Hear Kabir" (who is speaking). Never generate a new voice. If no
+       recording fits or ffmpeg is missing, leave the button out; the book still belongs on the shelf.
+   - The heading ("Ten books on the shelf") and the sentence under it: how many classic tales and how
+     many stories of our own. The red card under the shelf: which book is free, and the price exactly
+     as the app sells it.
    - Support page: the buying and restore answers match how the app sells books.
-   - New features parents can see (from What's New): add or update one line in "Made for
-     storytime" or the support answers. Words come from What's New and the app; never promise
-     what the app doesn't do.
-   - Bump `site.css?v=` to today's date on every page you touched.
+   - New features parents can see (from What's New): add or update one line in the "Your child, the
+     hero" group (`index.html#watch`) or the support answers. Words come from What's New and the app;
+     never promise what the app doesn't do.
+   - The five pop-up scenes at the top stay as they are. Their words are in `index.html`, their
+     pictures and places are the list `S` in `assets/site.js`. If a scene's book ever leaves the
+     app or its line stops being true, tell Brett.
+   - Bump `site.css?v=` and `site.js?v=` to today's date on every page if you touched those files.
 7. **Checks, all must pass:** `python3 automation/check_site.py /tmp/facts.json`. It fails on a book
    that is missing or not on sale, a wrong count or price, a promise the app can't keep, words aimed
-   at children or pressuring parents, a new outside host, or a broken link or picture. Then
-   `node automation/shoot.js /tmp/site-shots` and look at every photo at phone and computer width.
+   at children or pressuring parents, a new outside host, or a broken link, picture or sound. Then
+   `node automation/shoot.js /tmp/site-shots` (it fails on missing files, script errors and pages too
+   wide for the screen) and look at every photo at phone and computer width: the five scenes, the
+   rest of the homepage, Support and Privacy.
 8. **Publish.** Commit to `main` with a plain message ("Site matches app 1.0.8: adds The Sea Says
    Shh"), update `live.json` (`liveInAppStore`, `siteMatches`), push, then check the live site shows it within 10
    minutes (`curl -s https://onceuponafold.com/ | grep <new title>`).
