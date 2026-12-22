@@ -63,12 +63,12 @@
     /* Loops only run while they can be seen. */
     var vis = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('live', e.isIntersecting); }); }, { rootMargin: '10%' });
     K.$$('[data-live]').forEach(function (el) { vis.observe(el); });
-    K.$$('[data-mail]').forEach(function (el) { var a = ['onceuponfold', 'gmail.com'].join('@'); el.textContent = a; if (el.tagName === 'A') el.href = 'mailto:' + a; });
-    var c = K.$('#copy'), m = K.$('#email');
-    if (c) c.addEventListener('click', function () {
-      var sel = function () { var r = document.createRange(); r.selectNodeContents(m); var s = getSelection(); s.removeAllRanges(); s.addRange(r); c.textContent = 'Selected'; };
-      try { navigator.clipboard.writeText(m.textContent).then(function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy'; }, 1600); }, sel); } catch (e) { sel(); }
-    });
+    /* The address is put together only when someone taps the button, so programs that collect addresses from web pages
+       don't find it here. It then shows on the page too, for anyone without a mail app set up. */
+    K.$$('button[data-mail]').forEach(function (b) { b.addEventListener('click', function () {
+      var a = ['onceuponfold', ['gmail', 'com'].join('.')].join(String.fromCharCode(64)), link = document.createElement('a');
+      link.href = 'mailto:' + a; link.textContent = a; b.replaceWith(link); link.focus(); link.click();
+    }); });
     var d = K.$('#player');
     if (d && d.showModal) {
       var v = K.$('video', d);

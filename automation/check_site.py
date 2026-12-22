@@ -252,6 +252,9 @@ def check(facts):
         for host in set(re.findall(r"https?://([a-z0-9.-]+)", code)):
             if host not in ALLOWED_LOAD_HOSTS:
                 problems.append(f"{name}: its code calls {host}, a new outside host (needs Brett's OK)")
+        raw = open(os.path.join(ROOT, name), encoding="utf-8").read()
+        if re.search(r"[\w.+-]+(@|&#64;|&#x40;|\s*\[at\]\s*)\w[\w-]*(\.|\s*\[dot\]\s*)\w+", raw + " " + code, re.I):
+            problems.append(f"{name}: shows an email address; it may only appear after a tap (assets/site.js)")
         for href in page.links:
             u = urllib.parse.urlparse(href)
             if u.hostname == "apps.apple.com" and APP_STORE_ID not in href:

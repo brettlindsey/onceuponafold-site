@@ -51,6 +51,8 @@ A scheduled Claude run does this once a day. This file is its playbook.
    - The five pop-up scenes at the top stay as they are. Their words are in `index.html`, their
      pictures and places are the list `S` in `assets/site.js`. If a scene's book ever leaves the
      app or its line stops being true, tell Brett.
+   - Never write the support email address into a page (Brett, Dec 22 2026). The "Email Support" button on
+     the Support page puts it together when tapped; everything else links to `support.html#email`.
    - Bump `site.css?v=` and `site.js?v=` to today's date on every page if you touched those files.
 7. **Checks, all must pass:** `python3 automation/check_site.py /tmp/facts.json`. It fails on a book
    that is missing or not on sale, a wrong count or price, a promise the app can't keep, words aimed
