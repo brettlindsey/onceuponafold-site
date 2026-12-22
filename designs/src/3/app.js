@@ -3,10 +3,10 @@
   var K = window.Kit, A = '../assets/', view = K.$('#view'), world = K.$('#world'), signs = K.$$('.sign'), mile = K.$('#mile'), N = signs.length;
   // zone, picture, offset from the middle of the zone, height off the ground, size, extra
   var P = [
-    [0, 'cherryTree', -92, 0, 50], [0, 'bakery', 52, 0, 56], [0, 'gingerCloud', 22, 60, 14, 'sky'], [0, 'sunCookie', 78, 58, 20, 'sky'], [0, 'dandelion', -40, -7, 12], [0, 'buttercup', 20, -9, 12],
+    [0, 'cherryTree', -92, 0, 50], [0, 'bakery', 52, 0, 56], [0, 'gingerCloud', 68, 52, 13, 'sky'], [0, 'sunCookie', 34, 58, 17, 'sky'], [0, 'dandelion', -40, -7, 12], [0, 'buttercup', 20, -9, 12],
     [1, 'redBarn', 44, 0, 46], [1, 'windmill', 82, 0, 52, 'mill'], [1, 'gingerBird', 10, 58, 9, 'sky'], [1, 'gingerCloud', 60, 66, 13, 'sky'], [1, 'oldMan', 66, -4, 27], [1, 'hay', 18, -3, 13], [1, 'tallGrass', 92, -8, 14],
     [2, 'houseStraw', 28, -1, 34, 'straw'], [2, 'houseSticks', 62, 0, 36], [2, 'houseBricks', 94, 0, 46], [2, 'cloud', 44, 60, 13, 'sky'], [2, 'wolfPuff', -16, -5, 30, 'wolf'], [2, 'flowerPink', 46, -8, 12], [2, 'flowerBlue', 78, -9, 12],
-    [3, 'turfHut', 78, 0, 32], [3, 'mountainBirch', 98, 0, 44], [3, 'goatsCloud', 66, 62, 13, 'sky'], [3, 'goatBridge', 40, -6, 24, 'bridge'], [3, 'trollGuard', 74, -6, 30], [3, 'bigGoat', 12, -2, 28], [3, 'thistleTop', 0, -9, 14],
+    [3, 'turfHut', 78, 0, 32], [3, 'mountainBirch', 98, 0, 44], [3, 'goatsCloud', 66, 62, 13, 'sky'], [3, 'goatBridge', 40, -6, 24, 'bridge'], [3, 'trollGuard', 74, -6, 30], [3, 'bigGoat', -2, -2, 26], [3, 'thistleTop', 0, -9, 14],
     [4, 'raceTree', 88, 0, 44], [4, 'crowdHedgehogs', 24, -1, 22], [4, 'crowdMice', 82, -4, 16], [4, 'finishRibbon', 54, -5, 30, 'ribbon'], [4, 'tortoiseWalk', 22, -8, 18, 'tort'], [4, 'raceCloud', 70, 62, 12, 'sky'], [4, 'sunMedal', 30, 58, 16, 'sky'],
     [5, 'foldRiver', 86, -14, 34, 'low'], [5, 'fox', 70, -3, 28], [5, 'cherryTree', 52, 0, 48], [5, 'gingerCloud', 24, 60, 14, 'sky'], [5, 'riverRock', 92, -8, 10]
   ];
@@ -39,7 +39,7 @@
     var dist = Math.abs(x - last) / u; last = x; legs += Math.min(6, dist) * .13 + (K.calm ? 0 : .055); // always jogging, faster when you scroll
     var put = function (d, X, Y, extra) { d.style.transform = 'translate3d(calc(-50% + ' + X.toFixed(1) + 'px),' + (-(ground + Y) * u).toFixed(1) + 'px,0)' + (extra || ''); };
     P.forEach(function (q) {
-      var sky = q[5] === 'sky', X = sky ? W * .5 + (q.x - x) * .8 : W * .5 + q.x - x, on = X > -60 * u && X < W + 60 * u; q.el.style.visibility = on ? '' : 'hidden'; if (!on) return;
+      var sky = q[5] === 'sky', X = sky ? W * .5 + (q.x - x) * .8 : W * .5 + q.x - x, on = X > -60 * u && X < W + 60 * u && !(tight && q[1] === 'sunCookie'); q.el.style.visibility = on ? '' : 'hidden'; if (!on) return;
       var pass = (hx - X) / u; // how far the runner is past it
       if (q[5] === 'straw') { var g = K.smooth(K.map(pass, -16, 26)); put(q.el, X + g * 40 * u, q[3] + g * 60, ' rotate(' + (g * 70).toFixed(1) + 'deg) scale(' + (1 - g * .3).toFixed(2) + ')'); q.el.style.opacity = 1 - K.map(g, .75, 1);
         straws.forEach(function (s, k) { var e = K.map(g, .02 + k * .03, .7 + k * .03); s.style.opacity = e > 0 && e < 1 ? 1 : 0; put(s, X + (e * (30 + k * 14) - 8) * u, 6 + Math.sin(e * 3) * (14 + k * 5), ' rotate(' + (e * 400 + k * 50).toFixed(0) + 'deg)'); }); return; }
@@ -57,7 +57,7 @@
       c.d.style.visibility = X < -30 * u || (k === 2 && end > .8) ? 'hidden' : ''; put(c.d, X + (k === 2 ? end * 12 * u * (tight ? .6 : 1) : 0), c.y + hop(gap) + lx(legs * .9 + k) * 2.4 * (1 - end), ' rotate(' + (Math.sin(legs * .9 + k) * 4 * (1 - end)).toFixed(1) + 'deg)');
     });
     icing.style.visibility = end > .8 ? '' : 'hidden'; put(icing, hx - (38 - 12) * u * (tight ? .66 : 1), 0);
-    signs.forEach(function (s, k) { var X = s.x - x, on = Math.abs(X) < W * 1.1; s.style.visibility = on ? 'visible' : 'hidden'; if (on) s.style.transform = 'translate3d(' + X.toFixed(1) + 'px,0,0)'; });
+    signs.forEach(function (s, k) { var o = tight ? 1 - K.map(Math.abs(zone - k), .22, .46) : 1, X = tight ? (k - zone) * 60 : s.x - x, on = tight ? o > 0 : Math.abs(X) < W * 1.1; s.style.visibility = on ? 'visible' : 'hidden'; s.inert = Math.abs(zone - k) > .5; if (on) { s.style.opacity = o.toFixed(3); s.style.transform = 'translate3d(' + X.toFixed(1) + 'px,0,0)'; } }); if (view.scrollLeft) view.scrollLeft = 0;
     mile.style.left = (p * 100).toFixed(2) + '%';
     var n = Math.round(zone); if (n !== was) { if (was >= 0 && n > was) K.fx(['', 'cow-moo', 'whoosh-away', 'goat-bleat', 'meadow-cheer', 'sparkle'][n] || 'pop-mid', .3); was = n; }
   });

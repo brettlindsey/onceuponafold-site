@@ -40,7 +40,7 @@
   var says = K.$$('.say', stage), n = S.length, born = null, was = -1, shown = -1;
   var T = K.track(track, function (p, t) {
     if (born === null) born = t; var intro = K.calm ? 1 : K.map(t - born, .35, 3), open = K.smooth(K.map(intro, 0, .55)), rise = K.map(intro, .42, 1);
-    var pos = p * (n - 1) * 1.04, i = Math.min(n - 1, Math.floor(pos)), f = i === n - 1 ? 0 : K.map(pos - i, .3, .94); // each page rests, then turns
+    var pos = p * (n - 1) * 1.04, i = Math.min(n - 1, Math.floor(pos)), f = i === n - 1 ? 0 : K.map(pos - i, .5, .94); // each page rests, then turns
     var turn = K.smooth(K.map(f, .24, .8));
     cover.style.transform = 'translateZ(3px) rotateY(' + (-180 * open).toFixed(2) + 'deg)'; cover.style.visibility = open < 1 ? 'visible' : 'hidden';
     left.style.visibility = open > .5 ? 'visible' : 'hidden';
@@ -50,12 +50,12 @@
     if (key !== was) { was = key;
       left.style.backgroundImage = bg(S[done ? i + 1 : i].g); right.style.backgroundImage = bg(S[f > 0 ? i + 1 : i].g);
       if (f > 0) { front.style.backgroundImage = bg(S[i].g); back.style.backgroundImage = bg(S[i + 1].g); }
-      leaf.style.visibility = f > 0 && f < 1 ? 'visible' : 'hidden'; if (f > 0) K.fx('page-turn', .25);
+      leaf.style.visibility = f > 0 && f < 1 ? 'visible' : 'hidden'; if (f > 0 && !done) K.fx('page-turn', .25);
     }
     if (f > 0) { leaf.style.transform = 'translateZ(3px) rotateY(' + (-180 * turn).toFixed(2) + 'deg)'; }
     var cur = f > .5 ? i + 1 : i;
     if (cur !== shown) { shown = cur; says.forEach(function (s, k) { s.classList.toggle('on', k === cur); s.inert = k !== cur; }); stage.classList.toggle('dark', !!S[cur].dark); K.$('#turn span').textContent = cur === n - 1 ? 'See the books' : 'Turn the page'; }
   });
-  K.$('#turn').addEventListener('click', function () { if (shown >= n - 1) K.$('#books').scrollIntoView({ behavior: K.calm ? 'auto' : 'smooth' }); else T.go((shown + 1) / (n - 1) / 1.04 + .012); });
+  K.$('#turn').addEventListener('click', function () { if (shown >= n - 1) K.$('#books').scrollIntoView({ behavior: K.calm ? 'auto' : 'smooth' }); else T.go((shown + 1) / (n - 1) / 1.04 + .03); });
   document.fonts && document.fonts.ready;
 })();

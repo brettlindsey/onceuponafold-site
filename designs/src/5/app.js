@@ -10,19 +10,19 @@
   var bits = K.$$('i', h1).concat(straw).map(function (el) { return { el: el, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }; }), st = [];
   pics(['wolfInhale', 'wolfPuff', 'wolfTired', 'wolfSheepish', 'strawBits']);
   for (var i = 0; i < 14; i++) { var im = new Image(); im.src = A + 'strawBits.webp'; im.alt = ''; im.className = 'fleck'; $('.ground').appendChild(im); st.push({ el: im, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, life: 0 }); }
-  var face = function (n) { wolf.src = A + n + '.webp'; }, hold = 0, t0 = 0, state = 0, back = 0;
-  function start() { if (state) return; state = 1; t0 = performance.now(); face('wolfInhale'); huff.classList.add('inhale'); K.fx('wolf-huff', .6); loop(); }
+  var face = function (n) { wolf.src = A + n + '.webp'; }, hold = 0, solo = 0, t0 = 0, state = 0, back = 0;
+  function start(alone) { var cut = state && solo && alone !== 1; if (state && !cut) return; state = 1; solo = alone === 1; hold = 0; huff.classList.remove('puff'); t0 = performance.now(); face('wolfInhale'); huff.classList.add('inhale'); K.fx('wolf-huff', .6); if (!cut) loop(); }
   function letgo() { if (state !== 1) return; state = 2; var pow = K.clamp(.35 + hold * .75, 0, 1.1); face('wolfPuff'); huff.classList.remove('inhale'); huff.classList.add('puff'); blow.style.setProperty('--p', 0); K.fx('wolf-puff', .7); K.fx('sticks-crack', .3);
     if (K.calm) { state = 0; huff.classList.remove('puff'); return; }
     var wx = wolf.getBoundingClientRect(), cx = wx.right, cy = wx.top + wx.height * .3;
-    bits.forEach(function (b) { var r = b.el.getBoundingClientRect(), dx = r.left - cx, d = Math.hypot(dx, r.top - cy) / W(), f = pow * (1.25 - Math.min(.8, d)); b.vx = (900 + Math.random() * 1300) * f; b.vy = -(300 + Math.random() * 900) * f; b.vr = (Math.random() - .3) * 900 * f; });
+    bits.forEach(function (b) { if (solo && b.el !== straw) return; var r = b.el.getBoundingClientRect(), dx = r.left - cx, d = Math.hypot(dx, r.top - cy) / W(), f = pow * (1.25 - Math.min(.8, d)); b.vx = (900 + Math.random() * 1300) * f; b.vy = -(300 + Math.random() * 900) * f; b.vr = (Math.random() - .3) * 900 * f; });
     st.forEach(function (s) { s.x = s.y = 0; s.life = 1; s.vx = 500 + Math.random() * 1400; s.vy = -200 - Math.random() * 800; s.vr = Math.random() * 700; });
     back = performance.now() + 1500; setTimeout(function () { huff.classList.remove('puff'); face('wolfTired'); }, 900); setTimeout(function () { face('wolfSheepish'); }, 2900); }
   var pt = 0; function loop(t) {
     t = t || performance.now(); var dt = Math.min(.033, (t - (pt || t)) / 1000); pt = t;
-    if (state === 1) { hold = K.clamp((t - t0) / 1300); blow.style.setProperty('--p', hold); wolf.style.scale = (1 + hold * .1) + ' ' + (1 + hold * .06); bits.forEach(function (b, k) { b.el.style.transform = 'translate(' + (-hold * 9 * Math.random()).toFixed(1) + 'px,' + (hold * 5 * (Math.random() - .5)).toFixed(1) + 'px)'; }); }
+    if (state === 1) { hold = K.clamp((t - t0) / 1300); blow.style.setProperty('--p', hold); wolf.style.scale = (1 + hold * .1) + ' ' + (1 + hold * .06); bits.forEach(function (b, k) { if (solo && b.el !== straw) return; b.el.style.transform = 'translate(' + (-hold * 9 * Math.random()).toFixed(1) + 'px,' + (hold * 5 * (Math.random() - .5)).toFixed(1) + 'px)'; }); }
     if (state === 2) { wolf.style.scale = ''; var home = t > back, still = true;
-      bits.forEach(function (b, k) { if (home) { var k1 = 46, c = 9; b.vx += (-k1 * b.x - c * b.vx) * dt; b.vy += (-k1 * b.y - c * b.vy) * dt; b.vr += (-k1 * b.r - c * b.vr) * dt; } else { b.vy += 900 * dt; b.vx *= .985; }
+      bits.forEach(function (b, k) { if (solo && b.el !== straw) return; if (home) { var k1 = 46, c = 9; b.vx += (-k1 * b.x - c * b.vx) * dt; b.vy += (-k1 * b.y - c * b.vy) * dt; b.vr += (-k1 * b.r - c * b.vr) * dt; } else { b.vy += 900 * dt; b.vx *= .985; }
         b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; if (Math.abs(b.x) + Math.abs(b.y) + Math.abs(b.vx) * .2 > 1.2) still = false; b.el.style.transform = 'translate(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px) rotate(' + b.r.toFixed(1) + 'deg)'; });
       st.forEach(function (s) { s.vy += 700 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; s.life -= dt * .6; s.el.style.opacity = Math.max(0, s.life); s.el.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px) rotate(' + s.r + 'deg)'; });
       if (home && still) { state = 0; pt = 0; bits.forEach(function (b) { b.x = b.y = b.r = b.vx = b.vy = b.vr = 0; b.el.style.transform = ''; }); return; } }
@@ -30,7 +30,7 @@
   }
   blow.addEventListener('pointerdown', function (e) { e.preventDefault(); start(); }); ['pointerup', 'pointercancel', 'blur'].forEach(function (n) { (n === 'blur' ? window : document).addEventListener(n, letgo); });
   blow.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } }); blow.addEventListener('keyup', letgo); blow.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  if (!K.calm) setTimeout(function () { if (!state && scrollY < 80 && !K.touched) { start(); setTimeout(letgo, 850); } }, 1900);
+  if (!K.calm) setTimeout(function () { if (!state && scrollY < 80 && !K.touched) { start(1); setTimeout(function () { if (solo) letgo(); }, 850); } }, 1500);
 
   /* 2. Grow: drag the beans up. */
   var grow = $('#grow'), pull = $('#pull'), g = .12, goal = .12, drag = null, gr = 0;

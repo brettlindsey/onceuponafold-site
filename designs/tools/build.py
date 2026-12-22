@@ -51,6 +51,14 @@ FONTS = {
  3: 'Corben:wght@400;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,500', 4: 'Rosarivo:ital@0;1&family=Mulish:wght@400;600',
  5: 'Bowlby+One&family=Karla:wght@400;600;800', 6: 'Rethink+Sans:wght@400;500;600;700;800',
  7: 'Yeseva+One&family=Alegreya:ital,wght@0,400;0,500;0,700;1,500', 8: 'Cabin+Sketch:wght@400;700&family=Andika:ital,wght@0,400;0,700;1,400'}
+# With scripts off the pinned scenes become an ordinary page: every word, the badge and the books stay readable.
+NOJS = {
+ 1: '.track,.stage{height:auto;position:static}.stage{padding:90px 0 50px}.says{position:static}.say{grid-area:auto;opacity:1;transform:none;margin-bottom:40px}.scene,.turn{display:none}',
+ 2: '.climb,.sky{height:auto;position:static}.sky{padding:90px 0 40px}.stop{position:static;padding:0 20px 40px!important;color:var(--ink)!important}',
+ 3: '.course,.view{height:auto;position:static}.view{padding:90px 0 40px}.sign{position:static;padding:0 20px 40px}.miles{display:none}',
+ 6: '.unfold,.stage{height:auto;min-height:0;position:static}.stage{padding:100px 20px 40px}.first,.second{position:static;visibility:visible;translate:none;width:auto;margin-bottom:40px}.page{display:none}.say span{color:inherit}',
+ 7: '.street{height:100svh}.room{margin-top:0}.book .cover>img{transform:none;opacity:1}.book h3{position:static;width:auto;height:auto;clip-path:none;color:#FFF3D8}',
+ 8: '.sketch,.sheet{height:auto;min-height:0;position:static}.sheet{padding:90px 20px 40px}.cap{position:static;opacity:1;transform:none;width:auto;margin-bottom:40px}.pencil,.scene{display:none}'}
 def page(n, title, desc, body, cls=''):
     return f'''<!doctype html>
 <html lang="en">
@@ -64,6 +72,7 @@ def page(n, title, desc, body, cls=''):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={FONTS[n]}&display=swap">
 <link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="style.css">
+<noscript><style>button[data-say]{{display:none}}{NOJS.get(n, '')}</style></noscript>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to the page</a>

@@ -32,11 +32,11 @@
   /* Sounds: one voice at a time, only ever after a tap. */
   var now = null, cache = {};
   K.fx = function (name, vol) {
-    if (!K.touched) return;
+    if (performance.now() - (K.pressed || -9e9) > 2500) return; // only straight after somebody presses a button, never from scrolling
     var a = cache[name] || (cache[name] = new Audio(K.asset('snd/' + name + '.mp3')));
     a.volume = vol === undefined ? .5 : vol; try { a.currentTime = 0; } catch (e) {} var p = a.play(); if (p) p.catch(function () {});
   };
-  ['pointerdown', 'keydown'].forEach(function (t) { addEventListener(t, function () { K.touched = true; }, { passive: true, capture: true }); });
+  ['pointerdown', 'click', 'keydown'].forEach(function (t) { addEventListener(t, function (e) { K.touched = true; if (e.target.closest && e.target.closest('button') && (t !== 'keydown' || e.key === 'Enter' || e.key === ' ')) K.pressed = performance.now(); }, { passive: true, capture: true }); });
   K.hush = function () { if (now) { now.a.pause(); now.done(); } };
   K.say = function (name, el, loop) {
     var same = now && now.el === el; K.hush(); if (same && el) return null;

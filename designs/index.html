@@ -44,7 +44,7 @@ const D=[
  ['Huff and puff','Loud colors and five little toys: blow down the letters, knock on the door, pile up the mattresses.','lets a parent try the app’s own gestures.','the furthest from the app’s soft look.'],
  ['Unfold','White space, big type, and one page that opens like a card. The way Apple would show it.','the clearest and quickest to read.','the least storybook of the eight.'],
  ['The little bookshop','Walk up to the window, through the door, and lift the covers on the shelves.','puts all ten books at the center.','a busier picture than the others.'],
- ['It draws itself','A pencil sketches the scene, colors it in, then the paper pops up.','a surprise nobody else’s app site has.','the first few seconds are grey.']],REC=0;
+ ['It draws itself','A pencil sketches the scene, colors it in, then the paper pops up.','the most surprising opening of the eight.','the first few seconds are gray.']],REC=1;
 const $=i=>document.getElementById(i),grid=$('grid'),stage=$('stage');let n=0,p='index',slim=false;
 grid.innerHTML=D.map((d,i)=>`<article><button class="shot" data-o="${i+1}" tabindex="-1" aria-hidden="true"><img class="c" src="gallery/${i+1}.webp" alt="" width="960" height="600"><img class="m" src="gallery/${i+1}-phone.webp" alt="" width="300" height="649"></button><h2>${i+1}. ${d[0]}</h2>${i+1===REC?'<p class="pick">My recommendation</p>':''}<p>${d[1]}</p><p class="t"><b>Best at:</b> ${d[2]} <b>Trade-off:</b> ${d[3]}</p><button class="go" data-o="${i+1}">Open ${i+1}</button></article>`).join('');
 const fit=()=>{const f=stage.firstElementChild;if(f)f.style.transform=slim?`translateX(-50%) scale(${Math.min(1,(stage.clientHeight-16)/844)})`:''};
