@@ -23,9 +23,16 @@ A scheduled Claude run does this once a day. This file is its playbook.
    No release record means stop and tell Brett (step 9); never guess from a branch head.
 4. **Prices.** Check the facts' price against `docs/DECISIONS.md` and the project's pricing notes.
    If they disagree, stop and tell Brett.
-5. **Prepared pages.** (None today. Pages from before Dec 22 2026 have the old design and don't work with
-   today's `site.css`, so never restore those.) If `prepared` in `live.json` has this version, put back those pages
-   (`git checkout <siteCommit> -- index.html support.html privacy.html assets`) and go to step 7.
+5. **Prepared pages.** If `prepared` in `live.json` has this version, its pages were made ahead of the release and wait
+   on a branch. Take them: `git fetch origin <siteBranch>` then
+   `git checkout FETCH_HEAD -- index.html support.html privacy.html assets`. If `main`'s pages changed after that
+   branch was last updated (`git log FETCH_HEAD..HEAD -- index.html support.html privacy.html assets`), carry those
+   changes over; the Coming soon block doesn't count, step 10 rebuilds it. If the branch is gone, the same commits
+   are on its pull request (`git fetch origin refs/pull/<number>/head`; `pullRequest` is its title). `needsBrettsOK`
+   names wording that waits for him: publish the rest, and say plainly what still needs his yes. Remove the entry from `prepared`, then run
+   step 10's script and go to step 7. A book that didn't make it into the release fails the check: take it off the
+   shelf and correct the counts. Pages from before Dec 22 2026 have the old design and don't work with today's
+   `site.css`, so never restore those.
 6. **Edit the pages, inside today's design only** ("The pop-up book", Brett's pick of 8, Dec 22 2026):
    - Bookshelf (`index.html#books`): one `<article class="book">` per book on sale, in the app's
      order, numbered `--i:0`, `--i:1` and so on. Copy the shape of the ones there:

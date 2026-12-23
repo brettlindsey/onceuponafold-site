@@ -22,7 +22,12 @@ APP_STORE_ID = "6826041039"
 ALLOWED_LOAD_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com", "abacus.jasoncameron.dev"}
 NUMBERS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
-    "sixteen seventeen eighteen nineteen twenty".split())}
+    "sixteen seventeen eighteen nineteen".split())}
+TENS = {w: 20 + 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
+NUMBERS.update(TENS)
+NUMBERS.update({f"{t}-{w}": n + NUMBERS[w] for t, n in TENS.items()
+                for w in "one two three four five six seven eight nine".split()})
+WORD = r"(?<![\w-])(\w+(?:-\w+)?)"  # a count, "twenty-one" included
 LANG_NAMES = {"en": "English", "es": "Spanish", "fr": "French", "de": "German", "ja": "Japanese",
               "it": "Italian", "ko": "Korean", "zh-Hans": "Chinese", "hi": "Hindi"}
 # Marketing speaks to parents, never to children, and never pressures.
@@ -191,7 +196,7 @@ def check(facts):
             problems += check_coming(name, page, on_sale)
 
         langs = len(facts["languages"])
-        for m in re.finditer(r"\b(\w+) languages\b", low):
+        for m in re.finditer(WORD + r" languages\b", low):
             n = NUMBERS.get(m.group(1), int(m.group(1)) if m.group(1).isdigit() else None)
             if n is not None and n != langs:
                 problems.append(f"{name}: says '{m.group(0)}'; the app reads in {langs}")
@@ -203,12 +208,12 @@ def check(facts):
 
         # Book counts: "ten books", "eight classic tales ... two bedtime stories of our own".
         total = len(on_sale)
-        for m in re.finditer(r"\b(\w+) (?:pop-up )?(?:story ?)?books\b", low):
+        for m in re.finditer(WORD + r" (?:pop-up )?(?:story ?)?books\b", low):
             n = NUMBERS.get(m.group(1), int(m.group(1)) if m.group(1).isdigit() else None)
             if n is not None and n != total:
                 problems.append(f"{name}: says '{m.group(0)}'; the app has {total} books")
         parts = [NUMBERS.get(m.group(1)) for m in
-                 re.finditer(r"\b(\w+) (?:classic tales|classic fairy tales|bedtime stories of our own|stories of our own)", low)]
+                 re.finditer(WORD + r" (?:classic tales|classic fairy tales|bedtime stories of our own|stories of our own)", low)]
         if parts and None not in parts and sum(parts) != total:
             problems.append(f"{name}: the shelf description adds up to {sum(parts)} books; the app has {total}")
 
