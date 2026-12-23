@@ -27,7 +27,9 @@ A scheduled Claude run does this once a day. This file is its playbook.
    on a branch. Take them: `git fetch origin <siteBranch>` then
    `git checkout FETCH_HEAD -- index.html support.html privacy.html assets`. If `main`'s pages changed after that
    branch was last updated (`git log FETCH_HEAD..HEAD -- index.html support.html privacy.html assets`), carry those
-   changes over; the Coming soon block doesn't count, step 10 rebuilds it. Remove the entry from `prepared`, then run
+   changes over; the Coming soon block doesn't count, step 10 rebuilds it. If the branch is gone, the same commits
+   are on its pull request (`git fetch origin refs/pull/<number>/head`; `pullRequest` is its title). `needsBrettsOK`
+   names wording that waits for him: publish the rest, and say plainly what still needs his yes. Remove the entry from `prepared`, then run
    step 10's script and go to step 7. A book that didn't make it into the release fails the check: take it off the
    shelf and correct the counts. Pages from before Dec 22 2026 have the old design and don't work with today's
    `site.css`, so never restore those.

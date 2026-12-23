@@ -16,7 +16,9 @@
   "prepared": {
     "1.0.8": {
       "siteBranch": "claude/project-thread-en0vhk",
-      "why": "21 books (11 new), three books that use the microphone. Publish when 1.0.8 is live, never before."
+      "pullRequest": "Site pages ready for app 1.0.8 (publish on release day)",
+      "needsBrettsOK": "privacy.html must name all three books that use the microphone (Three Little Pigs, The Sea Says Shh, The Lighthouse That Yawned). If the branch's privacy.html still names only the Pigs, ask Brett for the OK the same day.",
+      "why": "21 books, 11 of them new. Publish when 1.0.8 is live, never before."
     }
   }
 }
