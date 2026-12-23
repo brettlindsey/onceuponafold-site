@@ -208,7 +208,8 @@ def check(facts):
 
         # Book counts: "ten books", "eight classic tales ... two bedtime stories of our own".
         total = len(on_sale)
-        for m in re.finditer(WORD + r" (?:pop-up )?(?:story ?)?books\b", low):
+        # "three books where your child blows on the phone" (Privacy, Brett's words) counts some of them, not all.
+        for m in re.finditer(WORD + r" (?:pop-up )?(?:story ?)?books\b(?! where your child blows)", low):
             n = NUMBERS.get(m.group(1), int(m.group(1)) if m.group(1).isdigit() else None)
             if n is not None and n != total:
                 problems.append(f"{name}: says '{m.group(0)}'; the app has {total} books")
