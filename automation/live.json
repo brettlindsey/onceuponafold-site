@@ -13,5 +13,10 @@
     "appCommit": "a0cbaff2db60829d5b66563b2909d0b264163b5a",
     "note": "Ready for Sale since 9:54 PM ET Dec 19 2026 (App Store Connect + uncached iTunes lookup)."
   },
-  "prepared": {}
+  "prepared": {
+    "1.0.8": {
+      "siteBranch": "claude/project-thread-en0vhk",
+      "why": "21 books (11 new), three books that use the microphone. Publish when 1.0.8 is live, never before."
+    }
+  }
 }
