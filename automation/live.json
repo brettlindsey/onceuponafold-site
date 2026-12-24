@@ -1,24 +1,17 @@
 {
   "note": "What the published site was last checked against. The daily run compares this with the App Store.",
   "siteMatches": {
-    "version": "1.0.7",
-    "build": "261217.0839",
-    "appCommit": "a0cbaff2db60829d5b66563b2909d0b264163b5a",
-    "since": "2026-12-20",
-    "why": "1.0.7 went live: 10 books, Pigs free, one $4.99 Every Book unlock. Restored the prepared 1.0.7 pages (037585b)."
+    "version": "1.0.8",
+    "build": "261223.1021",
+    "appCommit": "f02798a269adf675dbc0b50b869d95f2fedb78ee",
+    "since": "2026-12-23",
+    "why": "1.0.8 went live: 21 books (11 new), Pigs free, one $4.99 Every Book unlock. Published the prepared pages; Brett OK'd the Privacy page's microphone sentence."
   },
   "liveInAppStore": {
-    "version": "1.0.7",
-    "build": "261217.0839",
-    "appCommit": "a0cbaff2db60829d5b66563b2909d0b264163b5a",
-    "note": "Ready for Sale since 9:54 PM ET Dec 19 2026 (App Store Connect + uncached iTunes lookup)."
+    "version": "1.0.8",
+    "build": "261223.1021",
+    "appCommit": "f02798a269adf675dbc0b50b869d95f2fedb78ee",
+    "note": "Live since 7:23 PM ET Dec 23 2026 (uncached iTunes lookup, US/GB/CA/AU)."
   },
-  "prepared": {
-    "1.0.8": {
-      "siteBranch": "claude/project-thread-en0vhk",
-      "pullRequest": "Site pages ready for app 1.0.8 (publish on release day)",
-      "needsBrettsOK": "privacy.html must name all three books that use the microphone (Three Little Pigs, The Sea Says Shh, The Lighthouse That Yawned). If the branch's privacy.html still names only the Pigs, ask Brett for the OK the same day.",
-      "why": "21 books, 11 of them new. Publish when 1.0.8 is live, never before."
-    }
-  }
+  "prepared": {}
 }
