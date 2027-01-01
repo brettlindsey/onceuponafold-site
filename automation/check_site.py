@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks onceuponafold.com against what the live app really has, before anything is published.
+"""Checks onceuponstorybooks.com against what the live app really has, before anything is published.
 
     python3 automation/check_site.py <facts.json>
 
@@ -19,7 +19,7 @@ PAGES = ["index.html", "support.html", "privacy.html"]
 APP_STORE_ID = "6826041039"
 # Only these outside hosts may be loaded by a page (fonts; the cookie-free visit counter in assets/visits.js).
 # Anything new needs Brett's OK (kids-app rule: no tracking, no third-party code without approval).
-ALLOWED_LOAD_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com", "abacus.jasoncameron.dev"}
+ALLOWED_LOAD_HOSTS = {"onceuponstorybooks.com", "fonts.googleapis.com", "fonts.gstatic.com", "abacus.jasoncameron.dev"}
 NUMBERS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
     "sixteen seventeen eighteen nineteen".split())}

@@ -4,7 +4,7 @@
 // live site counts, so local checks never touch it. If the count can't be had, it stays hidden.
 (function () {
   var visits = document.querySelector('[data-visits]');
-  if (!visits || !window.fetch || !/(^|\.)onceuponafold\.com$/.test(location.hostname)) return;
+  if (!visits || !window.fetch || !/(^|\.)onceuponstorybooks\.com$/.test(location.hostname)) return;
   var store = function (value) {
     try { if (value) sessionStorage.setItem('ouaf-visitor', '1'); return sessionStorage.getItem('ouaf-visitor') === '1'; }
     catch (e) { return false; }

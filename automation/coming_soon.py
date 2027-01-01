@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fills the "Coming soon" shelf on the homepage with the books being made right now.
 
-Brett's rule (Dec 20 2026): every book we are actively working on appears on onceuponafold.com
+Brett's rule (Dec 20 2026): every book we are actively working on appears on onceuponstorybooks.com
 under "Coming soon", without asking him each time, and moves to the main shelf the day it goes
 on sale. He picked the look: a shelf of its own under the bookshelf, pencil-grey pictures, dashed
 edges and the same gold tag as Free and New ("Coming soon").
