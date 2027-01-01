@@ -1,6 +1,6 @@
 # Once Upon a Fold · Website · Automatic updates
 
-Brett's rule (Dec 19 2026): onceuponafold.com updates itself for every new book, feature and price
+Brett's rule (Dec 19 2026): onceuponstorybooks.com (onceuponafold.com until Jan 1 2027) updates itself for every new book, feature and price
 change, without waiting on him. It shows what a parent gets **today** from the App Store: never a
 version that is still in review, on TestFlight or rejected. Pushing to `main` publishes the site.
 
@@ -69,7 +69,7 @@ A scheduled Claude run does this once a day. This file is its playbook.
    rest of the homepage, Support and Privacy.
 8. **Publish.** Commit to `main` with a plain message ("Site matches app 1.0.8: adds The Sea Says
    Shh"), update `live.json` (`liveInAppStore`, `siteMatches`), push, then check the live site shows it within 10
-   minutes (`curl -s https://onceuponafold.com/ | grep <new title>`).
+   minutes (`curl -s https://onceuponstorybooks.com/ | grep <new title>`).
 9. **Tell Brett** (after step 10) in a short plain note: what changed on the site and why (the version that went
    live), with the phone photo. If the run stopped, say exactly what it needs from him.
 

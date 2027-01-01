@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks onceuponafold.com against what the live app really has, before anything is published.
+"""Checks onceuponstorybooks.com against what the live app really has, before anything is published.
 
     python3 automation/check_site.py <facts.json>
 
