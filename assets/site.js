@@ -191,9 +191,9 @@
   $$('canvas[data-seq]').forEach(function (canvas) {
     var name = canvas.dataset.seq, count = SEQ[name], pin = canvas.closest('.pin'), g = canvas.getContext('2d', { alpha: false });
     var notes = $$('.say', pin).map(function (n) { return { el: n, a: +n.style.getPropertyValue('--a') - .001, b: +n.style.getPropertyValue('--b'), on: false }; });
-    var phone = matchMedia('(max-aspect-ratio: 3/5)'), upright = matchMedia('(max-aspect-ratio: 1/1)');
-    var which = function () { return calm ? 'wide' : phone.matches ? 'tall' : upright.matches ? 'mid' : 'wide'; };
-    var shape = which(), blobs = [], ready = [], asked = [], busy = 0, round = 0, near = false, cur = -1, way = 1, shown = '', going = false, last = 0, loading = 0, begun = false, order;
+    var wideAt = 0, highAt = 0; // the window the set was picked for
+    var which = function () { var a = (wideAt = innerWidth) / (highAt = innerHeight); return calm ? 'wide' : a <= .6 ? 'tall' : a <= 1.15 ? 'mid' : 'wide'; };
+    var shape = which(), blobs = [], ready = [], asked = [], busy = 0, round = 0, near = false, cur = -1, way = 1, shown = '', going = false, last = 0, loading = 0, begun = false, drawn = false, order;
     var sound = name === 'stalk' ? ['beanstalk-grow', .1, .4] : ['sleepy-yawn', .55, .9];
     var KEEP = 18; // every eighteenth picture stays unpacked, for a fast flick
     function plan() { // a few pictures from everywhere first, then the ones between
@@ -208,7 +208,7 @@
       var mine = round;
       while (loading < 6 && order.length) (function (i) {
         loading++;
-        fetch('assets/seq/' + name + '-' + shape + '/' + String(i).padStart(3, '0') + '.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        fetch('assets/seq/' + name + '-' + shape + '/' + String(i).padStart(3, '0') + '.webp?v=20270102c').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
           if (mine === round) { blobs[i] = b; run(); }
         }).catch(function () {}).then(function () { if (mine === round) { loading--; fetchMore(); } });
       })(order.shift());
@@ -230,6 +230,7 @@
       var w = im.width, h = im.height, cw = canvas.clientWidth, ch = canvas.clientHeight, s = Math.max(cw / w, ch / h);
       var d = Math.min(devicePixelRatio || 1, 1 / s), W = Math.round(cw * d), H = Math.round(ch * d); // never more dots than the picture has
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      if (!drawn) { drawn = true; canvas.classList.add('on'); } // a plain sky until the first picture is here, never a black box
       g.globalAlpha = see; g.drawImage(im, (W - w * s * d) / 2, (H - h * s * d) / 2, w * s * d, h * s * d);
     }
     function draw(at) {
@@ -240,7 +241,7 @@
     }
     function aim() { if (calm) return still; var r = pin.getBoundingClientRect(); return Math.round(clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1) * (count - 1)); } // comes to rest on a whole picture, so it is sharp
     function step(now) {
-      var to = aim(), ms = Math.min(64, now - last || 16); last = now;
+      var to = aim(), ms = last ? Math.min(64, now - last) : 16; last = now;
       if (cur < 0) cur = to; else { cur += (to - cur) * (1 - Math.exp(-ms / 105)); if (Math.abs(to - cur) < .03) cur = to; }
       if (to !== cur) way = to > cur ? 1 : -1;
       prepare(Math.round(cur)); var done = draw(cur), p = cur / (count - 1);
@@ -255,7 +256,8 @@
     new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) { shown = ''; run(); } }, { rootMargin: '60% 0px' }).observe(pin);
     addEventListener('scroll', run, { passive: true });
     addEventListener('resize', function () { // also: the phone is turned, or the Duo opened
-      if (which() !== shape) { shape = which(); fresh(); plan(); if (begun) fetchMore(); }
+      if (innerWidth === wideAt && Math.abs(innerHeight - highAt) < 160) { shown = ''; run(); return; } // only Safari's address bar coming or going
+      var old = shape; shape = which(); if (shape !== old) { fresh(); plan(); if (begun) fetchMore(); }
       shown = ''; run();
     });
   });

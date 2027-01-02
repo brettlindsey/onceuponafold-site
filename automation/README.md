@@ -4,6 +4,9 @@ Brett's rule (Dec 19 2026): onceuponstorybooks.com (onceuponafold.com until Jan 
 change, without waiting on him. It shows what a parent gets **today** from the App Store: never a
 version that is still in review, on TestFlight or rejected. Pushing to `main` publishes the site.
 
+**One exception (Brett, Jan 2 2027):** the site already shows 2.0, prices included, while the App Store still has 1.0.8.
+`hold` in `live.json` keeps the daily run from changing it back. When 2.0 is live, take `hold` out and go on with step 3.
+
 A scheduled Claude run does this once a day. This file is its playbook.
 
 ## The daily run
@@ -51,7 +54,7 @@ A scheduled Claude run does this once a day. This file is its playbook.
        picture. Cut it from a recording of the app, or render it as `docs/reports/website-2027-01-02/src` in the app repo does.
    - The heading ("Twenty-one books. Take one off the shelf.") and the sentence under it: how many classic tales and how many
      stories of our own. The meta description has the number too.
-   - The price card (`#grown-ups`): the price exactly as the app sells it, and which book is free.
+   - The price card (`#grown-ups`): the prices exactly as the app sells them (by the month, and once), and which book is free.
    - Support page: the buying and restore answers match how the app sells books.
    - New features parents can see (from What's New): add or update one line in "Their face. Your voice.", "Now on the big
      screen, too." or the support answers. Words come from What's New and the app; never promise what the app doesn't do.

@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);box-shadow:0 2px 12px rgba(60,30,5,.25);opacity:0;transition:opacity .25s}
 .top.solid::before{opacity:1}
 .top.away:not(:focus-within){translate:0 -110%}
-.logo{margin-right:auto;flex:0 1 clamp(180px,32vw,300px);min-width:0}.logo img{width:100%}
+.logo{margin-right:auto;flex:0 1 clamp(180px,min(32vw,37svh),300px);min-width:0}.logo img{width:100%}
 .top nav{display:flex;gap:clamp(16px,2vw,28px)}
 .top nav a{font-family:var(--title);font-size:18px;text-decoration:none;color:#0A4B5A;padding:8px 0}
 .top nav a:hover{text-decoration:underline}
@@ -111,7 +111,7 @@ section{position:relative}
 .pin{height:440vh;background:#9BD0F2}
 .sleepy{height:340vh;background:#101A45}
 .stage{position:sticky;top:0;height:100lvh;min-height:420px;overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}.stage canvas.on{opacity:1}.climb .stage{background:linear-gradient(#5DB2EE,#FBE7AE 62%,#9DBB52 63%)}
 /* The words keep to the edge, clear of Jack and of the Moon's face: beside them on a wide screen, under them on an upright one */
 .say{position:absolute;z-index:2;left:var(--gut);bottom:calc(100lvh - 100svh + clamp(30px,8svh,96px));width:min(23em,33vw);opacity:0;translate:0 26px;transition:opacity .35s,translate .5s cubic-bezier(.2,.9,.3,1);will-change:opacity,translate;font-size:clamp(20px,1.9vw,28px)}
 .say.on{opacity:1;translate:0 0}
@@ -223,7 +223,7 @@ dialog form{display:flex;justify-content:center;margin-top:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,100px);margin-top:clamp(34px,4vw,60px)}
 .two p{margin-top:16px;max-width:27em}
 .tagcard{position:relative;background:var(--cream);color:var(--brown);width:fit-content;max-width:100%;padding:22px clamp(24px,3vw,40px) 30px;margin-bottom:30px;border-radius:22px 30px 20px 34px/32px 20px 34px 22px;box-shadow:0 20px 34px rgba(4,8,30,.55);rotate:-1.6deg}
-.tagcard p{max-width:22em}.price .big{margin:0;font:400 clamp(64px,7.6vw,112px)/1 var(--title);color:var(--ribbon);white-space:nowrap}.price .big span{font-size:.5em}
+.tagcard p{max-width:22em}.price .big{margin:0;font:400 max(min(12.8vw,50px),min(7.6vw,104px))/1 var(--title);color:var(--ribbon);white-space:nowrap}.price .big span{font-size:.5em}.price .or{margin-top:20px;padding-top:20px;border-top:3px dotted #D9B98A}
 .grown .bits{z-index:0;max-width:none}.grown>*:not(.bits){position:relative;z-index:1}
 .grown .hill{left:0;width:100%;min-width:900px;height:auto;bottom:0;filter:none}.grown .front{bottom:-4%}.grown .home{height:clamp(120px,15vw,340px);right:8vw;bottom:max(60px,7.4vw);filter:brightness(.62) saturate(.85) drop-shadow(0 0 30px rgba(255,200,110,.35))}.grown .pine{height:clamp(130px,16vw,250px);right:max(22vw,172px);bottom:max(54px,6.8vw);filter:brightness(.45) hue-rotate(40deg)}
 .promise h3{font-size:clamp(28px,2.8vw,40px)}

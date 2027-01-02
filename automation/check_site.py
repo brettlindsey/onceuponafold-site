@@ -245,6 +245,10 @@ def check(facts):
         if buying["model"] == "per-book" and re.search(r"unlocks? every|every other book|every new book|every book we add|"
                                                         r"\bevery book\b (purchase|unlock)|one purchase", low):
             problems.append(f"{name}: promises one purchase for every book, but the live app sells books one by one")
+        if buying.get("monthly") and re.search(r"no subscription|one price", low):
+            problems.append(f"{name}: says there is no subscription, but the live app has one")
+        if not buying.get("monthly") and re.search(r"\ba month\b|subscribe", low):
+            problems.append(f"{name}: talks about a subscription, but the live app has none")
         if buying["model"] == "every-book" and re.search(r"\bper book\b|\beach book (costs|is)\b", low):
             problems.append(f"{name}: talks about a price per book, but the live app has one Every Book purchase")
 

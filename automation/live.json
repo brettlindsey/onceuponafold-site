@@ -1,11 +1,12 @@
 {
+  "hold": "1.0.8",
   "note": "What the published site was last checked against. The daily run compares this with the App Store.",
   "siteMatches": {
     "version": "2.0",
     "build": "270102.0644",
     "appCommit": "f2a8d854ad7600e3a1455ddbaeabf6f55dee899d",
     "since": "2027-01-02",
-    "why": "Brett, Jan 2 2027, 8:13 AM ET: \"Just go live as if my app was already approved. No need to wait.\" So the site is AHEAD of the App Store on purpose until 2.0 is out: $9.99, Apple TV, the new name. Do not change it back to 1.0.8."
+    "why": "Brett, Jan 2 2027, 8:13 AM ET: \"Just go live as if my app was already approved. No need to wait.\" So the site is AHEAD of the App Store on purpose until 2.0 is out: Apple TV, the new name, and the prices Brett picked for 2.0 on Jan 2 2027 ($4.99 a month, or Every Book $29.99 once). Do not change it back to 1.0.8. Before publishing 2.0's facts, check both prices and the subscription's name in the App Store."
   },
   "liveInAppStore": {
     "version": "1.0.8",
