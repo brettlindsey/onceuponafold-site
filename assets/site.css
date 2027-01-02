@@ -65,15 +65,26 @@ section{position:relative}
 .huff .lead{margin-top:clamp(12px,1.8svh,22px);max-width:25em;color:#4A2A10;font-size:clamp(19px,min(1.65vw,2.9svh),26px);transition:opacity .35s}
 .badge{margin-top:clamp(12px,2svh,24px);border-radius:12px;transition:opacity .35s}
 .huff[data-at=blow] .lead,.huff[data-at=blow] .badge{opacity:0;pointer-events:none}
-.huff .blow{position:absolute;z-index:2;bottom:calc(clamp(20px,4.6svh,52px) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-width:9.6em;-webkit-touch-callout:none;touch-action:none}
+.huff .blow{position:absolute;z-index:2;bottom:calc(clamp(20px,4.6svh,52px) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-width:9.6em;white-space:nowrap;-webkit-touch-callout:none;touch-action:none}
 .huff .blow.down span{display:inline-block;animation:puff .09s infinite alternate}
 @keyframes puff{from{transform:translate(-1px,1px)}to{transform:translate(1px,-1px)}}
 .huff[data-at=blow] .blow{opacity:0;pointer-events:none}
-.huff[data-at=after] .lead{opacity:0}
+.huff[data-at=after] .lead{position:absolute;opacity:0}
 .blow{transition:translate .12s,box-shadow .12s,opacity .3s}
 .after{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(clamp(20px,4.6svh,52px) + 84px + env(safe-area-inset-bottom));width:max-content;max-width:88vw;text-align:center;font-size:clamp(19px,1.7vw,24px)}
 .after:not(:empty){background:var(--cream);color:var(--teal);padding:8px 22px 10px;border-radius:14px 20px 13px 22px/20px 13px 22px 14px;box-shadow:var(--cast);animation:pop .4s cubic-bezier(.3,1.7,.5,1)}
 @keyframes pop{from{scale:.7;opacity:0}}
+
+/* A narrow screen: the whole film at the bottom, more sky above it, so nothing is cut off at the sides */
+@media(max-aspect-ratio:3/5){
+  .huff{background:#5DB2EE linear-gradient(95deg,#9CCDEE,#3D9FEA)}
+  .film{top:auto;height:calc(100vw/.6);-webkit-mask:linear-gradient(transparent,#000 13%);mask:linear-gradient(transparent,#000 13%)}
+}
+@media(max-width:640px){
+  .huff .words{margin-top:clamp(66px,11.5svh,110px)}.huff h1{font-size:clamp(36px,min(11.2vw,6.6svh),60px)}
+  .huff .lead{text-wrap:balance;font-size:18px;line-height:1.35;margin-top:10px}.badge{margin-top:10px}.badge img{height:48px;width:auto}
+  .after:not(:empty){font-size:clamp(16px,4.6vw,20px);padding:7px 14px 9px;max-width:95vw}
+}
 
 /* 2. Five languages */
 .tongues{background:#47661F linear-gradient(#587A29,#3B561A);color:var(--cream);text-align:center;padding:clamp(64px,8vw,110px) var(--gut) clamp(70px,9vw,124px)}
@@ -95,7 +106,8 @@ section{position:relative}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .say{position:absolute;z-index:2;left:var(--gut);bottom:clamp(40px,11svh,130px);width:min(30em,calc(100% - 2*var(--gut)));opacity:0;translate:0 26px;transition:opacity .35s,translate .5s cubic-bezier(.2,.9,.3,1)}
 .say.on{opacity:1;translate:0 0}
-.say h2{color:var(--teal);font-size:clamp(42px,5.6vw,88px);width:min(8.4em,100%)}
+.say h2{color:var(--teal);font-size:clamp(42px,5vw,88px);text-wrap:balance}
+.say:has(h2){top:clamp(74px,12svh,130px);bottom:auto;left:0;right:0;width:auto;padding:0 var(--gut);text-align:center}
 .sleepy .say h2{color:var(--evening)}
 .say p{background:var(--cream);color:var(--teal);font-size:clamp(21px,1.9vw,28px);line-height:1.35;padding:16px 26px 18px;width:fit-content;max-width:23em;border-radius:16px 26px 15px 24px/24px 15px 26px 16px;box-shadow:var(--cast)}
 .sleepy .say p{background:#26347C;color:#FFE9BF;box-shadow:0 0 0 2px #6C7BC4,0 14px 24px rgba(4,8,30,.5)}
@@ -151,7 +163,7 @@ section{position:relative}
 .book:hover .cover,.book:has(.pick:focus-visible) .cover{translate:0 -12px;rotate:-1.6deg}
 .book:hover .hero{transform:scale(1.07) rotate(3deg)}
 .book .tag{position:absolute;z-index:1;left:-9cqw;top:-7cqw;font:400 15px/1 var(--title);color:#4A2A10;background:var(--gold);padding:8px 12px 9px;border-radius:10px 13px 9px 14px;box-shadow:var(--cast);rotate:-7deg}
-.js .book .twist,.js .book .part{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.book .twist,.book .part{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .coming-soon{padding:20px var(--gut) 90px;background:#0E1640;color:var(--cream)}
 .coming-soon .row{flex-wrap:wrap}.soon-head{text-align:center;margin-bottom:60px}.upcoming .cover{filter:grayscale(.85) opacity(.8)}
 
