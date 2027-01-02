@@ -8,7 +8,7 @@ repo, `brettlindsey/onceuponafold-redirect`, which sends every old link here. Bo
 Namecheap. The visit counter keeps its old Abacus name so the total carries on. Until 2.0 the app was called
 "Once Upon a Fold".
 
-- The site shows only what parents get from the App Store today, plus the "Coming soon" shelf of
+- The site shows only what parents get from the App Store today (exception, Brett, Jan 2 2027: it shows 2.0 before 2.0 is approved; see `automation/live.json`), plus the "Coming soon" shelf of
   books being made (filled only by `automation/coming_soon.py`). It updates itself: read
   `automation/README.md` before any change, and run `python3 automation/check_site.py <facts>`
   before every push to `main`. `_config.yml` keeps `automation/` and this file off the public site.
