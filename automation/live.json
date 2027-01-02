@@ -4,8 +4,8 @@
     "version": "1.0.8",
     "build": "261223.1021",
     "appCommit": "f02798a269adf675dbc0b50b869d95f2fedb78ee",
-    "since": "2026-12-23",
-    "why": "1.0.8 went live: 21 books (11 new), Pigs free, one $4.99 Every Book unlock. Published the prepared pages; Brett OK'd the Privacy page's microphone sentence."
+    "since": "2027-01-02",
+    "why": "Brett, Jan 2 2027: \"Go live on the website now\", before 2.0 is out. New design with 1.0.8's price and facts; the lines marked for 2.0 (Apple TV, new look, downloads, new name) say so."
   },
   "liveInAppStore": {
     "version": "1.0.8",
@@ -13,5 +13,10 @@
     "appCommit": "f02798a269adf675dbc0b50b869d95f2fedb78ee",
     "note": "Live since 7:23 PM ET Dec 23 2026 (uncached iTunes lookup, US/GB/CA/AU)."
   },
-  "prepared": {}
+  "prepared": {
+    "2.0": {
+      "how": "On main, git revert the commit \"Until 2.0: today's price and facts\" but keep live.json, remove this entry, then steps 7 and 8. That brings back $9.99, Apple TV and the 2.0 support answers.",
+      "price": "$9.99, only once the App Store shows it"
+    }
+  }
 }
