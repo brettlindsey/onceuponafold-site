@@ -1,12 +1,12 @@
 # onceuponstorybooks.com
 
 The website for the Once Upon: Story Books app (GitHub Pages: pushing to `main` publishes it).
-The app lives in `brettlindsey/onceuponafold-app`.
+The app lives in `brettlindsey/onceuponstorybooks-app`.
 
 The site moved here from onceuponafold.com on Jan 1 2027. The old address is its own tiny GitHub Pages
 repo, `brettlindsey/onceuponafold-redirect`, which sends every old link here. Both domains are at
-Namecheap. The visit counter keeps its old Abacus name so the total carries on. Until 2.0 the app was called
-"Once Upon a Fold".
+Namecheap. The visit counter keeps its old Abacus name so the total carries on. Never write
+the app's old name on the site or in new files (Brett, Jan 2 2027).
 
 - The site shows only what parents get from the App Store today (exception, Brett, Jan 2 2027: it shows 2.0 before 2.0 is approved; see `automation/live.json`), plus the "Coming soon" shelf of
   books being made (filled only by `automation/coming_soon.py`). It updates itself: read

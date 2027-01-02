@@ -18,7 +18,7 @@ A scheduled Claude run does this once a day. This file is its playbook.
    **Nothing new?** Run the checks below against the facts for the live version. If they pass, go
    to step 10 (the Coming soon shelf) and change nothing else. If they fail, someone edited the site wrongly: fix it the same way as a
    new version (steps 4 to 8).
-3. **New version is live.** Clone `brettlindsey/onceuponafold-app` and fetch its branches with
+3. **New version is live.** Clone `brettlindsey/onceuponstorybooks-app` and fetch its branches with
    history (`git fetch --depth=600 origin '+refs/heads/*:refs/remotes/origin/*'`). Then
    `python3 automation/app_facts.py <app> --version <live version> > /tmp/facts.json`. It finds
    the App Store build from `docs/reports/release-<version>/submission.md` and reads that commit:
