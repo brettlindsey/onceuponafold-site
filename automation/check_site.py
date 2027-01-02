@@ -200,7 +200,7 @@ def check(facts):
                         problems.append(f"{name}: assets/{f} doesn't exist")
             counts = dict(re.findall(r"(\w+): (\d+)", re.search(r"var SEQ = \{(.*?)\}", open(os.path.join(ROOT, "assets", "site.js"), encoding="utf-8").read()).group(1)))
             for q in page.seqs:
-                for shape in ("wide", "tall"):
+                for shape in ("wide", "mid", "tall"):
                     have = len([f for f in os.listdir(os.path.join(ROOT, "assets", "seq", f"{q}-{shape}")) if f.endswith(".webp")]) if os.path.isdir(os.path.join(ROOT, "assets", "seq", f"{q}-{shape}")) else 0
                     if have != int(counts.get(q, 0)):
                         problems.append(f"{name}: assets/seq/{q}-{shape} has {have} pictures; site.js expects {counts.get(q)}")
@@ -245,6 +245,10 @@ def check(facts):
         if buying["model"] == "per-book" and re.search(r"unlocks? every|every other book|every new book|every book we add|"
                                                         r"\bevery book\b (purchase|unlock)|one purchase", low):
             problems.append(f"{name}: promises one purchase for every book, but the live app sells books one by one")
+        if buying.get("monthly") and re.search(r"no subscription|one price", low):
+            problems.append(f"{name}: says there is no subscription, but the live app has one")
+        if not buying.get("monthly") and re.search(r"\ba month\b|subscribe", low):
+            problems.append(f"{name}: talks about a subscription, but the live app has none")
         if buying["model"] == "every-book" and re.search(r"\bper book\b|\beach book (costs|is)\b", low):
             problems.append(f"{name}: talks about a price per book, but the live app has one Every Book purchase")
 

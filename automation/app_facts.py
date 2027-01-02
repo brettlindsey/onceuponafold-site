@@ -86,6 +86,12 @@ def storekit_prices(repo, commit):
     return prices
 
 
+def subscriptions(repo, commit):
+    """The prices of the subscriptions in the StoreKit file (from 2.0: every book, by the month)."""
+    data = json.loads(show(repo, commit, "OnceUponAFold.storekit"))
+    return sorted({f"${s['displayPrice']}" for g in data.get("subscriptionGroups", []) for s in g.get("subscriptions", [])})
+
+
 def facts(repo, commit):
     pbx = show(repo, commit, PBX)
     story = show(repo, commit, STORY)
@@ -103,6 +109,10 @@ def facts(repo, commit):
         if not every:
             sys.exit(f"The app sells {every_id.group(1)} but the StoreKit file has no price for it")
         buying = {"model": "every-book", "everyBook": f"${every}", "prices": [f"${every}"]}
+        monthly = subscriptions(repo, commit)
+        if monthly:
+            buying["monthly"] = monthly[0]
+            buying["prices"] = monthly + buying["prices"]
     else:
         per_book = sorted({v for k, v in prices.items() if k != "book.test" and not k.split(".")[-2:-1] == ["bundle"]
                            and not k.endswith(".everybook")})

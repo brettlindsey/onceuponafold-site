@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/app-icon.png?v=2">
 <link rel="preload" href="assets/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/foldstory.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20270102">
+<link rel="stylesheet" href="assets/site.css?v=20270102c">
 <script>document.documentElement.className = 'js';</script>
 </head>
 <body class="home">
@@ -54,7 +54,7 @@
 <section class="climb pin" id="climb" aria-label="Jack and the Beanstalk">
   <div class="stage">
     <canvas aria-hidden="true" data-seq="stalk"></canvas>
-    <div class="say" style="--a:0;--b:.26"><h2>They swipe. The beanstalk grows.</h2></div>
+    <div class="say" style="--a:0;--b:.165"><h2>They swipe. The beanstalk grows.</h2></div>
     <div class="say" style="--a:.36;--b:.58"><p>Every book has a moment that waits for your child. They blow, knock, tap or swipe, and the story carries on.</p></div>
     <div class="say" style="--a:.86;--b:1.2"><p>He only wanted some peace and quiet. You may relate.</p></div>
   </div>
@@ -63,7 +63,7 @@
 <section class="yours" aria-labelledby="yours-h">
   <div class="cast" aria-hidden="true"><div><img src="assets/books/the-gingerbread-man-hero.webp" alt="" width="328" height="434" loading="lazy"><i></i></div><div><img src="assets/books/little-red-riding-hood-hero.webp" alt="" width="278" height="434" loading="lazy"><i></i></div><div><img src="assets/books/jack-and-the-beanstalk-hero.webp" alt="" width="208" height="434" loading="lazy"><i></i></div></div>
   <div class="text"><h2 id="yours-h">Their face.<br>Your voice.</h2>
-  <p>Add a photo, and your child’s face goes where the star is, on the hero of every story.</p>
+  <p>Add a photo, and your child’s face goes where the star is, on Jack, Goldilocks, Little Red, the Gingerbread Man or the pig with the bricks.</p>
   <p>Away tonight? Record a book in your own voice before you go. Photos and recordings never leave your device.</p></div>
 </section>
 
@@ -113,11 +113,13 @@
 </section>
 
 <section class="room" id="watch" aria-labelledby="room-h">
-  <div class="intro"><h2 id="room-h">Now on the big screen, too.</h2><p class="lead">The same books on iPhone, iPad and Apple TV. On iPhone Duo, open the phone and the story stands up.</p></div>
+  <div class="intro"><h2 id="room-h">Now on the big screen, too.</h2><p class="lead">The same books on Apple TV, iPad, iPhone Duo and iPhone. Buy them once, and they open on all of them.</p></div>
   <div class="screens">
-    <figure class="tv"><video muted playsinline loop preload="none" poster="assets/screens/tv-stalk.webp" width="1280" height="720" data-play src="assets/film/tv-stalk.mp4" aria-label="Jack and the Beanstalk playing in the app on Apple TV"></video><figcaption><b>Apple TV</b> Swipe up on the remote, and it grows.</figcaption></figure>
-    <figure class="duo"><img src="assets/screens/ipad-puddle.webp" alt="Hana and Kenji jumping from puddle to puddle, on iPad" width="1100" height="764" loading="lazy"><figcaption><b>iPhone Duo and iPad</b> A page as big as a picture book.</figcaption></figure>
-    <figure class="phone"><img src="assets/screens/iphone-goodnight.webp" alt="Two girls asleep in a blanket tent while their aunt sits beside them, on iPhone" width="1100" height="506" loading="lazy"><figcaption><b>iPhone</b> A blanket tent, wherever you are.</figcaption></figure>
+    <!-- Apple's own product pictures, used as they are: nothing over them, no shadow, tilt or motion (src/devices.py in the app repo). -->
+    <figure class="tv"><div class="set"><video muted playsinline loop preload="none" poster="assets/screens/tv-evening.webp" width="1440" height="810" data-play src="assets/film/tv-evening.mp4" aria-label="The app on Apple TV: the bookshelf, the wolf blowing the straw house down, the beanstalk growing and two cousins asleep"></video><img src="assets/screens/tv.webp" alt="Apple TV with its remote" width="2400" height="1491" loading="lazy"></div><figcaption><b>Apple TV</b> Press the remote, and the wolf huffs. Swipe up, and the beanstalk grows.</figcaption></figure>
+    <figure class="ipad"><img src="assets/screens/ipad.webp" alt="iPad showing Ren and Hana jumping from puddle to puddle" width="1500" height="1067" loading="lazy"><figcaption><b>iPad</b> A page as big as a picture book.</figcaption></figure>
+    <figure class="duo"><img src="assets/screens/duo.webp" alt="iPhone Duo, open, showing Jack climbing the beanstalk past a giant boot" width="1000" height="717" loading="lazy"><figcaption><b>iPhone Duo</b> Open the phone, and the story stands up.</figcaption></figure>
+    <figure class="phone"><img src="assets/screens/iphone.webp" alt="iPhone showing the Gingerbread Man hopping across a stream" width="1000" height="485" loading="lazy"><figcaption><b>iPhone</b> The whole shelf, wherever you are.</figcaption></figure>
   </div>
 </section>
 
@@ -134,7 +136,7 @@
   <div class="bits" aria-hidden="true"><img class="hill" src="assets/art/world-backNight.webp" alt="" loading="lazy"><img class="home" src="assets/art/world-jack-and-the-beanstalk.webp" alt="" loading="lazy"><img class="hill front" src="assets/art/world-frontNight.webp" alt="" loading="lazy"><img class="pine" src="assets/art/shelf-pine.webp" alt="" loading="lazy"></div>
   <h2 id="grown-h">Now, the <span class="nb">grown-ups’</span> part.</h2>
   <div class="two">
-    <div class="price"><div class="tagcard"><p class="big">$9.99 <span>once</span></p><p>Every Book opens the whole shelf, and each new book we add. No subscription, and Family Sharing works.</p></div><p>The Three Little Pigs is free. So are the first two pages of every other book.</p></div>
+    <div class="price"><div class="tagcard"><p class="big">$4.99 <span>a month</span></p><p>Every book, for as long as you subscribe. Cancel whenever you like.</p><p class="big or">$29.99 <span>once</span></p><p>Every Book: the whole shelf for good, and each new book we add. Family Sharing works.</p></div><p>The Three Little Pigs is free. So are the first two pages of every other book.</p></div>
     <div class="promise"><h3>Nothing leaves the book.</h3><p>No ads. No tracking. No accounts. Photos and recordings stay on your device, and a <span class="nb">grown-ups’</span> question guards purchases and settings.</p><p><a href="privacy.html">Read the privacy policy</a></p></div>
   </div>
   <p class="facts">For ages 5 and under, and whoever does the reading. In English, Spanish, French, German and Japanese.</p>
@@ -148,9 +150,9 @@
 <footer class="foot"><nav aria-label="Footer"><a href="./">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="support.html#email">Email us</a></nav>
 <span class="social"><a href="https://www.instagram.com/onceuponstorybooks" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@onceuponstorybooks" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z"/></svg></a><a href="https://x.com/OnceUpon_Books" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a></span>
 <p class="visits" data-visits hidden><span data-count></span> visits so far</p>
-<p class="small">© 2027 Once Upon: Story Books. Apple, the Apple logo, Apple TV, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p></footer>
+<p class="small">© 2027 Once Upon: Story Books. Apple, the Apple logo, Apple TV, iPad, iPhone and iPhone Duo are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p></footer>
 <dialog class="open" id="open" aria-labelledby="open-t"><div class="spread"><div class="page left"><p class="tag" hidden>Free</p><h2 id="open-t"></h2><p class="twist"></p><p class="part"></p><div class="acts"><button class="hear" type="button"><i aria-hidden="true"></i><span></span></button></div></div><div class="page right"><video muted playsinline loop preload="none"></video></div><div class="lid" aria-hidden="true"></div></div><form method="dialog"><button class="shut">Put it back</button></form></dialog>
-<script src="assets/site.js?v=20270102"></script>
+<script src="assets/site.js?v=20270102c"></script>
 <script src="assets/visits.js?v=20270101" defer></script>
 </body>
 </html>
