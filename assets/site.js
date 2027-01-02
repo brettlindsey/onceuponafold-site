@@ -104,6 +104,7 @@
         l.getAnimations().forEach(function (a) { a.cancel(); });
         l.animate([{ transform: 'translateY(-90px) rotate(' + (i % 2 ? 24 : -24) + 'deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: wait + i * 26, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'backwards' });
       });
+      setTimeout(function () { if (!blown && !held) h1.classList.remove('flying'); }, wait + letters.length * 26 + 600);
     }
     function away() { // the headline goes with the straw
       blown = true;
@@ -118,7 +119,7 @@
       wake(); ['wolf-huff', 'wind-whoosh', 'sticks-clack', 'pop-mid'].forEach(function (n) { if (audio) load(n).catch(function () {}); });
       if (state === 'after' || state === 'land') { state = 'build'; film.currentTime = 0; settle(); start(); play('sticks-clack', .6); return; }
       if (state !== 'idle' && state !== 'build') return;
-      held = true; state = 'huff'; button.classList.add('down'); label.textContent = 'Now let go'; play('wolf-huff', .9); start();
+      h1.classList.add('flying'); held = true; state = 'huff'; button.classList.add('down'); label.textContent = 'Now let go'; play('wolf-huff', .9); start();
       if (film.currentTime < BREATH - .05) film.playbackRate = film.currentTime < IDLE ? 4 : 2.5; // hurry through the wait
     }
     function release() { if (!held) return; held = false; button.classList.remove('down'); if (film.paused) start(); }
@@ -165,60 +166,97 @@
     h.appendChild(box); return all;
   }
 
-  /* ---- 2. Scenes that move with your finger: a strip of pictures on a canvas, one for each bit of scrolling. ---- */
-  var SEQ = { stalk: 84, moon: 42 };
+  /* ---- 2. Scenes that move with your finger: a strip of pictures on a canvas, one for each bit of scrolling.
+     Smooth, because the next pictures are unpacked ahead of time in a helper (never while the page moves), two
+     neighbours melt into each other, and the canvas is never bigger than the picture. ---- */
+  var SEQ = { stalk: 144, moon: 72 };
+  var helper = null; // unpacks pictures away from the page, where the browser can
+  function unpack(blob, done) {
+    if (helper === null) {
+      helper = false;
+      if (window.Worker && window.createImageBitmap) try {
+        var code = 'onmessage=function(e){var d=e.data;createImageBitmap(d.b).then(function(m){postMessage({n:d.n,m:m},[m])},function(){postMessage({n:d.n})})}';
+        helper = { w: new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))), n: 0, jobs: {} };
+        helper.w.onmessage = function (e) { var j = helper.jobs[e.data.n]; delete helper.jobs[e.data.n]; if (e.data.m) j.done(e.data.m); else plainly(j.blob, j.done); };
+        helper.w.onerror = function () { var jobs = helper.jobs; helper = false; Object.keys(jobs).forEach(function (n) { plainly(jobs[n].blob, jobs[n].done); }); };
+      } catch (x) { helper = false; }
+    }
+    if (helper) { var n = ++helper.n; helper.jobs[n] = { blob: blob, done: done }; helper.w.postMessage({ n: n, b: blob }); } else plainly(blob, done);
+  }
+  function plainly(blob, done) {
+    var im = new Image(), u = URL.createObjectURL(blob), end = function (m) { URL.revokeObjectURL(u); done(m); };
+    im.onload = function () { if (im.decode) im.decode().then(function () { end(im); }, function () { end(im); }); else end(im); };
+    im.onerror = function () { end(null); }; im.src = u;
+  }
   $$('canvas[data-seq]').forEach(function (canvas) {
-    var name = canvas.dataset.seq, count = SEQ[name], pin = canvas.closest('.pin'), notes = $$('.say', pin), g = canvas.getContext('2d'), sky = document.createElement('canvas');
-    var narrow = matchMedia('(max-aspect-ratio: 4/5)'), tall = narrow.matches && !calm, frames = [], near = false, cur = -1, shown = -1, going = false, loading = 0, begun = false;
+    var name = canvas.dataset.seq, count = SEQ[name], pin = canvas.closest('.pin'), g = canvas.getContext('2d', { alpha: false });
+    var notes = $$('.say', pin).map(function (n) { return { el: n, a: +n.style.getPropertyValue('--a') - .001, b: +n.style.getPropertyValue('--b'), on: false }; });
+    var phone = matchMedia('(max-aspect-ratio: 3/5)'), upright = matchMedia('(max-aspect-ratio: 1/1)');
+    var which = function () { return calm ? 'wide' : phone.matches ? 'tall' : upright.matches ? 'mid' : 'wide'; };
+    var shape = which(), blobs = [], ready = [], asked = [], busy = 0, round = 0, near = false, cur = -1, way = 1, shown = '', going = false, last = 0, loading = 0, begun = false, order;
     var sound = name === 'stalk' ? ['beanstalk-grow', .1, .4] : ['sleepy-yawn', .55, .9];
-    var url = function (i) { return 'assets/seq/' + name + (tall ? '-tall/' : '-wide/') + String(i).padStart(3, '0') + '.webp'; };
-    var order; function plan() { // every eighth picture first, then the ones between
-      order = []; [8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < count; i += s) if (order.indexOf(i) < 0) order.push(i); }); if (order.indexOf(count - 1) > 3) { order.splice(order.indexOf(count - 1), 1); order.splice(3, 0, count - 1); }
-      if (saving) order = order.slice(0, Math.ceil(count / 4) + 1);
+    var KEEP = 18; // every eighteenth picture stays unpacked, for a fast flick
+    function plan() { // a few pictures from everywhere first, then the ones between
+      order = []; [KEEP, 9, 3, 1].forEach(function (s) { for (var i = 0; i < count; i += s) if (order.indexOf(i) < 0) order.push(i); });
+      order.splice(order.indexOf(count - 1), 1); order.splice(3, 0, count - 1);
+      if (saving) order = order.filter(function (i) { return i % 3 === 0 || i === count - 1; });
+      if (calm) order = [name === 'moon' ? count - 1 : count - 14];
     }
     plan();
-    function size() { var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d); if (w && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; shown = -1; } }
+    var still = order[0];
     function fetchMore() {
+      var mine = round;
       while (loading < 6 && order.length) (function (i) {
-        var im = new Image(), set = frames; loading++;
-        im.onload = function () { var done = function () { set[i] = im; loading--; shown = -1; fetchMore(); run(); }; if (im.decode) im.decode().then(done, done); else done(); };
-        im.onerror = function () { loading--; fetchMore(); };
-        im.src = url(i);
+        loading++;
+        fetch('assets/seq/' + name + '-' + shape + '/' + String(i).padStart(3, '0') + '.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+          if (mine === round) { blobs[i] = b; run(); }
+        }).catch(function () {}).then(function () { if (mine === round) { loading--; fetchMore(); } });
       })(order.shift());
     }
+    function drop(i) { if (ready[i] && ready[i].close) ready[i].close(); ready[i] = null; }
+    function prepare(at) { // the pictures just ahead first, then just behind, then the ones far apart
+      var i, d, want = [];
+      for (d = 0; d <= 8; d++) { want.push(at + d * way); if (d && d <= 3) want.push(at - d * way); }
+      for (i = 0; i < count; i += KEEP) want.push(i); want.push(count - 1);
+      for (i = 0; i < count; i++) if (ready[i] && Math.abs(i - at) > 9 && i % KEEP && i !== count - 1) drop(i);
+      for (d = 0; d < want.length && busy < 3; d++) { i = want[d]; if (blobs[i] && !ready[i] && !asked[i]) ask(i); }
+    }
+    function ask(i) {
+      var mine = round; asked[i] = true; busy++;
+      unpack(blobs[i], function (m) { if (mine !== round) { if (m && m.close) m.close(); return; } busy--; asked[i] = !m; if (m) ready[i] = m; run(); });
+    }
+    function fresh() { round++; for (var i = 0; i < count; i++) drop(i); blobs = []; asked = []; busy = loading = 0; shown = ''; }
+    function put(im, see) {
+      var w = im.width, h = im.height, cw = canvas.clientWidth, ch = canvas.clientHeight, s = Math.max(cw / w, ch / h);
+      var d = Math.min(devicePixelRatio || 1, 1 / s), W = Math.round(cw * d), H = Math.round(ch * d); // never more dots than the picture has
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      g.globalAlpha = see; g.drawImage(im, (W - w * s * d) / 2, (H - h * s * d) / 2, w * s * d, h * s * d);
+    }
     function draw(at) {
-      var best = -1; for (var d = 0; d < count && best < 0; d++) { if (frames[at - d]) best = at - d; else if (frames[at + d]) best = at + d; }
-      if (best < 0 || best === shown) return; shown = best;
-      var im = frames[best], W = canvas.width, H = canvas.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
-      s = Math.min(s, Math.max(W / im.naturalWidth * 1.03, H * .68 / im.naturalHeight)); // taller than the picture: more sky on top, nobody cut off at the sides
-      var w = im.naturalWidth * s, h = im.naturalHeight * s, more = H - h;
-      g.imageSmoothingQuality = 'high'; g.drawImage(im, (W - w) / 2, more > 0 ? more : more / 2, w, h);
-      if (more > 1) {
-        var soft = h * .16, k = sky.getContext('2d'); sky.width = 5; sky.height = 64;
-        k.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * .05, 0, 0, 5, 1); k.drawImage(sky, 0, 0, 5, 1, 0, 0, 5, 64);
-        var fade = k.createLinearGradient(0, 64 * more / (more + soft), 0, 64); fade.addColorStop(0, '#000'); fade.addColorStop(1, 'transparent');
-        k.globalCompositeOperation = 'destination-in'; k.fillStyle = fade; k.fillRect(0, 0, 5, 64);
-        g.drawImage(sky, .5, 0, 4, 64, 0, 0, W, more + soft);
-      }
+      var a = Math.floor(at + .02), mix = Math.max(0, at - a), i, d, key;
+      if (ready[a] && (mix < .03 || ready[a + 1])) { key = a + '/' + mix.toFixed(2); if (key === shown) return true; put(ready[a], 1); if (mix >= .03) put(ready[a + 1], mix); shown = key; return true; }
+      for (d = 0; d < count; d++) { i = ready[a - d] ? a - d : ready[a + d] ? a + d : -1; if (i >= 0) { if (shown !== i + '/0.00') { put(ready[i], 1); shown = i + '/0.00'; } return false; } }
+      return false;
     }
-    function aim() { var r = pin.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); }
-    function step() {
-      var to = aim(); cur = cur < 0 ? to : cur + (to - cur) * .16; if (Math.abs(to - cur) < .0008) cur = to;
-      size(); draw(Math.round(cur * (count - 1)));
-      if (sound && audio && !calm && to > sound[1] && to < sound[2]) { play(sound[0], .45); sound = null; } // once, and only if sound is already on
-      notes.forEach(function (n) { var s = n.style; n.classList.toggle('on', cur >= +s.getPropertyValue('--a') - .001 && cur < +s.getPropertyValue('--b')); });
-      if (near && cur !== to) requestAnimationFrame(step); else going = false;
+    function aim() { if (calm) return still; var r = pin.getBoundingClientRect(); return Math.round(clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1) * (count - 1)); } // comes to rest on a whole picture, so it is sharp
+    function step(now) {
+      var to = aim(), ms = Math.min(64, now - last || 16); last = now;
+      if (cur < 0) cur = to; else { cur += (to - cur) * (1 - Math.exp(-ms / 105)); if (Math.abs(to - cur) < .03) cur = to; }
+      if (to !== cur) way = to > cur ? 1 : -1;
+      prepare(Math.round(cur)); var done = draw(cur), p = cur / (count - 1);
+      if (sound && audio && !calm && to / (count - 1) > sound[1] && to / (count - 1) < sound[2]) { play(sound[0], .45); sound = null; } // once, and only if sound is already on
+      notes.forEach(function (n) { var on = p >= n.a && p < n.b; if (on !== n.on) { n.on = on; n.el.classList.toggle('on', on); } });
+      if (near && (cur !== to || (!done && busy))) requestAnimationFrame(step); else { going = false; last = 0; }
     }
-    function run() { if (!going) { going = true; requestAnimationFrame(step); } }
-    if (calm) { // one still picture, every word
-      order = [name === 'moon' ? count - 1 : count - 8]; aim = function () { return order.still; }; order.still = order[0] / (count - 1);
-    }
-    new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); begun = true; fetchMore(); } }, { rootMargin: '150% 0px' }).observe(pin);
-    new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) run(); }).observe(pin);
-    addEventListener('scroll', function () { if (near) run(); }, { passive: true });
-    addEventListener('resize', function () { shown = -1; run(); });
-    if (!calm && narrow.addEventListener) narrow.addEventListener('change', function () { // the phone is turned, or the Duo opened
-      tall = narrow.matches; frames = []; shown = -1; plan(); if (begun) fetchMore();
+    function run() { if (!going && near) { going = true; requestAnimationFrame(step); } }
+    new IntersectionObserver(function (e) { // pictures come as you get close, and are put away again when you are far past
+      if (e[0].isIntersecting) { if (!begun) { begun = true; fetchMore(); } } else for (var i = 0; i < count; i++) drop(i);
+    }, { rootMargin: '150% 0px' }).observe(pin);
+    new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) { shown = ''; run(); } }, { rootMargin: '60% 0px' }).observe(pin);
+    addEventListener('scroll', run, { passive: true });
+    addEventListener('resize', function () { // also: the phone is turned, or the Duo opened
+      if (which() !== shape) { shape = which(); fresh(); plan(); if (begun) fetchMore(); }
+      shown = ''; run();
     });
   });
 
