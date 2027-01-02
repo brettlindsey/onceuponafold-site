@@ -162,7 +162,7 @@
   /* ---- 2. Scenes that move with your finger: a strip of pictures on a canvas, one for each bit of scrolling. ---- */
   var SEQ = { stalk: 84, moon: 42 };
   $$('canvas[data-seq]').forEach(function (canvas) {
-    var name = canvas.dataset.seq, count = SEQ[name], pin = canvas.closest('.pin'), notes = $$('.say', pin), g = canvas.getContext('2d');
+    var name = canvas.dataset.seq, count = SEQ[name], pin = canvas.closest('.pin'), notes = $$('.say', pin), g = canvas.getContext('2d'), sky = document.createElement('canvas');
     var tall = matchMedia('(max-aspect-ratio: 4/5)').matches && !calm, frames = [], near = false, cur = -1, shown = -1, going = false, loading = 0;
     var url = function (i) { return 'assets/seq/' + name + (tall ? '-tall/' : '-wide/') + String(i).padStart(3, '0') + '.webp'; };
     var order = []; [8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < count; i += s) if (order.indexOf(i) < 0) order.push(i); }); if (order.indexOf(count - 1) > 3) { order.splice(order.indexOf(count - 1), 1); order.splice(3, 0, count - 1); }
@@ -179,8 +179,17 @@
     function draw(at) {
       var best = -1; for (var d = 0; d < count && best < 0; d++) { if (frames[at - d]) best = at - d; else if (frames[at + d]) best = at + d; }
       if (best < 0 || best === shown) return; shown = best;
-      var im = frames[best], s = Math.max(canvas.width / im.naturalWidth, canvas.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
-      g.imageSmoothingQuality = 'high'; g.drawImage(im, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+      var im = frames[best], W = canvas.width, H = canvas.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+      if (tall) s = Math.min(s, W / im.naturalWidth * 1.03); // a long narrow phone: more sky on top, nobody cut off at the sides
+      var w = im.naturalWidth * s, h = im.naturalHeight * s, more = H - h;
+      g.imageSmoothingQuality = 'high'; g.drawImage(im, (W - w) / 2, more > 0 ? more : more / 2, w, h);
+      if (more > 1) {
+        var soft = h * .16, k = sky.getContext('2d'); sky.width = 5; sky.height = 64;
+        k.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * .05, 0, 0, 5, 1); k.drawImage(sky, 0, 0, 5, 1, 0, 0, 5, 64);
+        var fade = k.createLinearGradient(0, 64 * more / (more + soft), 0, 64); fade.addColorStop(0, '#000'); fade.addColorStop(1, 'transparent');
+        k.globalCompositeOperation = 'destination-in'; k.fillStyle = fade; k.fillRect(0, 0, 5, 64);
+        g.drawImage(sky, .5, 0, 4, 64, 0, 0, W, more + soft);
+      }
     }
     function aim() { var r = pin.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); }
     function step() {
