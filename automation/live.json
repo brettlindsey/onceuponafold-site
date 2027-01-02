@@ -1,22 +1,16 @@
 {
   "note": "What the published site was last checked against. The daily run compares this with the App Store.",
   "siteMatches": {
-    "version": "1.0.8",
-    "build": "261223.1021",
-    "appCommit": "f02798a269adf675dbc0b50b869d95f2fedb78ee",
+    "version": "2.0",
+    "build": "270102.0644",
+    "appCommit": "f2a8d854ad7600e3a1455ddbaeabf6f55dee899d",
     "since": "2027-01-02",
-    "why": "Brett, Jan 2 2027: \"Go live on the website now\", before 2.0 is out. New design with 1.0.8's price and facts; the lines marked for 2.0 (Apple TV, new look, downloads, new name) say so."
+    "why": "Brett, Jan 2 2027, 8:13 AM ET: \"Just go live as if my app was already approved. No need to wait.\" So the site is AHEAD of the App Store on purpose until 2.0 is out: $9.99, Apple TV, the new name. Do not change it back to 1.0.8."
   },
   "liveInAppStore": {
     "version": "1.0.8",
     "build": "261223.1021",
     "appCommit": "f02798a269adf675dbc0b50b869d95f2fedb78ee",
     "note": "Live since 7:23 PM ET Dec 23 2026 (uncached iTunes lookup, US/GB/CA/AU)."
-  },
-  "prepared": {
-    "2.0": {
-      "how": "On main, git revert the commit \"Until 2.0: today's price and facts\" but keep live.json, remove this entry, then steps 7 and 8. That brings back $9.99, Apple TV and the 2.0 support answers.",
-      "price": "$9.99, only once the App Store shows it"
-    }
   }
 }
