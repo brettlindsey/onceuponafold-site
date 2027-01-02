@@ -80,6 +80,11 @@ section{position:relative}
   .huff{background:#5DB2EE linear-gradient(95deg,#9CCDEE,#3D9FEA)}
   .film{top:auto;height:calc(100vw/.6);-webkit-mask:linear-gradient(transparent,#000 13%);mask:linear-gradient(transparent,#000 13%)}
 }
+/* Squarish screens (an open Duo, an iPad on its side): the whole picture, and more sky above it */
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:16/9){
+  .huff{background:linear-gradient(90deg,#b3dae5,#89d0f3,#58bff3,#5ab8e3)}
+  .film{top:auto;height:max(57.5vw,70svh);-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
+}
 @media(max-width:640px){
   .huff .words{margin-top:clamp(66px,11.5svh,110px)}.huff h1{font-size:clamp(36px,min(11.2vw,6.6svh),60px)}
   .huff .lead{text-wrap:balance;font-size:18px;line-height:1.35;margin-top:10px}.badge{margin-top:10px}.badge img{height:48px;width:auto}
@@ -108,6 +113,7 @@ section{position:relative}
 .say.on{opacity:1;translate:0 0}
 .say h2{color:var(--teal);font-size:clamp(42px,5vw,88px);text-wrap:balance}
 .say:has(h2){top:clamp(74px,12svh,130px);bottom:auto;left:0;right:0;width:auto;padding:0 var(--gut);text-align:center}
+.climb .say:last-child{left:0;right:0;margin-inline:auto;width:fit-content;max-width:calc(100% - 2*var(--gut));bottom:calc(100lvh - 100svh + 4svh)}.climb .say:last-child p{max-width:none;text-align:center;text-wrap:balance}
 .sleepy .say h2{color:var(--evening)}
 @media(min-aspect-ratio:4/5){.sleepy .say:has(h2){text-align:left}}
 .say p{background:var(--cream);color:var(--teal);font-size:clamp(21px,1.9vw,28px);line-height:1.35;padding:16px 26px 18px;width:fit-content;max-width:23em;border-radius:16px 26px 15px 24px/24px 15px 26px 16px;box-shadow:var(--cast)}
@@ -165,8 +171,8 @@ section{position:relative}
 .book:hover .hero{transform:scale(1.07) rotate(3deg)}
 .book .tag{position:absolute;z-index:1;left:-9cqw;top:-7cqw;font:400 15px/1 var(--title);color:#4A2A10;background:var(--gold);padding:8px 12px 9px;border-radius:10px 13px 9px 14px;box-shadow:var(--cast);rotate:-7deg}
 .book .twist,.book .part{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.coming-soon{padding:20px var(--gut) 90px;background:#0E1640;color:var(--cream)}
-.coming-soon .row{flex-wrap:wrap}.soon-head{text-align:center;margin-bottom:60px}.upcoming .cover{filter:grayscale(.85) opacity(.8)}
+.coming-soon{--book:min(186px,40vw);--gap:clamp(16px,2vw,28px);padding:20px var(--gut) 90px;background:#0E1640;color:var(--cream)}
+.coming-soon .row.row{display:flex;flex-wrap:wrap;justify-content:center;gap:54px var(--gap)}.soon-head{text-align:center;margin-bottom:60px}.upcoming .cover{filter:grayscale(.85) opacity(.8)}
 
 /* A book, taken off the shelf */
 dialog.open{border:0;background:none;padding:16px;margin:auto;max-width:none;max-height:none;width:min(1060px,100vw);overflow:visible;color:var(--brown)}
@@ -190,7 +196,7 @@ dialog.open[open] .lid{animation:lid .75s cubic-bezier(.5,0,.3,1)}
 dialog.open[open] .spread{animation:lift .5s cubic-bezier(.2,1.2,.4,1)}
 @keyframes lift{from{translate:0 60px;scale:.86;opacity:0}}
 dialog form{display:flex;justify-content:center;margin-top:18px}
-.shut{border:0;background:none;color:var(--cream);font:400 20px var(--title);padding:10px 18px;text-decoration:underline;text-underline-offset:.2em}
+.shut{border:0;background:#26347C;color:#FFE9BF;font:400 20px var(--title);padding:9px 22px 12px;border-radius:14px 17px 13px 18px/17px 13px 18px 14px;box-shadow:0 0 0 2px #6C7BC4}
 
 /* 6. The big screen */
 .room{background:#1C2456 url(art/nl-wallNight.webp) center/cover;color:var(--cream);padding-bottom:clamp(80px,10vw,150px)}
@@ -263,12 +269,15 @@ dialog form{display:flex;justify-content:center;margin-top:18px}
   .foot .social{margin-left:0;margin-inline-start:-9px}
 }
 @media(min-width:1180px){.flags{gap:20px 1.7vw}.flags strong{font-size:min(3vw,58px)}.flags [lang=ja] strong{font-size:min(3.3vw,62px)}}
+/* A short screen: an opened book still fits, and scrolls if it must */
+@media(max-height:720px){dialog.open{max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding-block:10px}}
+@media(max-width:640px) and (max-height:720px){.right{aspect-ratio:2}.left{padding:14px 18px 16px;gap:7px}.left h2{font-size:27px}.left p{font-size:18px}.left .part{font-size:19px}dialog form{margin-top:12px}}
 /* A phone on its side */
 @media(max-height:520px) and (min-aspect-ratio:13/10){
   .huff{min-height:330px}.huff .words{margin-top:54px}.huff h1{font-size:clamp(32px,10.4svh,46px)}.huff .lead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.badge{display:none}
   .huff .blow,.after{bottom:14px}.cut{padding:9px 22px 11px;font-size:20px}.after{bottom:74px}
   .stage{min-height:300px}.say{bottom:26px}.say h2{font-size:40px}.say p{font-size:18px;padding:10px 18px 12px}
-  dialog.open{width:min(760px,100vw);padding:8px}.left{min-height:0;padding:16px 20px;gap:7px}.left h2{font-size:25px}.left p{font-size:17px}.left .part{font-size:17px}dialog form{margin-top:4px}
+  dialog.open{width:min(760px,100vw);padding:8px}.left{min-height:0;padding:10px 18px;gap:5px}.left h2{font-size:22px}.left p{font-size:16px;line-height:1.3}.left .part{font-size:16px}.left .tag{display:none}.hear{font-size:16px;padding:5px 14px 7px 12px}.acts{padding-top:2px}dialog form{margin-top:0}
 }
 /* Motion off: every scene stands still, every word is there */
 .calm .cast i,.calm .huff .blow.down span,.calm .flags .playing strong,.calm .lid,.calm .spread{animation:none!important}

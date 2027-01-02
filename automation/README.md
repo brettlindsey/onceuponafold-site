@@ -25,7 +25,8 @@ A scheduled Claude run does this once a day. This file is its playbook.
    If they disagree, stop and tell Brett.
 5. **Prepared pages.** If `prepared` in `live.json` has this version, its pages were made ahead of the release and wait
    on a branch. Take them: `git fetch origin <siteBranch>` then
-   `git checkout FETCH_HEAD -- index.html support.html privacy.html assets automation CLAUDE.md _config.yml`. If `main`'s pages changed after that
+   `git checkout FETCH_HEAD -- index.html support.html privacy.html assets CLAUDE.md _config.yml automation`, then
+   `git checkout HEAD -- automation/live.json` (today's copy is the right one). If `main`'s pages changed after that
    branch was last updated, carry those changes over; the Coming soon block doesn't count, step 10 rebuilds it. If the branch is gone, the same commits
    are on its pull request (`git fetch origin refs/pull/<number>/head`). `needsBrettsOK`
    names wording that waits for him: publish the rest, and say plainly what still needs his yes. Remove the entry from `prepared`, then run

@@ -13,12 +13,5 @@
     "appCommit": "f02798a269adf675dbc0b50b869d95f2fedb78ee",
     "note": "Live since 7:23 PM ET Dec 23 2026 (uncached iTunes lookup, US/GB/CA/AU)."
   },
-  "prepared": {
-    "2.0": {
-      "siteBranch": "claude/project-thread-n08bo4",
-      "pullRequest": "New website for 2.0",
-      "what": "The new design and name, 21 books, Every Book $9.99 once, Apple TV. Publish only when 2.0 is live and the price is $9.99.",
-      "needsBrettsOK": "Privacy page: the new name, fonts no longer come from Google, books download from Apple when first opened."
-    }
-  }
+  "prepared": {}
 }

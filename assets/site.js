@@ -17,14 +17,20 @@
     if (!audio && (window.AudioContext || window.webkitAudioContext)) audio = new (window.AudioContext || window.webkitAudioContext)();
     if (audio && audio.state !== 'running' && audio.resume) audio.resume().catch(function () {});
   }
+  // A finger only counts as a press once it lifts, so sound that a touch started is let through then.
+  ['touchend', 'click', 'keydown'].forEach(function (t) { addEventListener(t, function () { if (audio && audio.state !== 'running') wake(); }, { capture: true, passive: true }); });
   function load(name) {
     return buffers[name] || (buffers[name] = fetch('assets/snd/' + name + '.mp3').then(function (r) { return r.arrayBuffer(); })
       .then(function (data) { return new Promise(function (ok, no) { audio.decodeAudioData(data, ok, no); }); }));
   }
   function play(name, volume) {
     if (quiet || !audio) return;
+    var asked = performance.now();
     load(name).then(function (b) {
       if (quiet) return;
+      if (audio.state !== 'running') { // not allowed yet: play it if that changes at once, never late
+        audio.addEventListener('statechange', function () { if (audio.state === 'running' && performance.now() - asked < 600) play(name, volume); }, { once: true }); return;
+      }
       var s = audio.createBufferSource(), g = audio.createGain();
       s.buffer = b; g.gain.value = volume || .6; s.connect(g); g.connect(audio.destination); s.start();
     }).catch(function () { delete buffers[name]; });
@@ -110,7 +116,7 @@
     function press(e) {
       if (e && e.button) return;
       wake(); ['wolf-huff', 'wind-whoosh', 'sticks-clack', 'pop-mid'].forEach(function (n) { if (audio) load(n).catch(function () {}); });
-      if (state === 'after') { state = 'build'; film.currentTime = 0; settle(); start(); play('sticks-clack', .6); return; }
+      if (state === 'after' || state === 'land') { state = 'build'; film.currentTime = 0; settle(); start(); play('sticks-clack', .6); return; }
       if (state !== 'idle' && state !== 'build') return;
       held = true; state = 'huff'; button.classList.add('down'); label.textContent = 'Now let go'; play('wolf-huff', .9); start();
       if (film.currentTime < BREATH - .05) film.playbackRate = film.currentTime < IDLE ? 4 : 2.5; // hurry through the wait
@@ -121,7 +127,7 @@
     button.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(); } });
     button.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') release(); });
     button.addEventListener('blur', release);
-    button.addEventListener('click', function (e) { if (e.detail === 0 && !held && (state === 'idle' || state === 'after')) { press(); setTimeout(release, 900); } }); // switch control and voice control only "click"
+    button.addEventListener('click', function (e) { if (e.detail === 0 && !held && state !== 'huff' && state !== 'blow') { if (!film.getAttribute('src')) pick(); press(); setTimeout(release, 900); } }); // switch control and voice control only "click"
     button.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     film.addEventListener('playing', function () { film.classList.add('on'); });
     film.addEventListener('ended', function () { if (state === 'after' || state === 'land') { state = 'after'; film.currentTime = AFTER; start(); } });
@@ -163,16 +169,19 @@
   var SEQ = { stalk: 84, moon: 42 };
   $$('canvas[data-seq]').forEach(function (canvas) {
     var name = canvas.dataset.seq, count = SEQ[name], pin = canvas.closest('.pin'), notes = $$('.say', pin), g = canvas.getContext('2d'), sky = document.createElement('canvas');
-    var tall = matchMedia('(max-aspect-ratio: 4/5)').matches && !calm, frames = [], near = false, cur = -1, shown = -1, going = false, loading = 0;
+    var narrow = matchMedia('(max-aspect-ratio: 4/5)'), tall = narrow.matches && !calm, frames = [], near = false, cur = -1, shown = -1, going = false, loading = 0, begun = false;
     var sound = name === 'stalk' ? ['beanstalk-grow', .1, .4] : ['sleepy-yawn', .55, .9];
     var url = function (i) { return 'assets/seq/' + name + (tall ? '-tall/' : '-wide/') + String(i).padStart(3, '0') + '.webp'; };
-    var order = []; [8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < count; i += s) if (order.indexOf(i) < 0) order.push(i); }); if (order.indexOf(count - 1) > 3) { order.splice(order.indexOf(count - 1), 1); order.splice(3, 0, count - 1); }
-    if (saving) order = order.slice(0, Math.ceil(count / 4) + 1);
+    var order; function plan() { // every eighth picture first, then the ones between
+      order = []; [8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < count; i += s) if (order.indexOf(i) < 0) order.push(i); }); if (order.indexOf(count - 1) > 3) { order.splice(order.indexOf(count - 1), 1); order.splice(3, 0, count - 1); }
+      if (saving) order = order.slice(0, Math.ceil(count / 4) + 1);
+    }
+    plan();
     function size() { var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d); if (w && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; shown = -1; } }
     function fetchMore() {
       while (loading < 6 && order.length) (function (i) {
-        var im = new Image(); loading++;
-        im.onload = function () { var done = function () { frames[i] = im; loading--; shown = -1; fetchMore(); run(); }; if (im.decode) im.decode().then(done, done); else done(); };
+        var im = new Image(), set = frames; loading++;
+        im.onload = function () { var done = function () { set[i] = im; loading--; shown = -1; fetchMore(); run(); }; if (im.decode) im.decode().then(done, done); else done(); };
         im.onerror = function () { loading--; fetchMore(); };
         im.src = url(i);
       })(order.shift());
@@ -181,7 +190,7 @@
       var best = -1; for (var d = 0; d < count && best < 0; d++) { if (frames[at - d]) best = at - d; else if (frames[at + d]) best = at + d; }
       if (best < 0 || best === shown) return; shown = best;
       var im = frames[best], W = canvas.width, H = canvas.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
-      if (tall) s = Math.min(s, W / im.naturalWidth * 1.03); // a long narrow phone: more sky on top, nobody cut off at the sides
+      s = Math.min(s, Math.max(W / im.naturalWidth * 1.03, H * .68 / im.naturalHeight)); // taller than the picture: more sky on top, nobody cut off at the sides
       var w = im.naturalWidth * s, h = im.naturalHeight * s, more = H - h;
       g.imageSmoothingQuality = 'high'; g.drawImage(im, (W - w) / 2, more > 0 ? more : more / 2, w, h);
       if (more > 1) {
@@ -204,10 +213,13 @@
     if (calm) { // one still picture, every word
       order = [name === 'moon' ? count - 1 : count - 8]; aim = function () { return order.still; }; order.still = order[0] / (count - 1);
     }
-    new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); fetchMore(); } }, { rootMargin: '150% 0px' }).observe(pin);
+    new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); begun = true; fetchMore(); } }, { rootMargin: '150% 0px' }).observe(pin);
     new IntersectionObserver(function (e) { near = e[0].isIntersecting; if (near) run(); }).observe(pin);
     addEventListener('scroll', function () { if (near) run(); }, { passive: true });
     addEventListener('resize', function () { shown = -1; run(); });
+    if (!calm && narrow.addEventListener) narrow.addEventListener('change', function () { // the phone is turned, or the Duo opened
+      tall = narrow.matches; frames = []; shown = -1; plan(); if (begun) fetchMore();
+    });
   });
 
   /* ---- 3. The shelf: every book opens and shows its own moment. ---- */
@@ -223,7 +235,7 @@
       film.poster = 'assets/peeks/' + book.id + '.webp'; film.src = 'assets/peeks/' + book.id + '.mp4';
       film.setAttribute('aria-label', 'A short film of the page where ' + get('.part').charAt(0).toLowerCase() + get('.part').slice(1)); film.controls = calm;
       box.showModal(); wake(); play('book-open', .6);
-      if (!calm && !saving) { var p = film.play(); if (p) p.catch(function () { film.controls = true; }); } else film.controls = true;
+      if (!calm && !saving) { var p = film.play(); if (p) p.catch(function (x) { if (x.name === 'NotAllowedError') film.controls = true; }); } else film.controls = true;
     };
     $$('.book:not(.upcoming)').forEach(function (book) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'pick'; b.setAttribute('aria-label', 'Open ' + $('h3', book).textContent); b.setAttribute('aria-haspopup', 'dialog');
@@ -239,7 +251,7 @@
   /* ---- Films that play while you can see them. ---- */
   $$('video[data-play]').forEach(function (v) {
     if (calm || saving) { v.controls = true; return; }
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () { v.controls = true; }); } else v.pause(); }, { threshold: .25 }).observe(v);
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function (x) { if (x.name === 'NotAllowedError') v.controls = true; }); } else v.pause(); }, { threshold: .25 }).observe(v);
   });
 
   /* ---- Old links to #privacy and #support ---- */
