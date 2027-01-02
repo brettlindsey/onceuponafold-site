@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What the App Store version of Once Upon a Fold actually contains, read from the app repo.
+"""What the App Store version of Once Upon: Story Books actually contains, read from the app repo.
 
 The website must never promise more than the app a parent downloads today. This script reads one
 commit of brettlindsey/onceuponafold-app and prints the facts the site is checked against:

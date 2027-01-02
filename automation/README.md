@@ -1,4 +1,4 @@
-# Once Upon a Fold · Website · Automatic updates
+# Once Upon: Story Books · Website · Automatic updates
 
 Brett's rule (Dec 19 2026): onceuponstorybooks.com (onceuponafold.com until Jan 1 2027) updates itself for every new book, feature and price
 change, without waiting on him. It shows what a parent gets **today** from the App Store: never a
@@ -25,48 +25,47 @@ A scheduled Claude run does this once a day. This file is its playbook.
    If they disagree, stop and tell Brett.
 5. **Prepared pages.** If `prepared` in `live.json` has this version, its pages were made ahead of the release and wait
    on a branch. Take them: `git fetch origin <siteBranch>` then
-   `git checkout FETCH_HEAD -- index.html support.html privacy.html assets`. If `main`'s pages changed after that
-   branch was last updated (`git log FETCH_HEAD..HEAD -- index.html support.html privacy.html assets`), carry those
-   changes over; the Coming soon block doesn't count, step 10 rebuilds it. If the branch is gone, the same commits
-   are on its pull request (`git fetch origin refs/pull/<number>/head`; `pullRequest` is its title). `needsBrettsOK`
+   `git checkout FETCH_HEAD -- index.html support.html privacy.html assets automation CLAUDE.md _config.yml`. If `main`'s pages changed after that
+   branch was last updated, carry those changes over; the Coming soon block doesn't count, step 10 rebuilds it. If the branch is gone, the same commits
+   are on its pull request (`git fetch origin refs/pull/<number>/head`). `needsBrettsOK`
    names wording that waits for him: publish the rest, and say plainly what still needs his yes. Remove the entry from `prepared`, then run
    step 10's script and go to step 7. A book that didn't make it into the release fails the check: take it off the
-   shelf and correct the counts. Pages from before Dec 22 2026 have the old design and don't work with today's
-   `site.css`, so never restore those.
-6. **Edit the pages, inside today's design only** ("The pop-up book", Brett's pick of 8, Dec 22 2026):
-   - Bookshelf (`index.html#books`): one `<article class="book">` per book on sale, in the app's
-     order, numbered `--i:0`, `--i:1` and so on. Copy the shape of the ones there:
-     - `<span class="tag">`: `Free` or `New`. A new book gets `New`; remove it from books that have
+   shelf and correct the counts. Pages from before 2.0 have an older design and don't work with today's `site.css`, so never restore those.
+6. **Edit the pages, inside today's design only** ("From morning to night", made for 2.0 in January 2027):
+   - The three shelves (`index.html#books`): one `<article class="book">` per book on sale: the classics on the meadow,
+     our own stories on the sea (day) and the night sky (bedtime). Copy the shape of the ones there:
+     - `id` is the book's id in the app (`onceuponstorybooks.com/#<id>` opens that book), `--cloth` its cover color.
+     - `<span class="tag">`: `Free` on the free book, or `New`. A new book gets `New`; remove it from books that have
        been out for over 30 days.
-     - The cover: the book's hero, cut from the app's own painting
-       (`OnceUponAFold/Assets.xcassets/p_<prefix>_*.imageset`), trimmed, about 300 px tall, saved as
-       `assets/chars/<name>.webp`, on a `--cloth` color from the book's cover.
+     - The pictures: `assets/books/<id>.webp` (the app's own cover painting, `cover_<id>_day`, 440 px wide) and
+       `assets/books/<id>-hero.webp` (the cover's hero, trimmed, 420 px tall). `coming_soon.py` has the code that cuts both.
      - `<p class="twist">`: one short, warm line on what is funny or different in our telling, under 55
        characters, speaking to parents. Only what really happens in the book (its words are in
        `Books/*.json`). No filler, never a promise.
-     - The Hear button: one short funny line (2 to 5 seconds) by a main character, in the
+     - `<p class="part">`: what the child does in that book (every book has exactly one such moment), said to the parent.
+     - `data-say-name` and `data-hear`: one short funny line (2 to 5 seconds) by a main character, in the
        app's own English recording: `automation/voice_clip.sh <app> <voice file> <name>`, then
-       `data-say="<name>"` and "Hear Kabir" (who is speaking). Never generate a new voice. If no
-       recording fits or ffmpeg is missing, leave the button out; the book still belongs on the shelf.
-   - The heading ("Ten books on the shelf") and the sentence under it: how many classic tales and how
-     many stories of our own. The red card under the shelf: which book is free, and the price exactly
-     as the app sells it.
+       "Hear Kabir" (who is speaking). Never generate a new voice.
+     - `assets/peeks/<id>.mp4` and `.webp`: the book's own moment, 4 to 7 seconds without sound, 800 x 500, and its first
+       picture. Cut it from a recording of the app, or render it as `docs/reports/website-2027-01-02/src` in the app repo does.
+   - The heading ("Twenty-one books. Take one off the shelf.") and the sentence under it: how many classic tales and how many
+     stories of our own. The meta description has the number too.
+   - The price card (`#grown-ups`): the price exactly as the app sells it, and which book is free.
    - Support page: the buying and restore answers match how the app sells books.
-   - New features parents can see (from What's New): add or update one line in the "Your child, the
-     hero" group (`index.html#watch`) or the support answers. Words come from What's New and the app;
-     never promise what the app doesn't do.
-   - The five pop-up scenes at the top stay as they are. Their words are in `index.html`, their
-     pictures and places are the list `S` in `assets/site.js`. If a scene's book ever leaves the
-     app or its line stops being true, tell Brett.
+   - New features parents can see (from What's New): add or update one line in "Their face. Your voice.", "Now on the big
+     screen, too." or the support answers. Words come from What's New and the app; never promise what the app doesn't do.
+   - The big scenes (the huff, the beanstalk, the sleepy Moon, everyone asleep) stay as they are. How they were made, and
+     how to make them again, is in the app repo: `docs/reports/website-2027-01-02/src/README.md`. If a scene's book ever
+     leaves the app or its line stops being true, tell Brett.
    - Never write the support email address into a page (Brett, Dec 22 2026). The "Email Support" button on
      the Support page puts it together when tapped; everything else links to `support.html#email`.
    - Bump `site.css?v=` and `site.js?v=` to today's date on every page if you touched those files.
 7. **Checks, all must pass:** `python3 automation/check_site.py /tmp/facts.json`. It fails on a book
    that is missing or not on sale, a wrong count or price, a promise the app can't keep, words aimed
-   at children or pressuring parents, a new outside host, or a broken link, picture or sound. Then
-   `node automation/shoot.js /tmp/site-shots` (it fails on missing files, script errors and pages too
-   wide for the screen) and look at every photo at phone and computer width: the five scenes, the
-   rest of the homepage, Support and Privacy.
+   at children or pressuring parents, a new outside host, or a broken link, picture, film or sound. Then
+   `node automation/shoot.js /tmp/site-shots` (it fails on missing files, script errors, a huff button or a book that
+   doesn't work, and pages too wide for the screen) and look at every photo, phone and computer: the homepage scene by
+   scene, an open book, Support and Privacy.
 8. **Publish.** Commit to `main` with a plain message ("Site matches app 1.0.8: adds The Sea Says
    Shh"), update `live.json` (`liveInAppStore`, `siteMatches`), push, then check the live site shows it within 10
    minutes (`curl -s https://onceuponstorybooks.com/ | grep <new title>`).
@@ -75,13 +74,14 @@ A scheduled Claude run does this once a day. This file is its playbook.
 
 10. **Coming soon shelf (every run, also when nothing else changed).** Brett's rule (Dec 20 2026):
     every book we are making shows on the homepage under "Coming soon", without asking him each
-    time, and leaves that shelf the day it goes on sale. He picked the look (pencil-grey pictures,
-    dashed edges, the gold "Coming soon" tag, a shelf of its own under the bookshelf).
+    time, and leaves that shelf the day it goes on sale. He picked the look (faded pictures, the gold
+    "Coming soon" tag, a shelf of its own under the bookshelf).
     - If the app repo isn't cloned yet, clone it and fetch every branch as in step 3, and make the
       facts for the live version (`app_facts.py <app> --version <live version> > /tmp/facts.json`).
     - `python3 automation/coming_soon.py <app> /tmp/facts.json` (needs Pillow: `pip install pillow`).
       A book counts as being made when it is in `StoryLibrary.released` or `comingNext` on an app
-      branch with a commit in the last 21 days, and isn't on sale in the live app. Books with no
+      branch with a commit in the last 21 days, and isn't on sale in the live app. Books the app keeps in any other
+      list never show. Books with no
       painted hero yet are listed under `waitingForArt` and appear once they have one.
     - `"changed": false` and nothing else changed: stop. No commit, no message.
     - Otherwise run the checks (step 7) and look at the Coming soon shelf in the photos at phone and
@@ -91,8 +91,8 @@ A scheduled Claude run does this once a day. This file is its playbook.
     - Never edit the block between `<!-- coming-soon:start -->` and `<!-- coming-soon:end -->` by
       hand: coming_soon.py owns it. Never give a coming-soon book a price, a date, a link, a Free or
       New tag or "pre-order"; check_site.py fails on each of these.
-    - When a coming-soon book goes on sale, step 6 puts it on the main shelf with `New` (its picture
-      is already in `assets/chars/<book-id>.webp`), and coming_soon.py drops it from Coming soon in the
+    - When a coming-soon book goes on sale, step 6 puts it on the main shelf with `New` (its pictures
+      are already in `assets/books/`), and coming_soon.py drops it from Coming soon in the
       same run.
 
 ## Never, without Brett's OK

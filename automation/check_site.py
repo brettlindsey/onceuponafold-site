@@ -17,9 +17,9 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ["index.html", "support.html", "privacy.html"]
 APP_STORE_ID = "6826041039"
-# Only these outside hosts may be loaded by a page (fonts; the cookie-free visit counter in assets/visits.js).
+# Only these outside hosts may be loaded by a page (the cookie-free visit counter in assets/visits.js).
 # Anything new needs Brett's OK (kids-app rule: no tracking, no third-party code without approval).
-ALLOWED_LOAD_HOSTS = {"onceuponstorybooks.com", "fonts.googleapis.com", "fonts.gstatic.com", "abacus.jasoncameron.dev"}
+ALLOWED_LOAD_HOSTS = {"onceuponstorybooks.com", "abacus.jasoncameron.dev"}
 NUMBERS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
     "sixteen seventeen eighteen nineteen".split())}
@@ -45,7 +45,7 @@ class Page(html.parser.HTMLParser):
         self.text, self.shelf, self.loads, self.links, self._in_book, self._h3 = [], [], [], [], 0, False
         self.free_tags, self.flags, self.scripts, self._tag, self._script, self._flags = [], 0, [], False, False, 0
         # The Coming soon shelf (coming_soon.py): books being made, kept apart from the books on sale.
-        self.says, self.blurbs, self._twist = [], [], False
+        self.says, self.blurbs, self._twist, self.ids, self.seqs = [], [], False, [], []
         self.coming, self.coming_text, self.coming_links, self._coming, self._upcoming = [], [], [], 0, False
 
     def handle_starttag(self, tag, attrs):
@@ -60,10 +60,17 @@ class Page(html.parser.HTMLParser):
             self._in_book += 1
         if tag == "span" and "tag" in cls and (self._in_book or self._upcoming):
             self._tag = True
-        if a.get("data-say"):
-            self.says.append(a["data-say"])
+        for k in ("data-say", "data-say-name"):
+            if a.get(k):
+                self.says.append(a[k])
+        for k in ("data-wide", "data-tall"):  # the big film at the top, wide and tall
+            if a.get(k):
+                self.loads.append(a[k])
+        if a.get("data-seq"):
+            self.seqs.append(a["data-seq"])
         if tag == "article" and "book" in cls and "soon" not in cls and "upcoming" not in cls:
             self.blurbs.append("")
+            self.ids.append(a.get("id") or "")
         if tag == "p":
             self._twist = "twist" in cls
         if tag == "script" and not a.get("src"):
@@ -78,6 +85,8 @@ class Page(html.parser.HTMLParser):
                 self.shelf.append("")
         if tag in ("script", "img", "source", "video", "iframe") and a.get("src"):
             self.loads.append(a["src"])
+        if tag == "source" and a.get("srcset"):
+            self.loads.append(a["srcset"])
         if tag == "video" and a.get("poster"):
             self.loads.append(a["poster"])
         if tag == "link" and a.get("href"):
@@ -184,6 +193,17 @@ def check(facts):
             for t, blurb in zip(shelf, page.blurbs):
                 if not blurb.strip():
                     problems.append(f"{name}: '{t}' has no line under its title (the <p class=\"twist\">)")
+            # Each book opens (assets/site.js): it needs its cover, its hero, and the short film of its own moment.
+            for b in page.ids:
+                for f in (f"books/{b}.webp", f"books/{b}-hero.webp", f"peeks/{b}.mp4", f"peeks/{b}.webp"):
+                    if not b or not os.path.exists(os.path.join(ROOT, "assets", f)):
+                        problems.append(f"{name}: assets/{f} doesn't exist")
+            counts = dict(re.findall(r"(\w+): (\d+)", re.search(r"var SEQ = \{(.*?)\}", open(os.path.join(ROOT, "assets", "site.js"), encoding="utf-8").read()).group(1)))
+            for q in page.seqs:
+                for shape in ("wide", "tall"):
+                    have = len([f for f in os.listdir(os.path.join(ROOT, "assets", "seq", f"{q}-{shape}")) if f.endswith(".webp")]) if os.path.isdir(os.path.join(ROOT, "assets", "seq", f"{q}-{shape}")) else 0
+                    if have != int(counts.get(q, 0)):
+                        problems.append(f"{name}: assets/seq/{q}-{shape} has {have} pictures; site.js expects {counts.get(q)}")
             tagged = sorted(shelf[i] for i in page.free_tags if i < len(shelf))
             if tagged != sorted(free):
                 problems.append(f"{name}: the Free tag is on {tagged or 'no book'}; the app's free book is {free}")
@@ -264,7 +284,7 @@ def check(facts):
         for href in page.links:
             u = urllib.parse.urlparse(href)
             if u.hostname == "apps.apple.com" and APP_STORE_ID not in href:
-                problems.append(f"{name}: App Store link {href} isn't Once Upon a Fold (id{APP_STORE_ID})")
+                problems.append(f"{name}: App Store link {href} isn't our app (id{APP_STORE_ID})")
             if u.scheme == "http":
                 problems.append(f"{name}: plain-http link {href}")
             if not u.scheme and u.path and not href.startswith(("#", "mailto:")):
