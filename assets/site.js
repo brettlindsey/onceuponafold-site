@@ -19,10 +19,9 @@
   }
   // A finger only counts as a press once it lifts, so sound that a touch started is let through then.
   ['touchend', 'click', 'keydown'].forEach(function (t) { addEventListener(t, function () { if (audio && audio.state !== 'running') wake(); }, { capture: true, passive: true }); });
-  function unpacker() { return new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100); } // makes sounds ready before the first press, without playing any
   function load(name) {
     return buffers[name] || (buffers[name] = fetch('assets/snd/' + name + '.mp3').then(function (r) { return r.arrayBuffer(); })
-      .then(function (data) { return new Promise(function (ok, no) { (audio || unpacker()).decodeAudioData(data, ok, no); }); }));
+      .then(function (data) { return new Promise(function (ok, no) { audio.decodeAudioData(data, ok, no); }); }));
   }
   function play(name, volume) {
     if (quiet || !audio) return;
@@ -107,37 +106,21 @@
       });
       setTimeout(function () { if (!blown && !held) h1.classList.remove('flying'); }, wait + letters.length * 26 + 600);
     }
-    /* His sounds follow the film's own clock. If the picture waits, they wait; they never run on over the next one. */
-    var CUES = [[6.4, 'wolf-breath', .95], [8.04, 'wolf-blow', 1], [8.25, 'wind-whoosh', .55], [8.85, 'straw-swish', .8], [8.85, 'wind-whoosh', .8]].map(function (c) { return { at: c[0], name: c[1], volume: c[2] }; }), before = -1;
-    function ready() { CUES.forEach(function (c) { load(c.name).then(function (b) { c.b = b; }).catch(function () { delete buffers[c.name]; }); }); }
-    function stop(c) { var n = c.on; if (!n) return; c.on = null; n.g.gain.setTargetAtTime(0, audio.currentTime, .015); n.s.stop(audio.currentTime + .1); }
-    function follow(t) {
-      var moves = t !== before && !film.paused && !film.seeking; before = t;
-      if (!audio) return;
-      var loud = (state === 'huff' || state === 'blow') && !quiet && !document.hidden && audio.state === 'running', now = audio.currentTime;
-      CUES.forEach(function (c) {
-        var into = t - c.at;
-        if (c.on && (!loud || Math.abs(now - c.on.zero - into) > .15)) stop(c);
-        if (c.on || !loud || !moves || !c.b || into < -.05 || into > c.b.duration - .08) return; // asked for a moment ahead, so it starts on time
-        var skip = into < .06 ? 0 : into, when = now + Math.max(0, -into), n = c.on = { s: audio.createBufferSource(), g: audio.createGain(), zero: when - skip };
-        n.s.buffer = c.b; n.g.gain.setValueAtTime(skip ? 0 : c.volume, now); if (skip) n.g.gain.linearRampToValueAtTime(c.volume, now + .04); // joining late: no click
-        n.s.connect(n.g); n.g.connect(audio.destination); n.s.start(when, skip);
-      });
-    }
     function away() { // the headline goes with the straw
       blown = true;
       letters.forEach(function (l) {
         var r = l.getBoundingClientRect(), x = innerWidth - r.left + 120 + Math.random() * 260, y = -40 - Math.random() * innerHeight * .34, turn = 180 + Math.random() * 540, wait = (r.left / innerWidth) * 260 + Math.random() * 90;
         l.animate([{ transform: 'none' }, { transform: 'translate(-6px,2px) rotate(-5deg)', offset: .1 }, { transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + turn + 'deg)' }], { duration: 900, delay: wait, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' });
       });
+      play('wind-whoosh', 1);
     }
     function press(e) {
       if (e && e.button) return;
-      wake(); ready(); ['sticks-clack', 'pop-mid'].forEach(function (n) { if (audio) load(n).catch(function () {}); });
+      wake(); ['wolf-huff', 'wind-whoosh', 'sticks-clack', 'pop-mid'].forEach(function (n) { if (audio) load(n).catch(function () {}); });
       if (state === 'after' || state === 'land') { state = 'build'; film.currentTime = 0; settle(); start(); play('sticks-clack', .6); return; }
       if (state !== 'idle' && state !== 'build') return;
-      h1.classList.add('flying'); held = true; state = 'huff'; button.classList.add('down'); label.textContent = 'Now let go'; start();
-      if (film.currentTime >= IDLE && film.currentTime < BREATH - .05) film.currentTime = BREATH - .05; else if (film.currentTime < IDLE) film.playbackRate = 4; // straight to his breath, or hurry while the meadow folds up
+      h1.classList.add('flying'); held = true; state = 'huff'; button.classList.add('down'); label.textContent = 'Now let go'; play('wolf-huff', .9); start();
+      if (film.currentTime < BREATH - .05) film.playbackRate = film.currentTime < IDLE ? 4 : 2.5; // hurry through the wait
     }
     function release() { if (!held) return; held = false; button.classList.remove('down'); if (film.paused) start(); }
     button.addEventListener('pointerdown', function (e) { if (button.setPointerCapture) try { button.setPointerCapture(e.pointerId); } catch (x) {} press(e); });
@@ -147,22 +130,21 @@
     button.addEventListener('blur', release);
     button.addEventListener('click', function (e) { if (e.detail === 0 && !held && state !== 'huff' && state !== 'blow') { if (!film.getAttribute('src')) pick(); press(); setTimeout(release, 900); } }); // switch control and voice control only "click"
     button.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    film.addEventListener('playing', function () { if (!film.classList.contains('on') && !saving && (window.OfflineAudioContext || window.webkitOfflineAudioContext)) ready(); film.classList.add('on'); });
+    film.addEventListener('playing', function () { film.classList.add('on'); });
     film.addEventListener('ended', function () { if (state === 'after' || state === 'land') { state = 'after'; film.currentTime = AFTER; start(); } });
     function tick() {
       requestAnimationFrame(tick);
-      if (!seen || film.readyState < 2) { follow(before); return; }
+      if (!seen || film.readyState < 2) return;
       var t = film.currentTime;
       if (state === 'build' && t >= IDLE) state = 'idle';
       else if (state === 'idle' && t >= BREATH - .05) film.currentTime = IDLE;
       else if (state === 'huff') {
-        if (t >= IDLE && film.playbackRate !== 1) { film.playbackRate = 1; if (t < BREATH - .05) film.currentTime = BREATH - .05; }
+        if (t >= BREATH - .05 && film.playbackRate !== 1) film.playbackRate = 1;
         if (t >= FULL) { if (held) film.pause(); else { state = 'blow'; sec.dataset.at = 'blow'; start(); } }
       } else if (state === 'blow' && !blown && t >= GONE) away();
       else if (state === 'blow' && t >= LAND) { state = 'land'; sec.dataset.at = 'after'; label.textContent = 'Build it again'; after.textContent = 'Bricks. He had not planned for bricks.'; play('pop-mid', .6); back(700); }
       else if (state === 'land' && t >= AFTER) state = 'after';
       else if (state === 'after' && t >= END) film.currentTime = AFTER;
-      follow(t);
     }
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) start(); else if (!held) { film.pause(); } }, { threshold: .05 }).observe(sec);
     film.muted = true;
