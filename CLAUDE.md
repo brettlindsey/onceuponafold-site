@@ -18,4 +18,5 @@ Namecheap. The visit counter keeps its old Abacus name so the total carries on. 
 - Where the pictures and films come from: `docs/reports/website-2027-01-02/src/README.md` in the app repo.
 - Only Apple's product pictures or plain screens, never a drawn iPhone or iPad. In “big screen” they are Apple's own bezels
   (Brett agreed to Apple's licenses, Jan 2 2027): no shadow, tilt, crop, motion, and nothing over them. Made by `src/devices.py`. Apple's App Store badge once on a page.
+- The company is WOCKA WOCKA LLC (Brett, Jan 2 2027): only in the © line of every page and one line on the privacy page. Everywhere else parents see “Once Upon: Story Books”.
 - Speak to parents, never to children. No ads, tracking or new outside scripts without Brett's OK.
