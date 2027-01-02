@@ -217,7 +217,7 @@ dialog form{display:flex;justify-content:center;margin-top:18px}
 .tagcard{position:relative;background:var(--cream);color:var(--brown);width:fit-content;max-width:100%;padding:22px clamp(24px,3vw,40px) 30px;margin-bottom:30px;border-radius:22px 30px 20px 34px/32px 20px 34px 22px;box-shadow:0 20px 34px rgba(4,8,30,.55);rotate:-1.6deg}
 .tagcard p{max-width:22em}.price .big{margin:0;font:400 clamp(64px,7.6vw,112px)/1 var(--title);color:var(--ribbon);white-space:nowrap}.price .big span{font-size:.5em}
 .grown .bits{z-index:0;max-width:none}.grown>*:not(.bits){position:relative;z-index:1}
-.grown .hill{left:0;width:100%;min-width:900px;height:auto;bottom:0;filter:none}.grown .front{bottom:-4%}.grown .home{height:clamp(120px,15vw,340px);right:8vw;bottom:max(60px,7.4vw);filter:brightness(.62) saturate(.85) drop-shadow(0 0 30px rgba(255,200,110,.35))}.grown .pine{height:clamp(130px,16vw,250px);right:22vw;bottom:clamp(54px,6.8vw,106px);filter:brightness(.45) hue-rotate(40deg)}
+.grown .hill{left:0;width:100%;min-width:900px;height:auto;bottom:0;filter:none}.grown .front{bottom:-4%}.grown .home{height:clamp(120px,15vw,340px);right:8vw;bottom:max(60px,7.4vw);filter:brightness(.62) saturate(.85) drop-shadow(0 0 30px rgba(255,200,110,.35))}.grown .pine{height:clamp(130px,16vw,250px);right:max(22vw,172px);bottom:max(54px,6.8vw);filter:brightness(.45) hue-rotate(40deg)}
 .promise h3{font-size:clamp(28px,2.8vw,40px)}
 .nb{white-space:nowrap}
 .facts{margin-top:clamp(40px,5vw,70px)!important;color:#C3C9F2}
@@ -228,7 +228,8 @@ dialog form{display:flex;justify-content:center;margin-top:18px}
 .goodnight{overflow:clip}
 .name{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(40px,7svh,90px) var(--gut) clamp(40px,7svh,80px);pointer-events:none}
 .name img{width:min(430px,62vw)}.name a{pointer-events:auto}
-@media(min-aspect-ratio:4/5){.name{padding-bottom:clamp(14px,2.2svh,30px)}}
+@media(min-aspect-ratio:4/5){.name{padding-bottom:clamp(14px,2.2svh,30px)}.name img{width:min(520px,46svh)}}
+@media(max-aspect-ratio:3/5){.goodnight{min-height:100svh;display:flex;align-items:flex-end;background:linear-gradient(90deg,#303ab0,#2834a1,#101863)}.bed,.bed img{display:block;width:100%;min-height:0}.bed img{-webkit-mask:linear-gradient(transparent,#000 10%);mask:linear-gradient(transparent,#000 10%)}}
 
 .foot{background:#0B1236;color:#C3C9F2;padding:44px var(--gut) calc(40px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:18px 36px;align-items:center;font-size:18px}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 26px}.foot a{color:#FFE9BF;text-decoration:none;padding:6px 0}.foot a:hover{text-decoration:underline}
@@ -281,7 +282,7 @@ dialog form{display:flex;justify-content:center;margin-top:18px}
 }
 /* Motion off: every scene stands still, every word is there */
 .calm .cast i,.calm .huff .blow.down span,.calm .flags .playing strong,.calm .lid,.calm .spread{animation:none!important}
-.calm .pin{height:auto}.calm .stage{height:auto;min-height:0;position:relative;display:grid;gap:18px;padding-bottom:50px}.calm .stage canvas{position:relative;height:auto;aspect-ratio:16/9}.calm .say{position:relative;inset:auto;opacity:1;translate:none;margin-inline:var(--gut)}
+.calm .pin{height:auto}.calm .stage{height:auto;min-height:0;position:relative;display:grid;gap:18px;padding-bottom:50px}.calm .stage canvas{position:relative;height:auto;aspect-ratio:16/9}.calm .say.say.say{position:relative;inset:auto;opacity:1;translate:none;margin-inline:var(--gut)}
 html:not(.js) .pin{display:none}
 
 /* Support and Privacy */
