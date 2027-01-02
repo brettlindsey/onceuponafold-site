@@ -3,8 +3,8 @@
 
 Brett's rule (Dec 20 2026): every book we are actively working on appears on onceuponstorybooks.com
 under "Coming soon", without asking him each time, and moves to the main shelf the day it goes
-on sale. He picked the look: a shelf of its own under the bookshelf, pencil-grey pictures, dashed
-edges and the same gold tag as Free and New ("Coming soon").
+on sale. He picked the look: a shelf of its own under the bookshelf, faded pictures and the same
+gold tag as Free and New ("Coming soon").
 
     python3 automation/coming_soon.py <app-repo-path> <facts.json> [--days 21] [--dry-run]
 
@@ -17,8 +17,7 @@ the last <days> days, and it is not on sale in the live app. A book whose work s
 no recent branch lists it. Books with no painted hero yet are left out until they have one.
 
 What it changes: the block between <!-- coming-soon:start --> and <!-- coming-soon:end --> in
-index.html, the hero pictures (assets/chars/<hero>.webp, cut from the app's own painting), and
-whether the "More books on the way" card shows (only when the Coming soon shelf is empty).
+index.html, and the pictures (assets/books/<book id>.webp and <book id>-hero.webp, the app's own cover and hero).
 It prints a JSON summary: the books shown and what was added or removed since the last run.
 """
 import datetime
@@ -32,11 +31,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.html")
-CHARS = os.path.join(ROOT, "assets", "chars")
+PICTURES = os.path.join(ROOT, "assets", "books")
 STORY = "OnceUponAFold/Models/Story.swift"
 CATALOG = "OnceUponAFold/Art/PaintedArtCatalog.swift"
 START, END = "<!-- coming-soon:start -->", "<!-- coming-soon:end -->"
-HERO_HEIGHT = 300
+HERO_HEIGHT = 420
 
 
 def git(repo, *args, binary=False, check=True):
@@ -58,20 +57,28 @@ def story_types(text, name):
     return found
 
 
+def kept_apart(text):
+    """Story types in any other list of StoryLibrary: the app keeps those off its shelf, so they never show here."""
+    names = set(re.findall(r"static let (\w+): \[Story\] = \[", text)) - {"released", "comingNext", "all"}
+    return {t for n in names for t in story_types(text, n)}
+
+
 def recent_branches(repo, days):
     """(branch, commit time, [story types]) for app branches with a commit in the last `days` days."""
     since = datetime.datetime.now(datetime.timezone.utc).timestamp() - days * 86400
-    out = []
+    out, apart = [], set()
     for line in git(repo, "for-each-ref", "--format=%(refname:short) %(committerdate:unix)", "refs/remotes/origin").splitlines():
         ref, stamp = line.rsplit(" ", 1)
         if ref.endswith("/HEAD") or int(stamp) < since:
             continue
         story = show(repo, ref, STORY)
+        apart |= kept_apart(story)
         types = story_types(story, "released") + [t for t in story_types(story, "comingNext")
                                                    if t not in story_types(story, "released")]
         if types:
             out.append((ref, int(stamp), types))
     # The branch furthest along (most books, then newest) sets the order; others add theirs after.
+    out = [(ref, stamp, [t for t in types if t not in apart]) for ref, stamp, types in out]
     return sorted(out, key=lambda b: (len(b[2]), b[1]), reverse=True)
 
 
@@ -110,6 +117,23 @@ def hero_png(repo, ref, hero, prefix):
     return None
 
 
+def cover_png(repo, ref, book_id):
+    """The cover's background painting (cover_<id>_day) on that branch, or None: then the cloth shows."""
+    for folder in ("Upcoming", "Assets", "World", "Books"):
+        for path in git(repo, "ls-tree", "--name-only", ref, f"OnceUponAFold/{folder}.xcassets/cover_{book_id}_day.imageset/", check=False).split():
+            if path.endswith((".png", ".jpg")):
+                return show(repo, ref, path, binary=True)
+    return None
+
+
+def cut_cover(png):
+    from PIL import Image
+    im = Image.open(io.BytesIO(png)).convert("RGB")
+    buf = io.BytesIO()
+    im.resize((440, round(440 * im.height / im.width)), Image.LANCZOS).save(buf, "WEBP", quality=80, method=6)
+    return buf.getvalue()
+
+
 def cut_hero(png):
     """Trimmed, HERO_HEIGHT px tall, WebP: the same treatment as every picture on the shelf."""
     from PIL import Image
@@ -137,24 +161,20 @@ def coming_books(repo, facts, days):
                 continue
             seen.add(book["id"])
             book["png"] = png
+            book["cover"] = cover_png(repo, ref, book["id"])
             books.append(book)
     return books, sorted(set(skipped) - {b["title"] for b in books})
-
-
-def picture(book):
-    """File name of a coming-soon book's picture: named by book id (the-sea-says-shh.webp), so it can
-    never replace a picture on the main shelf, which are named by hero (kabir.webp)."""
-    return book["id"] + ".webp"
 
 
 def shelf_html(books):
     if not books:
         return ""
-    items = [(f'<article class="book upcoming" style="--cloth:{b["cloth"]}"><span class="tag" aria-hidden="true">Coming soon</span>'
-              f'<h3>{html.escape(b["title"], quote=False)}</h3><img src="assets/chars/{picture(b)}" alt="" loading="lazy"></article>') for b in books]
+    items = [(f'<article class="book upcoming" style="--cloth:{b["cloth"]}"><span class="tag" aria-hidden="true">Coming soon</span><div class="cover">'
+              + (f'<img src="assets/books/{b["id"]}.webp" alt="" width="440" height="500" loading="lazy">' if b["cover"] else '<img src="assets/art/shelf-night.webp" alt="" loading="lazy">')
+              + f'<img class="hero" src="assets/books/{b["id"]}-hero.webp" alt="" loading="lazy"><h3>{html.escape(b["title"], quote=False)}</h3></div></article>') for b in books]
     out = ['<div class="coming-soon">',
            '      <div class="soon-head"><h3 id="soon">Coming soon</h3><p>Books we are making now.</p></div>']
-    out.append('      <div class="books later" role="list" aria-labelledby="soon">')
+    out.append('      <div class="row" role="list" aria-labelledby="soon">')
     out += ["        " + item.replace("<article ", '<article role="listitem" ', 1) for item in items]
     out.append('      </div>')
     out.append('    </div>')
@@ -171,17 +191,14 @@ def update(repo, facts, days, dry_run=False):
     books, skipped = coming_books(repo, facts, days)
     block = shelf_html(books)
     new = page[:page.index(START) + len(START)] + ("\n    " + block + "\n    " if block else "\n    ") + page[page.index(END):]
-    # The "More books on the way" card shows only when there is no Coming soon shelf.
-    new = re.sub(r'<article class="book soon"( hidden)?>', '<article class="book soon" hidden>' if books
-                 else '<article class="book soon">', new)
     pictures = []
     for b in books:
-        path = os.path.join(CHARS, picture(b))
-        data = cut_hero(b["png"])
-        if not os.path.exists(path) or open(path, "rb").read() != data:
-            pictures.append(os.path.relpath(path, ROOT))
-            if not dry_run:
-                open(path, "wb").write(data)
+        for path, data in ((os.path.join(PICTURES, b["id"] + "-hero.webp"), cut_hero(b["png"])),
+                           (os.path.join(PICTURES, b["id"] + ".webp"), b["cover"] and cut_cover(b["cover"]))):
+            if data and (not os.path.exists(path) or open(path, "rb").read() != data):
+                pictures.append(os.path.relpath(path, ROOT))
+                if not dry_run:
+                    open(path, "wb").write(data)
     if not dry_run and new != page:
         open(INDEX, "w", encoding="utf-8").write(new)
     titles = [b["title"] for b in books]
