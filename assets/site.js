@@ -43,7 +43,7 @@
   var mute = $('.mute');
   function setQuiet(on) {
     quiet = on; if (on) hush();
-    if (mute) { mute.setAttribute('aria-pressed', String(on)); mute.setAttribute('aria-label', on ? 'Turn sound on' : 'Turn sound off'); }
+    if (mute) { mute.classList.toggle('is-off', on); mute.setAttribute('aria-label', on ? 'Turn sound on' : 'Turn sound off'); }
   }
   if (mute) mute.addEventListener('click', function () { setQuiet(!quiet); if (!quiet) { wake(); play('pop-mid', .5); } });
   $$('[data-say]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { say(b.dataset.say, b); }); });
@@ -164,6 +164,7 @@
   $$('canvas[data-seq]').forEach(function (canvas) {
     var name = canvas.dataset.seq, count = SEQ[name], pin = canvas.closest('.pin'), notes = $$('.say', pin), g = canvas.getContext('2d'), sky = document.createElement('canvas');
     var tall = matchMedia('(max-aspect-ratio: 4/5)').matches && !calm, frames = [], near = false, cur = -1, shown = -1, going = false, loading = 0;
+    var sound = name === 'stalk' ? ['beanstalk-grow', .1, .4] : ['sleepy-yawn', .55, .9];
     var url = function (i) { return 'assets/seq/' + name + (tall ? '-tall/' : '-wide/') + String(i).padStart(3, '0') + '.webp'; };
     var order = []; [8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < count; i += s) if (order.indexOf(i) < 0) order.push(i); }); if (order.indexOf(count - 1) > 3) { order.splice(order.indexOf(count - 1), 1); order.splice(3, 0, count - 1); }
     if (saving) order = order.slice(0, Math.ceil(count / 4) + 1);
@@ -195,6 +196,7 @@
     function step() {
       var to = aim(); cur = cur < 0 ? to : cur + (to - cur) * .16; if (Math.abs(to - cur) < .0008) cur = to;
       size(); draw(Math.round(cur * (count - 1)));
+      if (sound && audio && !calm && to > sound[1] && to < sound[2]) { play(sound[0], .45); sound = null; } // once, and only if sound is already on
       notes.forEach(function (n) { var s = n.style; n.classList.toggle('on', cur >= +s.getPropertyValue('--a') - .001 && cur < +s.getPropertyValue('--b')); });
       if (near && cur !== to) requestAnimationFrame(step); else going = false;
     }

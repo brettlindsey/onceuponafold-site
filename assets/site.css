@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top nav a:hover{text-decoration:underline}
 .get{font-size:18px;padding:9px 17px 11px;border-radius:13px 15px 12px 16px/15px 12px 16px 13px;box-shadow:0 3px 0 var(--fold),0 6px 10px rgba(40,15,5,.25);white-space:nowrap}
 .mute{border:0;background:none;width:44px;height:44px;margin:0 -8px;padding:9px;color:#0A4B5A}
-.mute .off,.mute[aria-pressed=true] .waves{display:none}.mute[aria-pressed=true] .off{display:block}
+.mute .off,.mute.is-off .waves{display:none}.mute.is-off .off{display:block}
 html:not(.js) .mute{display:none}
 
 /* The wavy paper edge between one scene and the next */
