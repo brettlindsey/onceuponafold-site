@@ -192,7 +192,7 @@
     var name = canvas.dataset.seq, count = SEQ[name], pin = canvas.closest('.pin'), g = canvas.getContext('2d', { alpha: false });
     var notes = $$('.say', pin).map(function (n) { return { el: n, a: +n.style.getPropertyValue('--a') - .001, b: +n.style.getPropertyValue('--b'), on: false }; });
     var wideAt = 0, highAt = 0; // the window the set was picked for
-    var which = function () { var a = (wideAt = innerWidth) / (highAt = innerHeight); return calm ? 'wide' : a <= .6 ? 'tall' : a <= 1.15 ? 'mid' : 'wide'; };
+    var which = function () { var a = (wideAt = innerWidth) / (highAt = innerHeight); return calm ? 'wide' : a <= .6 ? 'tall' : a <= 1 ? 'mid' : a <= 1.5 ? 'land' : 'wide'; };
     var shape = which(), blobs = [], ready = [], asked = [], busy = 0, round = 0, near = false, cur = -1, way = 1, shown = '', going = false, last = 0, loading = 0, begun = false, drawn = false, order;
     var sound = name === 'stalk' ? ['beanstalk-grow', .1, .4] : ['sleepy-yawn', .55, .9];
     var KEEP = 18; // every eighteenth picture stays unpacked, for a fast flick
@@ -208,7 +208,7 @@
       var mine = round;
       while (loading < 6 && order.length) (function (i) {
         loading++;
-        fetch('assets/seq/' + name + '-' + shape + '/' + String(i).padStart(3, '0') + '.webp?v=20270102c').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        fetch('assets/seq/' + name + '-' + shape + '/' + String(i).padStart(3, '0') + '.webp?v=20270102d').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
           if (mine === round) { blobs[i] = b; run(); }
         }).catch(function () {}).then(function () { if (mine === round) { loading--; fetchMore(); } });
       })(order.shift());
