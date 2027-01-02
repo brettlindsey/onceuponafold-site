@@ -272,7 +272,7 @@
       $('h2', box).textContent = get('h3'); $('.twist', box).textContent = get('.twist'); $('.part', box).textContent = get('.part');
       $('.tag', box).hidden = book.id !== 'three-little-pigs';
       hear.dataset.name = book.dataset.sayName; $('span', hear).textContent = book.dataset.hear;
-      film.poster = 'assets/peeks/' + book.id + '.webp'; film.src = 'assets/peeks/' + book.id + '.mp4';
+      film.poster = 'assets/peeks/' + book.id + '.webp'; film.src = 'assets/peeks/' + book.id + '.mp4?v=20270102e';
       film.setAttribute('aria-label', 'A short film of the page where ' + get('.part').charAt(0).toLowerCase() + get('.part').slice(1)); film.controls = calm;
       box.showModal(); wake(); play('book-open', .6);
       if (!calm && !saving) { var p = film.play(); if (p) p.catch(function (x) { if (x.name === 'NotAllowedError') film.controls = true; }); } else film.controls = true;

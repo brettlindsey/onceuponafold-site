@@ -43,6 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top.solid::before{opacity:1}
 .top.away:not(:focus-within){translate:0 -110%}
 .logo{margin-right:auto;flex:0 1 clamp(180px,min(32vw,37svh),300px);min-width:0}.logo img{width:100%}
+.top>*{transition:opacity .35s}body:has(.huff[data-at=blow]) .top:not(.solid):not(:focus-within) :is(.logo,nav){opacity:0} /* out of the way of the WHOOSH! */
 .top nav{display:flex;gap:clamp(16px,2vw,28px)}
 .top nav a{font-family:var(--title);font-size:18px;text-decoration:none;color:#0A4B5A;padding:8px 0}
 .top nav a:hover{text-decoration:underline}
